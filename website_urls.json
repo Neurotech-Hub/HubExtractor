@@ -1,0 +1,40 @@
+{
+    "base_url": "https://neurotechhub.wustl.edu",
+    "pages": [
+        {
+            "url": "https://neurotechhub.wustl.edu/",
+            "title": "Home",
+            "description": "Neurotech Hub homepage"
+        },
+        {
+            "url": "https://neurotechhub.wustl.edu/about-us/",
+            "title": "About Us",
+            "description": "About the Neurotech Hub"
+        },
+        {
+            "url": "https://neurotechhub.wustl.edu/about-us/culture-handbook/",
+            "title": "Culture Handbook",
+            "description": "Neurotech Hub culture and values"
+        },
+        {
+            "url": "https://neurotechhub.wustl.edu/lab/",
+            "title": "The Lab",
+            "description": "Lab information and equipment"
+        },
+        {
+            "url": "https://neurotechhub.wustl.edu/lab/lab-manual/",
+            "title": "Lab Manual",
+            "description": "Lab manual and procedures"
+        },
+        {
+            "url": "https://neurotechhub.wustl.edu/membership/",
+            "title": "Membership",
+            "description": "Membership information"
+        },
+        {
+            "url": "https://neurotechhub.wustl.edu/contact/",
+            "title": "Contact",
+            "description": "Contact information and forms"
+        }
+    ]
+}

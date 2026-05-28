@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+import argparse, time, csv, json, re, hashlib, sys
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+from bs4 import BeautifulSoup
+
+UA = "Mozilla/5.0 (X11; Linux x86_64) MailchimpFetcher/1.1"
+
+def sess():
+    s = requests.Session()
+    s.headers.update({"User-Agent": UA, "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8"})
+    r = Retry(total=5, backoff_factor=0.6, status_forcelist=[429,500,502,503,504], allowed_methods={"GET","HEAD"})
+    s.mount("http://", HTTPAdapter(max_retries=r))
+    s.mount("https://", HTTPAdapter(max_retries=r))
+    return s
+
+def fetch(s, url, timeout=20):
+    r = s.get(url, timeout=timeout, allow_redirects=True)
+    r.raise_for_status()
+    return r.url, r.text
+
+def sanitize(name: str) -> str:
+    name = re.sub(r"\s+", "_", name.strip())
+    name = re.sub(r"[^\w\-\.]+", "", name)
+    return name[:128] or None
+
+def slug_for(url: str, title: str | None) -> str:
+    if title:
+        base = sanitize(title)
+        if base: return base.lower()
+    return "eep_" + hashlib.sha256(url.encode()).hexdigest()[:16]
+
+def extract_text(html: str) -> str:
+    soup = BeautifulSoup(html, "html.parser")
+    for t in soup(["script","style","noscript","template"]): t.decompose()
+    content = soup.select_one("#templateBody") or soup.select_one(".mcnTextContent") or soup.body or soup
+    text = content.get_text("\n", strip=True)
+    lines = [re.sub(r"\s+", " ", ln).strip() for ln in text.splitlines()]
+    return "\n".join([ln for ln in lines if ln])
+
+def discover_title(html: str) -> str | None:
+    soup = BeautifulSoup(html, "html.parser")
+    if soup.title and soup.title.string: return soup.title.string.strip()
+    h1 = soup.find(["h1","h2"])
+    return h1.get_text(strip=True) if h1 else None
+
+def is_campaign_link(href: str) -> bool:
+    if not href: return False
+    netloc = urlparse(href).netloc.lower()
+    return any(d in netloc for d in ["eepurl.com","campaign-archive.com","mailchi.mp"])
+
+def extract_archive_urls(archive_html: str, base_url: str) -> list[str]:
+    soup = BeautifulSoup(archive_html, "html.parser")
+    links = []
+    # Only look for links within the "archive-list" element
+    archive_list = soup.find(id="archive-list")
+    if archive_list:
+        for a in archive_list.select("li.campaign a, .campaign a, a"):
+            href = a.get("href")
+            if not href: continue
+            url = urljoin(base_url, href)
+            if is_campaign_link(url):
+                links.append(url)
+    # de-dupe while preserving order
+    seen, out = set(), []
+    for u in links:
+        if u not in seen:
+            out.append(u); seen.add(u)
+    return out
+
+def save_page(outdir: Path, slug: str, html: str, meta: dict):
+    outdir.mkdir(parents=True, exist_ok=True)
+    (outdir / f"{slug}.html").write_text(html, encoding="utf-8")
+    (outdir / f"{slug}.txt").write_text(extract_text(html), encoding="utf-8")
+    (outdir / f"{slug}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+
+def run(archive_url: str, outdir: Path, delay: float):
+    s = sess()
+    final_archive_url, archive_html = fetch(s, archive_url)
+    urls = extract_archive_urls(archive_html, final_archive_url)
+    
+    # Remove the newsletters directory before each new run
+    if outdir.exists():
+        import shutil
+        shutil.rmtree(outdir)
+        print(f"Removed existing directory: {outdir}")
+    
+    outdir.mkdir(parents=True, exist_ok=True)
+    (outdir / "urls.txt").write_text("\n".join(urls) + "\n", encoding="utf-8")
+    rows = []
+    for i, u in enumerate(urls, 1):
+        try:
+            final_u, html = fetch(s, u)
+            title = discover_title(html)
+            slug = slug_for(final_u, title)
+            meta = {"source_url": u, "final_url": final_u, "title": title, "slug": slug}
+            save_page(outdir, slug, html, meta)
+            rows.append({"source_url": u, "final_url": final_u, "title": title or "", "slug": slug, "status": "OK"})
+            print(f"[{i}/{len(urls)}] OK  {final_u} -> {slug}.html")
+        except Exception as e:
+            rows.append({"source_url": u, "final_url": "", "title": "", "slug": "", "status": f"ERR: {e}"})
+            print(f"[{i}/{len(urls)}] ERR {u}: {e}", file=sys.stderr)
+        time.sleep(delay)
+    with open(outdir / "index.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["source_url","final_url","title","slug","status"])
+        w.writeheader(); w.writerows(rows)
+    (outdir / "index.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Archive URLs: {len(urls)} | Saved to {outdir}")
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="Extract Mailchimp campaign URLs from an archive and download each HTML.")
+    ap.add_argument("--archive", default="https://us5.campaign-archive.com/home/?u=6391f76836f7cfd6d42fd5c61&id=084d57d977", help="Campaign archive URL (e.g., https://us5.campaign-archive.com/home/?u=...&id=...)")
+    ap.add_argument("-o","--outdir", default="out/newsletter", help="Output directory")
+    ap.add_argument("--delay", type=float, default=0.6, help="Delay between requests (s)")
+    args = ap.parse_args()
+    run(args.archive, Path(args.outdir), args.delay)
