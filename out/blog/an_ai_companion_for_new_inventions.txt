@@ -1,0 +1,69 @@
+This tool has been converted to a Google Gemini Gem.
+The steps below have been integrated into a standalone Gem:
+Invention Disclosure Companion
+. Make sure to sign in using your WashU email. Start with one sentence and then follow the AI interviewer.
+You might also like:
+Botpress Innovation Resource Chatbot
+Gemini Innovation Resource Chat Gem
+Invention disclosures are more than documenting an idea or method or complying with
+institutional policies
+—they are a way to help you identify specific claims, home in on novelty, and understand how an invention might
+advance your professional goals
+through impact, new research opportunities, funding, collaboration, or commercialization.
+We produced a small toolset to help: a simple prompt package that can be used within approved AI providers to guide the disclosure and provide real-time feedback.
+The companion augments the Office of Technology Management (OTM) disclosure process, providing you with a single deliverable, whether your invention is ready to disclose or you’re simply exploring the disclosure process on a nascent idea.
+Using the Companion
+Only use a
+WashU-supported AI tool
+that is approved for institutional use and that protects the confidentiality of unpublished inventions. Consumer ChatGPT, public Gemini, and similar products may not provide the confidentiality protections required for unpublished inventions. If you are unsure, stop and ask OTM (
+otm@wustl.edu
+) or WashU IT before describing the invention.
+Using the Invention Disclosure Companion with Gemini EDU (free for WashU faculty and staff).
+We suggest switching the model to “Pro” mode. If asked how to proceed, indicate the agent’s role is to be the interviewer.
+The companion
+GitHub README
+outlines steps for inventors:
+Open an
+institutionally approved
+AI chat.
+Load the agent file into that tool:
+Preferred:
+Download
+agent-prompt.md
+, then drag the file into the agent interface (or attach / upload it if the product supports that). This file includes the interview instructions
+and
+an up-to-date, extensive reference to public OTM resources.
+Secondary:
+Download
+invention-interview.md
+(interview prompt only, no OTM knowledgebase), or open
+prompts/invention-interview.md
+, copy the
+entire
+file, and paste it as the first message or system / custom instructions.
+Ensure that the agent is acting as an interviewer and answer the confidentiality question first. Describe the invention only after you can confirm the tool is approved.
+Complete the short interview. Download the brief (
+OTM-companion-brief.docx
+when the AI can produce it).
+File your disclosure in
+InnovateIP
+and
+upload the brief as a companion attachment
+. You may also copy the Invention Description into the form. The brief does not replace the form.
+The Resulting Brief.
+A ~2 page document outlining your invention: simple, digestible, and AI-enhanced.
+Under the Hood
+The first step in constructing this tool was to systematically capture the public OTM website resources for inclusion in the agent prompt. The README, therefore, provides a
+latest build
+date.
+The second step was reviewing OTM’s disclosure form to generate the interview-style agent prompt. We were keen to not replicate this in full, as it is still the primary method for submitting a disclosure and will contain several more fields concerning funding, ethics, and materials involved.
+Where an agent helps.
+The prompt goes beyond being a simple form duplicater. It helps you define specific aspects of the invention worth highlighting to an intellectual property (IP) specialist. It can perform a preliminary search for related technologies and potential prior art—note, the legal analysis is
+still
+up to OTM. Finally, since it has context from OTM, it provides potential routes to achieve your professional goals with the invention.
+Conclusion
+We’re working on even more tools to help navigate the enormous number of institutional and regional innovation resources. You can read more about
+our vision for innovation
+for the Department of Neuroscience. Stay tuned and
+sign up for my newsletter
+for the monthly pulse.

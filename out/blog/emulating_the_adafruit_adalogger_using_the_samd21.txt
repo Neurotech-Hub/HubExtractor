@@ -1,0 +1,115 @@
+Love the Adafruit/Arduino ecosystem? Here’s how to get a custom PCB using the SAMD21 off the ground.
+Summary
+The
+ATSAMD21G18
+is the foundation for many Arduino boards, boasting a Cortex-M0+ CPU operating up to 48 MHz with 256KB of program memory. You will find this chip in the Arduino Zero, MKR, and Nano series, as well as in Adafruit’s M0 products.
+Somehow, Adafruit leads Arduino themselves in terms of ready-to-use products with their Feather line. Their extensive tutorials and open source code/schematics make transitioning from a prototype-to-production a no brainer.
+We’ve found a lot of utility in building around their pin maps
+—for example, using the
+Adafruit Feather M0 Adalogger
+as a template—taking the guesswork out of pin functions and Arduino IDE compatibility. The only kicker is you need to initialize custom hardware with a bootloader before the USB lines will be ready to work with Arduino.
+Hardware setup
+You will need a spare “bootloading” Feather M0 Adalogger to run as the host. It runs
+flash_from_SD
+sketch which requires
+Adafruit DAP
+and
+Adafruit ImageReader
+library, reads
+fw.bin
+from the onboard microSD card, and writes that image into a target SAMD21 over SWD.
+Install
+Adafruit SAMD
+boards and above mentioned libraries. In the Arduino IDE, select
+Adafruit Feather M0 Adalogger
+. If that name is missing from the board list, select
+Adafruit Feather M0
+.
+First-time SWD touch points
+The first flash of any SAMD21 uses the pads, because USB is not available yet. Your custom board needs to expose the pins below for the bootloader.
+Feather M0 Adalogger
+Signal
+SAMD21 target
+Pin 12
+SWDIO
+SWDIO pad
+Pin 11
+SWCLK
+SWCLK pad
+Pin 9
+SWRST
+RESET pad
+GND
+GND
+GND
+3.3V
+3.3V
+3.3V
+You can use this
+5-pin test clip module
+to clip onto 2.54mm spaced pads.
+Run the bootloader sketch
+We highly recommend using a current-limiting power supply across 3.3V and GND before trying to bootload to ensure your custom PCB doesn’t have critical power issues.
+USB bootloader image is from
+ArduinoCore-samd
+renamed to
+fw.bin
+. The rename keeps the bootloader step to one filename in the sketch.
+Download
+fw.bin
+and copy it to the root of the bootloading microSD card.
+Upload
+flash_from_SD
+sketch to the Feather M0 Adalogger.
+Connect your 5 programming points outlined in the table above.
+Open the Serial Monitor at
+115200
+baud. The sketch waits in
+while (!Serial)
+until the monitor is open, then connects, identifies the chip, erases, and programs.
+A successful run looks like this. The number after
+Programming...
+is how many milliseconds the write took.
+Initializing SD card...
+Card initialized
+Connecting...
+Found Target: … Flash size: … Flash pages: …
+Erasing... done.
+Programming... …
+Verifying... …
+Protecting boot region... 8 KB
+Target released.
+Check the PC for the target's USB device.
+Done!
+When programming finishes, the bootloader Adalogger’s red LED on pin 13 blinks. The sketch halts on an error and prints the reason.
+If successful,
+your custom board can now connect over USB and be programmed as an Adafruit Adalogger
+. This workflow can be adjusted for other compatible SAMD-based devices with SWD access.
+Didn’t work?
+Nothing prints.
+Open the Serial Monitor. The Feather waits for that connection before it touches the card or the target.
+Card failed, or not present.
+Re-seat the card and confirm it is FAT with
+fw.bin
+in the root. The SD clock speed may be too high. The modified
+flash_from_SD
+example falls back from 50 MHz to 12 MHz and 4 MHz.
+Couldn’t open file.
+The card mounted, and
+fw.bin
+is missing or named differently. Download it again
+fw.bin
+.
+Connecting… then an error.
+Check the three touch points and shared ground. Pin 12 goes to SWDIO, pin 11 to SWCLK, and pin 9 to RESET.
+Unknown device found.
+The link came up, and the chip ID is outside the SAMD parts this example knows. Confirm the target is a SAMD21 with 3.3 V power.
+Real-world applications
+We use this approach in a
+Stepscreen
+SAMD21-based PCB that controls a stepper motor and provides a display interface for research equipment, including
+rodent treadmills
+, syringe pumps, and
+tensioned support systems for rodent unloading
+.
+Installing the bootloader is a one-time setup step that enables USB programming through the Arduino IDE. After that, we can update the firmware for each application over USB without reconnecting the SWD programmer.

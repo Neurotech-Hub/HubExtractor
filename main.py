@@ -68,28 +68,36 @@ def main():
     print("Creating content index...")
     print(f"{'='*60}")
     
-    if Path("create_content_index.py").exists():
-        if run_script("create_content_index.py", "Generate master content index"):
-            success_count += 1
-    else:
-        print("Warning: create_content_index.py not found, skipping...")
-    
+    post_scripts = [
+        ("create_content_index.py", "Generate master content index"),
+        ("build_site.py", "Rebuild static API + GitHub Pages UI from out/"),
+    ]
+    for script_name, description in post_scripts:
+        if Path(script_name).exists():
+            if run_script(script_name, description):
+                success_count += 1
+        else:
+            print(f"\nWarning: {script_name} not found, skipping...")
+
+    expected = len(scripts) + len(post_scripts)
+
     # Summary
     print(f"\n{'='*60}")
     print("EXTRACTION COMPLETE")
     print(f"{'='*60}")
-    print(f"Successful extractions: {success_count}/{len(scripts) + 1}")
+    print(f"Successful steps: {success_count}/{expected}")
     print(f"Finished at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     
-    if success_count == len(scripts) + 1:
+    if success_count == expected:
         print("\n✅ All extractions completed successfully!")
         print("Content available in:")
-        print("  - out/newsletters/ (Newsletter content)")
+        print("  - out/newsletter/ (Newsletter content)")
         print("  - out/website/ (Static pages)")
         print("  - out/blog/ (Blog posts)")
         print("  - out/content_index.json (Master index)")
+        print("  - docs/ (API + Pages UI)")
     else:
-        print(f"\n⚠️  {len(scripts) + 1 - success_count} extraction(s) failed")
+        print(f"\n⚠️  {expected - success_count} step(s) failed")
         print("Check the output above for details")
 
 if __name__ == "__main__":

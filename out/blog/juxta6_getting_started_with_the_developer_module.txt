@@ -1,0 +1,41 @@
+Juxta6 is our sixth generation social proximity data logger. The developer module is based on the
+Nordic nRF54L15 Tag
+which has been modified to support external memory and light measurements via an onboard phototransistor.
+Ready to analyze your data or want a case study?
+View the
+Juxta6 Utilities
+to plot in your browser or review pyJuxta, a purpose-built Python library with a sample experiment.
+Getting Started
+You must first be invited to, and download
+TestFlight for iOS
+, Apple’s official beta tester app that will remain in sync with developer updates. Start with the video below for basic hardware orientation and app usage.
+Frequently Asked Questions
+How long does the battery last?
+Battery life depends on the device mode and degrades in extreme cold. When the battery reaches 2.6V, the device will enter a non-operational low power mode and blink the red LED until the battery fully drains: this avoids low voltage memory corruption.
+Mode
+Current (µA)
+Estimated Runtime (days)
+Shelf
+29
+309
+Connectable Advertising
+265
+31
+Connected
+413
+19
+Operating: adv2/scan30
+141
+61
+Operating: adv5/scan30
+128
+68
+Operating: adv5/scan60
+95
+93
+Estimated CR2032 battery life at 20–21°C with a 2.6 V cutoff, assuming a fresh 225 mAh cell and load-dependent usable capacity.
+How does distance and orientation affect signal strength?
+Juxta uses the received signal strength indicator (RSSI) native to Bluetooth Low Energy to determine the proximity of two devices. The developer module benefits from two orthogonal antennas where the RSSI logged is the maximum RSSI found between the two, mitigating some of the orientation effects. However, enclosure geometry and body effects will affect radio signal characteristics.
+You can perform calibration yourself by entering the Orientation Calibration from the Info tab in the Juxta6 iOS app.
+How do GPS coordinates get logged?
+GPS coordinates are logged to the device during device configuration using the iOS device’s satellite connection. If you want to use GPS coordinates to log base station location, make sure configuration occurs at the intended deployment site.

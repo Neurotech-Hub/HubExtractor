@@ -1,77 +1,99 @@
-The mission of the Neurotech Hub is to accelerate progress in neuroscience by providing cutting-edge technical services on demand. We
-seek
-,
-test
-, and
-deploy
+We do innovation.
+Custom devices, electronics, and training that take neuroscience ideas from sketch to
+working tool.
+Submit a project
+Watch the reel
+The mission of the Neurotech Hub is to accelerate research by providing cutting-edge technical
+services. We excel at creating
 paradigm-shifting
-or
+and
 bespoke
-technologies.
+methods and tools.
+130+
+Open Tools & Repositories
+24
+Departments Engaged
+62
+Research Groups Supported
 What we do
 Electronics
 Complex multi-layer flex and rigid PCBs
+Assembly, rework & soldering
 Bench testing & characterization
 3D Parts
 Bio-compatible (≥25µm)
-Wide-range of filaments
+Wide range of filaments
 3D design & consultation
-Other
+Fabrication
 Laser & textile cutting
+Acrylic, wood & vinyl parts
+Flexible & exotic materials
+Code & Training
+Embedded coding (Arduino, MATLAB, C)
 Specialized training
-And more…
+Finding (or making) the right tool
+Explore the lab and our equipment
+See inside the Hub
+Made here
+Tools designed and built in our lab, ready for yours.
+ACORN: Autonomous Configurable Outdoor Replay Node
+Set the day on your phone. ACORN plays it, logs it, and sleeps until the next event.
+Pre-order from $799
+Body Event Analysis Module 3 (BEAM3)
+BEAM3 is a low-power, in-cage environmental data logger focusing on capturing small animal movements.
+Starting at $249
+Hub Wheel with Hublink
+This running wheel will report wheel turns, light levels, temperature, pressure, and even air contaminants. The best thing? It will last over a month on a single charge, due to low-power engineering.
+Starting at $229
+Motorized Rodent Treadmill
+Our rodent treadmill aims to provide a budget-friendly, variable speed treadmill in 2″ and 3″ versions for mice and rats.
+Starting at $599
+Posts pagination
+1
+of
+3
+Next Page
+Browse the store
+We’re the bridge between nascent idea and usable,
+scalable neurotechnology.
+Matt Gaidica, PhD
+Director, Neurotech Hub
 Let’s build something great.
-Are you interested in creating a piece of equipment, implementing a new technology, or figuring out how to make your idea come to life? We can help.
+Are you interested in creating a piece of equipment, implementing a new technology, or figuring out how to make
+your idea come to life? We can help.
 Submit a project
-How do I get started with the Neurotech Hub?
-Head to our
-Membership
-page and find a plan that fits, and then
-Get in Touch
-.
-We can also work on an hourly basis or collaborate on funding.
-Request Training
-to get a tour of the Hub and familiarize yourself with our equipment and safety protocols. We will require a cost center to be on file at this point.
-Schedule
-your equipment so we know
-who
-,
-what
-, and
-when
-.
 Monthly newsletter
-Subscribing to our newsletter is the
+Twelve emails a year. That’s it.
+Subscribing is the
 best
-way to stay tuned:
-12 emails a year, that’s it.
-Newsletter Signup
+way to keep up with new tools, projects, and events from the Hub.
 First Name
 *
 Last Name
 *
-Email
+Email Address
 *
-Submit
-If you are human, leave this field blank.
-This form is protected by reCAPTCHA and the Google
-Privacy Policy
-and
-Terms of Service
-apply.
-Δ
-Our work
-Dr. Gaidica takes on Director of Innovation
-August 15, 2026
-I’m excited to be appointed the inaugural Director of Innovation in the Department of Neuroscience at Washington University School of Medicine. This role feels like a natural next step in a career that has consistently lived at the intersection of engineering, neuroscience, entrepreneurship, and product development. Before academia, I built and operated technology businesses and […]
-Getting Started with Hub Wheel
-May 28, 2026
-The definitive guide to getting your Hub Wheel running. Summary The Hub Wheel is shipped with firmware (view on GitHub) to enable low power data logging at startup to a CSV file on the provided micro SD memory card. On the memory card includes a meta.json file that include specific settings that dictate many aspects […]
-Threading a 28-BYJ48 Stepper Motor Shaft
-May 5, 2026
-The 28-BYJ48 is a fantastic, widely available workhorse of a motor. The big issue I commonly see when driving a non-orthogonal load is that the coupler can lift away from the body. Machined couplers provide a better, more uniform interface to drive down a locking screw, but 3D-printed parts will never be that precise. In […]
+Latest issue · November 2026
+The Ambidextrous Mind
+This month’s newsletter opens with a vignette on the ambidextrous mind—knowing when to zoom out and
+when to zoom in. Then we share a WashU guide to Neuroscience 2026, open the hood on HubTracker, The
+Daily, Signals, NextMove, and our project utilities, and highlight collaborations from ARPA-H
+SPECTRA and Spatial Foraging to Kepecs Lab, Wake Forest, and an ICU canopy with Dr. Rosengart.
+Read the issue
+Past
+issues
+What’s New
+Juxta6: Getting Started with the Developer Module
+November 11, 2026
+Juxta6 is our sixth generation social proximity data logger. The developer module is based on the Nordic nRF54L15 Tag which has been modified to support external memory and light measurements via an onboard phototransistor. Getting Started You must first be invited to, and download TestFlight for iOS, Apple’s official beta tester app that will remain […]
+Disrupt Neuroscience 2026: A Wild Success
+October 28, 2026
+On October 23, 2026, the Department of Neuroscience and Office of Technology Management hosted Disrupt Neuroscience, a live podcast event. We were joined by our talented academic community as well as over fifteen local luminaries spanning domains from venture capital to marketing, along with commercialization experts from BioSTL and BioGenerator. Below, we’ve exported the audio […]
+Emulating the Adafruit Adalogger using the SAMD21
+October 27, 2026
+Love the Adafruit/Arduino ecosystem? Here’s how to get a custom PCB using the SAMD21 off the ground. Summary The ATSAMD21G18 is the foundation for many Arduino boards, boasting a Cortex-M0+ CPU operating up to 48 MHz with 256KB of program memory. You will find this chip in the Arduino Zero, MKR, and Nano series, as […]
 Posts pagination
 1
 of
-9
+11
 Next Page

@@ -86,6 +86,31 @@ the card requires that the card is properly oriented: the flap will fold back ov
 LOCK>>>
 direction.
 The Hub Wheel will flash alternating green/blue LEDs if the device boots and does not recognize the memory card: this represents an error state and the wheel will not operate.
+Checking and Setting the RTC
+The real-time clock (RTC) keeps track of the date and time used for data logging. The clock syncs automatically with Hublink. In the standalone application, manual adjustment is required if the time is off.
+Connect the Hub Wheel board to your computer using a USB-C data cable.
+Open the Arduino IDE and select the board’s serial port under
+Tools > Port
+. Open the Serial Monitor under
+Tools > Serial Monitor
+.
+With the Serial Monitor open, press the board’s reset button. Within 3 seconds of reset, type
+e
+into the Serial Monitor and click Send or press Enter to enter the interactive editor. If you miss this window, press reset and try again.
+Send
+rtc
+to display the current RTC date and time.
+If the displayed date or time is incorrect, set the RTC using the command format below. Replace the date, time, and GMT/UTC offset with the correct values for your location.
+rtc set YYYY-MM-DD HH:MM:SS +/-HH:MM
+Use a 24-hour clock and include either
++
+or
+-
+before the timezone offset, not both. For example, to set the clock to May 28, 2026, at 2:30 PM with a GMT/UTC offset of minus 5 hours:
+rtc set 2026-05-28 14:30:00 -05:00
+For additional commands and firmware documentation, see the
+Hublink Raven Node repository
+.
 Hublink Gateway
 Hublink Gateways come pre-configured to seek any Bluetooth advertisement from Hublink devices. See the
 Hublink Docs

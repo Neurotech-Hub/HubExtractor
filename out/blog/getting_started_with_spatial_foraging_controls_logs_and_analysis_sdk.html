@@ -1,0 +1,528 @@
+<p class="wp-block-paragraph">The Spatial Foraging Module controller is a Raspberry Pi 5 <em>base station</em> plus one or more foraging nodes. The base station discovers nodes, lets you drive them by hand, runs behavioral tasks, and writes a single session log you can take off the Pi for analysis.</p>
+
+
+
+<p class="wp-block-paragraph">This guide gets you from a powered rig to a experiment session to analysis SDK.</p>
+
+
+
+<h2 class="wp-block-heading">The Developer GUI</h2>
+
+
+
+<p class="wp-block-paragraph">The main window is one live view of the whole rig: a broadcast and menu bar at the top, a tile per node, an experiment panel, optional BNC sync I/O, and a scrolling event log.</p>
+
+
+
+<pre class="wp-block-code"><code>cd Project/SFM/packages/dev_gui
+python run.py</code></pre>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="714" data-attachment-id="2404" data-permalink="https://neurotechhub.wustl.edu/getting-started-with-spatial-foraging-controls-logs-and-analysis-sdk/gui-1-2/" data-orig-file="https://neurotechhub.wustl.edu/files/2026/08/GUI-1-1.png" data-orig-size="1323,922" data-comments-opened="1" data-image-title="GUI (1)" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2026/08/GUI-1-1-1024x714.png" src="https://neurotechhub.wustl.edu/files/2026/08/GUI-1-1-1024x714.png" alt="" class="wp-image-2404" srcset="https://neurotechhub.wustl.edu/files/2026/08/GUI-1-1-1024x714.png 1024w, https://neurotechhub.wustl.edu/files/2026/08/GUI-1-1-350x244.png 350w, https://neurotechhub.wustl.edu/files/2026/08/GUI-1-1-768x535.png 768w, https://neurotechhub.wustl.edu/files/2026/08/GUI-1-1.png 1323w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<ol class="wp-block-list">
+<li>Launch the Developer GUI and click <strong>Start Session</strong>. (Note: default path for logs is external &#8216;media/base-station-xx/Storage/sfm_logs&#8217;)</li>
+
+
+
+<li>Confirm every node tile comes online.</li>
+
+
+
+<li>Calibrate presence pads with empty cages. To change the sesitivity update the threshold from &#8216;Developer Menu&#8217;.</li>
+
+
+
+<li>For experiment: Name a session, pick a template, define all parameters and press <strong>Start</strong>.</li>
+
+
+
+<li>Copy the session CSV off the Pi when you are done.</li>
+</ol>
+
+
+
+<h3 class="wp-block-heading">Top bar — global controls</h3>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Re-discover</strong> — Wipes the saved MAC<img src="https://s.w.org/images/core/emoji/17.0.2/72x72/2194.png" alt="↔" class="wp-smiley" style="height: 1em; max-height: 1em;" />ID map, tells every node to forget its ID, then rediscovers from scratch. Use this when IDs are wrong or a node was swapped. <strong>Do not click it mid-session unless you intend to rebuild identity.</strong></li>
+
+
+
+<li><strong>Dispense All</strong> — Broadcasts a pellet dispense to every node.</li>
+
+
+
+<li><strong>Recover All</strong> — Broadcasts Recover: stops motion and clears a latched fault on every node and change status to ideal.</li>
+
+
+
+<li><strong>Ping All</strong> — Connectivity check. A healthy node answers with a Pong in the event log.</li>
+
+
+
+<li><strong>Calibrate Presence</strong> — Opens a confirm dialog, then broadcasts a pad recalibration. Every cage must be <em>empty and undisturbed</em> for ~5 seconds. Calibrating with an animal present writes a threshold above real presence and that node will stop detecting until you calibrate again. Disabled while an experiment is running.</li>
+
+
+
+<li><strong>Developer Menu</strong> — Runtime tuning that would otherwise need a firmware reflash. Today this is the presence-detection factor (<code>threshold = mean + factor × std_dev</code>), applied to all nodes.</li>
+
+
+
+<li><strong>Heartbeat (s)</strong> + <strong>Apply HB</strong> — Only for developer debugging. How often each node sends a status snapshot. Default is 60 s. Apply broadcasts the new interval; it does not require a reboot.</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">Nodes — one tile per feeder</h3>
+
+
+
+<p class="wp-block-paragraph">Each tile is a live snapshot of that node. The header label is editable (e.g. <em>Left</em> / <em>Right</em>); the CAN ID and MAC underneath are identity.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Status</strong> (dot + text) is the high-level state: <code>OFFLINE</code>, <code>LOADED</code> (pellet on the raised plate), <code>EMPTY</code> (plate raised with no pellet — a no-feed / mimic cycle, not a fault), or a fault instruction. Hover the status text for the EMPTY note.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Sensors</strong> update from both immediate events and heartbeats:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>HB</strong> — Time since the last heartbeat. A stale value means the node dropped off the bus.</li>
+
+
+
+<li><strong>Presence</strong> — Capacitive pad (animal at this feeder).</li>
+
+
+
+<li><strong>Pellet</strong> — Pellet on the plate.</li>
+
+
+
+<li><strong>Load</strong> — Load-position sensor (hopper / load station).</li>
+
+
+
+<li><strong>Dome</strong> — Access dome open or closed.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Per-node buttons:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Dispense</strong> — Run one pellet cycle on this node only. No-ops if the node is halted, already mid-cycle, or already has a pellet on the plate.</li>
+
+
+
+<li><strong>Recover</strong> — Clear this node’s fault latch and re-enable dispense. After a jam, recover the tile (or Recover All) before expecting pellets again. Other nodes keep running while one is halted.</li>
+
+
+
+<li><strong>Ping</strong> — Connectivity check for this node only.</li>
+
+
+
+<li><strong>AssignId</strong> — For developer use case only. Reassign the CAN ID using the number field next to the button. Requires a known MAC from a previous ANNOUNCE or REJOIN; it does not broadcast. Run discovery first if MAC shows as unknown.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">Experiment — run a task</h2>
+
+
+
+<p class="wp-block-paragraph">Nodes stay “dumb”: commands in, events out. The experiment engine decides <em>when</em> to dispense and <em>how</em> to react. The form under this header is generated from the template’s JSON — you do not write GUI code to add a parameter.</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Session name</strong> — Required. Start stays disabled until you type one. The name becomes one CSV, <code>&lt;log_dir&gt;/&lt;name&gt;.csv</code> (non-alphanumeric characters collapse to <code>_</code>). Reusing a name <em>appends</em> and increments <code>run_id</code>, so a session can resume across GUI restarts without overwriting history. Prefer a stable convention such as <code>cohortA_sub03_day1</code>.</li>
+
+
+
+<li><strong>Template</strong> — Built-ins include <strong>Free Feeding</strong>, <strong>Fixed and Random</strong>, <strong>Probability Delivery</strong>, and <strong>Two-Armed Bandit</strong>. The grey description under the header updates to match.</li>
+
+
+
+<li><strong>Start / Stop</strong> — Start locks the whole form until Stop (or the run ends on its own via duration / pellet cap). At the moment the session actually activates, every node flashes its status LED (~500 ms) and the base station fires a coincident BNC OUT pulse so camera footage can be aligned.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Parameters change with the template. Two-Armed Bandit, for example:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Arms</strong> — Exactly two nodes. <strong>All / None</strong> are shortcuts on templates that use a node checkbox row.</li>
+
+
+
+<li><strong>Trials per block</strong> — The rich/lean arm assignment flips after this many trials.</li>
+
+
+
+<li><strong>Rich-arm probability</strong> — Chance the rich arm delivers on a given trial (lean arm is <code>1 − this</code>).</li>
+
+
+
+<li><strong>Advance to next trial</strong> — <code>fixed_delay</code> (wait N seconds) or <code>presence_clear</code> (wait until the animal leaves the pads).</li>
+
+
+
+<li><strong>Fixed delay (s)</strong> / <strong>Duration (min)</strong> / <strong>Max pellets</strong> — Pacing and stop conditions. Duration or max pellets of <code>0</code> means no limit on that axis.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">While running, the status line shows pellets delivered and elapsed time. The node tiles and event log stay live — experiment commands appear as the same <strong>COMMAND</strong> rows.</p>
+
+
+
+<h3 class="wp-block-heading">BNC Sync (beta)</h3>
+
+
+
+<p class="wp-block-paragraph">Collapsed by default. This is base-station GPIO (not CAN) for aligning electrophysiology, imaging, or an external trigger.</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>BNC IN 0 / BNC IN 1</strong> — Per-edge action (rising and falling, independently). Leave an edge as <code>(none)</code> to ignore it. Built-in actions: <code>dispense_all</code>, <code>recover_all</code>, <code>ping_all</code>, <code>reqstatus_all</code>, <code>start_experiment</code>, <code>stop_experiment</code>. Check <strong>Enabled</strong> to arm the input.</li>
+
+
+
+<li><strong>BNC OUT</strong> — Pulse width in milliseconds, plus a <strong>Trigger</strong> matched against incoming CAN event names (or <code>any_event</code>). Session start also pulses OUT so video can be locked to the log.</li>
+
+
+
+<li><strong>Manual Pulse</strong> — Fires a one-shot OUT pulse for bench testing, regardless of the enable checkbox.</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">Event log</h3>
+
+
+
+<p class="wp-block-paragraph">A live table of every command, node event, BNC edge, and experiment row.</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Node / Type filters</strong> — Narrow the view. Type includes COMMAND, EVENT, EXPERIMENT, BNC, and similar.</li>
+
+
+
+<li><strong>Clear</strong> — Clears the on-screen ring buffer only. It does not delete the CSV.</li>
+
+
+
+<li><strong>Export</strong> — Writes the current on-screen buffer to a file (a snapshot, not a substitute for auto-save).</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Columns: <strong>Time</strong>, <strong>Node</strong>, <strong>Dir</strong> (<code>TX</code> / <code>RX</code>), <strong>Type</strong>, <strong>Event</strong> (e.g. <code>DomeOpened</code>, <code>MousePresence Detected</code>), <strong>ID</strong> and <strong>Data</strong> (raw CAN hex), and <strong>Details</strong> (human-readable fields).</p>
+
+
+
+<h2 class="wp-block-heading">Logging structure</h2>
+
+
+
+<p class="wp-block-paragraph">Until you name an experiment, traffic lands in a timestamped file such as <code>session_YYYYMMDD.csv</code>. Starting a named run switches to <code>&lt;session&gt;.csv</code> in the same directory. Heartbeats always go to a sibling <code>&lt;name&gt;_heartbeats.csv</code> so the main file stays event / command / experiment traffic.</p>
+
+
+
+<p class="wp-block-paragraph">Both files share one 15-column schema:</p>
+
+
+
+<pre class="wp-block-code"><code>timestamp_iso, timestamp_ms, elapsed_s, session, run_id, trial,
+source, direction, node_id, frame_type, event_name,
+raw_id_hex, raw_data_hex, fields_json, details</code></pre>
+
+
+
+<ul class="wp-block-list">
+<li><strong>run_id</strong> — Increments each time the same session name is started. Scope analysis to <code>(session, run_id)</code>; a single CSV can hold several runs.</li>
+
+
+
+<li><strong>trial</strong> — Delivery-cycle counter, mirrored onto every row (CAN and experiment) once the engine calls <code>next_trial()</code>.</li>
+
+
+
+<li><strong>fields_json</strong> — Lossless structured payload. Prefer this over parsing <strong>details</strong> when you write analysis code.</li>
+
+
+
+<li><strong>elapsed_s</strong> — Resets to 0 when a session name is reopened. Prefer wall time (<code>timestamp_ms</code>) if you stitch runs together.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">That is enough to find a file, tell runs apart, and know which column is canonical. How to load these CSVs, compute metrics, and render reports is the analysis SDK (below).</p>
+
+
+
+<h2 class="wp-block-heading">GUI, experiments, and custom designs</h2>
+
+
+
+<p class="wp-block-paragraph">This post is the operator walkthrough. The source of truth for installing, extending, and authoring lives in the repo:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Install, run, simulator, CLI</strong> — <a href="https://github.com/Neurotech-Hub/SFM/blob/main/packages/dev_gui/README.md">packages/dev_gui/README.md</a></li>
+
+
+
+<li><strong>Author a custom experiment</strong> (Python <code>build()</code> factory + JSON parameters that drive the GUI form) — <a href="https://github.com/Neurotech-Hub/SFM/blob/main/packages/dev_gui/base_station/experiment/README.md">Writing Custom Experiment Templates</a></li>
+
+
+
+<li><strong>Headless runs</strong> (no GUI) — same experiment README, plus <code>python run_experiment.py --list</code> from <code>tools/dev_gui/</code></li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Short version of the design split: drop <code>templates/&lt;name&gt;.py</code> and <code>experiments/&lt;name&gt;.json</code> into the tree and the GUI form appears. Nodes stay command/event devices; your template decides the schedule.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">Analysis and reporting</h2>
+
+
+
+<p class="wp-block-paragraph">The base station records. Perform your analysis from anywhere.</p>
+
+
+
+<pre class="wp-block-code"><code>sfm-report --list
+sfm-report 'your session name' --open</code></pre>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="804" data-attachment-id="2410" data-permalink="https://neurotechhub.wustl.edu/getting-started-with-spatial-foraging-controls-logs-and-analysis-sdk/report/" data-orig-file="https://neurotechhub.wustl.edu/files/2026/08/report.png" data-orig-size="1217,955" data-comments-opened="1" data-image-title="report" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2026/08/report-1024x804.png" src="https://neurotechhub.wustl.edu/files/2026/08/report-1024x804.png" alt="" class="wp-image-2410" srcset="https://neurotechhub.wustl.edu/files/2026/08/report-1024x804.png 1024w, https://neurotechhub.wustl.edu/files/2026/08/report-350x275.png 350w, https://neurotechhub.wustl.edu/files/2026/08/report-768x603.png 768w, https://neurotechhub.wustl.edu/files/2026/08/report.png 1217w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><code>sfm-analysis</code> is a separate package you install on a laptop (Windows, macOS, Raspberry Pi or other Linux).</p>
+
+
+
+<p class="wp-block-paragraph">Install, CLI, and the Python API: <a href="https://github.com/Neurotech-Hub/SFM/blob/main/packages/sfm-analysis/README.md">packages/sfm-analysis/README.md</a>. <br>Field-by-field reference (every log column, event name, and derived metric): <a href="https://github.com/Neurotech-Hub/SFM/blob/main/packages/sfm-analysis/docs/ANALYSIS_GUIDE.md">Analysis Guide</a>. PyPI: <a href="https://pypi.org/project/sfm-analysis/">sfm-analysis</a>.</p>
+
+
+
+<h3 class="wp-block-heading">Install</h3>
+
+
+
+<p class="wp-block-paragraph">On the machine that will read the logs (usually your laptop, not the Pi):</p>
+
+
+
+<pre class="wp-block-code"><code>pip install sfm-analysis</code></pre>
+
+
+
+<p class="wp-block-paragraph">On the base station itself you can also run <code>python run_report.py</code> from <code>packages/dev_gui</code> — that is a thin wrapper around the same CLI, with the station’s log-directory auto-detection already wired in.</p>
+
+
+
+<h3 class="wp-block-heading">Report a session you recorded</h3>
+
+
+
+<p class="wp-block-paragraph">Copy file for a named session — <code>&lt;session&gt;.csv</code> — into a folder on the analysis machine. Then:</p>
+
+
+
+<pre class="wp-block-code"><code># See what the folder contains
+sfm-report --log-dir /path/to/sfm_logs --list
+
+# One session, opened in the browser
+sfm-report --log-dir /path/to/sfm_logs cohortA_sub03_day1 --open
+
+# Or pass the CSV path directly
+sfm-report /path/to/sfm_logs/cohortA_sub03_day1.csv --open</code></pre>
+
+
+
+<p class="wp-block-paragraph">If you skip <code>--log-dir</code>, the CLI looks in <code>$SFM_LOG_DIR</code>, then an attached drive’s <code>sfm_logs/</code> folder, then <code>~/sfm_logs</code> — the same search the GUI uses on the Pi.</p>
+
+
+
+<p class="wp-block-paragraph">Useful optional flags:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong><code>--open</code></strong> — Open the HTML in the default browser when done.</li>
+
+
+
+<li><strong><code>--run N</code></strong> — A CSV can hold several runs (reusing a session name appends and increments <code>run_id</code>). This reports only that run.</li>
+
+
+
+<li><strong><code>--design NAME</code></strong> — Force a report layout instead of picking one from the session’s experiment field. <code>sfm-report --list-designs</code> lists them. Two-armed bandit sessions pick the bandit design on their own; anything unknown falls back to <code>default</code>.</li>
+
+
+
+<li><strong><code>--check-names</code></strong> — Show how each session name parses into subject / cohort / day. Matches the naming convention suggested in the Experiment panel (<code>cohortA_sub03_day1</code>).</li>
+
+
+
+<li><strong><code>--out</code></strong> / <strong><code>-o</code></strong> — Output file (one session) or directory (many).</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">What a report is</h3>
+
+
+
+<p class="wp-block-paragraph">One self-contained <code>.html</code> file. Email it, drop it on a drive, open it later with the network unplugged. Charts are inline; nothing is fetched from the web.</p>
+
+
+
+<p class="wp-block-paragraph">On screen, the report embeds an interactive timeline for the whole run:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Drag on the main view to brush-select a range and zoom into it.</li>
+
+
+
+<li>Drag the overview strip (thin bar above the main view) to pan.</li>
+
+
+
+<li>Scroll to zoom, centered on the cursor. <strong>Reset zoom</strong> returns to the full run.</li>
+
+
+
+<li>Hover shows wall-clock time, time-of-day, and time into the run — all on the <em>recording rig’s</em> clock, not the laptop you are viewing on.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Print with Ctrl+P / Cmd+P. The interactive view cannot run on paper, so the static raster panels (hidden on screen) still print. For a guaranteed script-free file, add <code>--no-explorer</code>.</p>
+
+
+
+<p class="wp-block-paragraph">The design is chosen from the experiment that wrote the log. A two-armed-bandit session gets choice / win-stay-lose-shift / reversal views; a free-feeding session does not. Long runs paginate the printed timeline; a run that spans two or more calendar days also gets an actogram (one row per day, night phase shaded).</p>
+
+
+
+<h3 class="wp-block-heading">Several sessions at once</h3>
+
+
+
+<pre class="wp-block-code"><code># Every session matching a glob, one comparative HTML
+sfm-report --log-dir /path/to/sfm_logs "cohortA_*" --combine -o cohortA.html
+
+# Everything in the folder since a date
+sfm-report --log-dir /path/to/sfm_logs --all --since 2026-08-01 --combine</code></pre>
+
+
+
+<p class="wp-block-paragraph"><code>--align</code> controls how combined sessions share an x-axis: <code>relative</code> (default, time from each run’s start), <code>wall</code> (rig wall-clock), <code>trial</code>, or <code>event:&lt;name&gt;</code> (align on the first occurrence of that event).</p>
+
+
+
+<h3 class="wp-block-heading">Ask your own question</h3>
+
+
+
+<p class="wp-block-paragraph">The HTML report is one consumer of the metrics. The same numbers are a Python API, so a custom figure is not a second pipeline. Start here:</p>
+
+
+
+<pre class="wp-block-code"><code>from sfm_analysis.analysis import load_session
+
+s = load_session("cohortA_sub03_day1")   # name, glob, or path
+cycles = s.cycles_table()                # one row per dispense cycle
+bouts  = s.bouts_table()                 # presence / dome / fault intervals</code></pre>
+
+
+
+<p class="wp-block-paragraph"><code>cycles_table()</code>, <code>bouts_table()</code>, <code>events_table()</code>, and <code>trials_table()</code> return plain lists of dicts. Drop them into pandas if you want (<code>pip install sfm-analysis[pandas]</code>); the core package does not require it.</p>
+
+
+
+<p class="wp-block-paragraph">If the CSV holds more than one run (a short aborted start, then the real session), <code>s.run()</code> picks the run with the most rows. Pass <code>run_id=</code> to be explicit.</p>
+
+
+
+<p class="wp-block-paragraph">Commented, runnable recipes live in the repo under <a href="https://github.com/Neurotech-Hub/SFM/tree/main/packages/sfm-analysis/examples/analysis"><code>packages/sfm-analysis/examples/analysis/</code></a> — retrieval latency by node, dome-open during presence, takes after a fault, and an inventory of a custom template’s own <code>EXP</code> event names. Each runs against the bundled demo session with no extra data:</p>
+
+
+
+<pre class="wp-block-code"><code>python examples/analysis/retrieval_latency_by_node.py</code></pre>
+
+
+
+<h3 class="wp-block-heading">Going further</h3>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Task-oriented (install, CLI, cookbook)</strong> — <a href="https://github.com/Neurotech-Hub/SFM/blob/main/packages/sfm-analysis/README.md">sfm-analysis README</a></li>
+
+
+
+<li><strong>What every field means</strong> (including <code>None</code> semantics, so a missing duration does not become a zero in an average) — <a href="https://github.com/Neurotech-Hub/SFM/blob/main/packages/sfm-analysis/docs/ANALYSIS_GUIDE.md">Analysis Guide</a></li>
+
+
+
+<li><strong>A report design for your own experiment</strong> (JSON design + Python analysis + HTML section, same split as GUI templates) — copy <a href="https://github.com/Neurotech-Hub/SFM/tree/main/packages/sfm-analysis/examples/report_design"><code>examples/report_design/</code></a>; walkthrough in Analysis Guide §9</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">Before you trust a number</h3>
+
+
+
+<p class="wp-block-paragraph">The logging section above is the file format. Three extra facts show up the first time you compute from it:</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Scope to <code>(session, run_id)</code>.</strong> Reopening a session name appends. An inter-trial interval that crosses a run boundary is meaningless. <code>load_session</code> splits this for you; do not sum the raw CSV.</li>
+
+
+
+<li><strong>Do not average <code>elapsed_s</code>.</strong> It resets when a session name is reopened. Use the SDK’s run-relative time (<code>.t</code>) or <code>timestamp_ms</code>.</li>
+
+
+
+<li><strong>Prefer the tables over grepping event names.</strong> Two different “Dome Opened” frames share a display name; pairing by name double-counts. A bout still open at session end is <em>censored</em> (<code>dur</code> is <code>None</code>), not zero-length. Pellet totals have a gap-corrected form when a CAN frame was lost — that is usually the number you want, not a naive <code>Loaded</code> row count.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">Using <code>load_session</code> and the tidy tables handles the first and third of those. The Analysis Guide spells out the rest, field by field.</p>

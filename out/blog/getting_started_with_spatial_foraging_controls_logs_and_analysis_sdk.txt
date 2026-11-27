@@ -1,0 +1,406 @@
+The Spatial Foraging Module controller is a Raspberry Pi 5
+base station
+plus one or more foraging nodes. The base station discovers nodes, lets you drive them by hand, runs behavioral tasks, and writes a single session log you can take off the Pi for analysis.
+This guide gets you from a powered rig to a experiment session to analysis SDK.
+The Developer GUI
+The main window is one live view of the whole rig: a broadcast and menu bar at the top, a tile per node, an experiment panel, optional BNC sync I/O, and a scrolling event log.
+cd Project/SFM/packages/dev_gui
+python run.py
+Launch the Developer GUI and click
+Start Session
+. (Note: default path for logs is external ‘media/base-station-xx/Storage/sfm_logs’)
+Confirm every node tile comes online.
+Calibrate presence pads with empty cages. To change the sesitivity update the threshold from ‘Developer Menu’.
+For experiment: Name a session, pick a template, define all parameters and press
+Start
+.
+Copy the session CSV off the Pi when you are done.
+Top bar — global controls
+Re-discover
+— Wipes the saved MAC
+ID map, tells every node to forget its ID, then rediscovers from scratch. Use this when IDs are wrong or a node was swapped.
+Do not click it mid-session unless you intend to rebuild identity.
+Dispense All
+— Broadcasts a pellet dispense to every node.
+Recover All
+— Broadcasts Recover: stops motion and clears a latched fault on every node and change status to ideal.
+Ping All
+— Connectivity check. A healthy node answers with a Pong in the event log.
+Calibrate Presence
+— Opens a confirm dialog, then broadcasts a pad recalibration. Every cage must be
+empty and undisturbed
+for ~5 seconds. Calibrating with an animal present writes a threshold above real presence and that node will stop detecting until you calibrate again. Disabled while an experiment is running.
+Developer Menu
+— Runtime tuning that would otherwise need a firmware reflash. Today this is the presence-detection factor (
+threshold = mean + factor × std_dev
+), applied to all nodes.
+Heartbeat (s)
++
+Apply HB
+— Only for developer debugging. How often each node sends a status snapshot. Default is 60 s. Apply broadcasts the new interval; it does not require a reboot.
+Nodes — one tile per feeder
+Each tile is a live snapshot of that node. The header label is editable (e.g.
+Left
+/
+Right
+); the CAN ID and MAC underneath are identity.
+Status
+(dot + text) is the high-level state:
+OFFLINE
+,
+LOADED
+(pellet on the raised plate),
+EMPTY
+(plate raised with no pellet — a no-feed / mimic cycle, not a fault), or a fault instruction. Hover the status text for the EMPTY note.
+Sensors
+update from both immediate events and heartbeats:
+HB
+— Time since the last heartbeat. A stale value means the node dropped off the bus.
+Presence
+— Capacitive pad (animal at this feeder).
+Pellet
+— Pellet on the plate.
+Load
+— Load-position sensor (hopper / load station).
+Dome
+— Access dome open or closed.
+Per-node buttons:
+Dispense
+— Run one pellet cycle on this node only. No-ops if the node is halted, already mid-cycle, or already has a pellet on the plate.
+Recover
+— Clear this node’s fault latch and re-enable dispense. After a jam, recover the tile (or Recover All) before expecting pellets again. Other nodes keep running while one is halted.
+Ping
+— Connectivity check for this node only.
+AssignId
+— For developer use case only. Reassign the CAN ID using the number field next to the button. Requires a known MAC from a previous ANNOUNCE or REJOIN; it does not broadcast. Run discovery first if MAC shows as unknown.
+Experiment — run a task
+Nodes stay “dumb”: commands in, events out. The experiment engine decides
+when
+to dispense and
+how
+to react. The form under this header is generated from the template’s JSON — you do not write GUI code to add a parameter.
+Session name
+— Required. Start stays disabled until you type one. The name becomes one CSV,
+<log_dir>/<name>.csv
+(non-alphanumeric characters collapse to
+_
+). Reusing a name
+appends
+and increments
+run_id
+, so a session can resume across GUI restarts without overwriting history. Prefer a stable convention such as
+cohortA_sub03_day1
+.
+Template
+— Built-ins include
+Free Feeding
+,
+Fixed and Random
+,
+Probability Delivery
+, and
+Two-Armed Bandit
+. The grey description under the header updates to match.
+Start / Stop
+— Start locks the whole form until Stop (or the run ends on its own via duration / pellet cap). At the moment the session actually activates, every node flashes its status LED (~500 ms) and the base station fires a coincident BNC OUT pulse so camera footage can be aligned.
+Parameters change with the template. Two-Armed Bandit, for example:
+Arms
+— Exactly two nodes.
+All / None
+are shortcuts on templates that use a node checkbox row.
+Trials per block
+— The rich/lean arm assignment flips after this many trials.
+Rich-arm probability
+— Chance the rich arm delivers on a given trial (lean arm is
+1 − this
+).
+Advance to next trial
+—
+fixed_delay
+(wait N seconds) or
+presence_clear
+(wait until the animal leaves the pads).
+Fixed delay (s)
+/
+Duration (min)
+/
+Max pellets
+— Pacing and stop conditions. Duration or max pellets of
+0
+means no limit on that axis.
+While running, the status line shows pellets delivered and elapsed time. The node tiles and event log stay live — experiment commands appear as the same
+COMMAND
+rows.
+BNC Sync (beta)
+Collapsed by default. This is base-station GPIO (not CAN) for aligning electrophysiology, imaging, or an external trigger.
+BNC IN 0 / BNC IN 1
+— Per-edge action (rising and falling, independently). Leave an edge as
+(none)
+to ignore it. Built-in actions:
+dispense_all
+,
+recover_all
+,
+ping_all
+,
+reqstatus_all
+,
+start_experiment
+,
+stop_experiment
+. Check
+Enabled
+to arm the input.
+BNC OUT
+— Pulse width in milliseconds, plus a
+Trigger
+matched against incoming CAN event names (or
+any_event
+). Session start also pulses OUT so video can be locked to the log.
+Manual Pulse
+— Fires a one-shot OUT pulse for bench testing, regardless of the enable checkbox.
+Event log
+A live table of every command, node event, BNC edge, and experiment row.
+Node / Type filters
+— Narrow the view. Type includes COMMAND, EVENT, EXPERIMENT, BNC, and similar.
+Clear
+— Clears the on-screen ring buffer only. It does not delete the CSV.
+Export
+— Writes the current on-screen buffer to a file (a snapshot, not a substitute for auto-save).
+Columns:
+Time
+,
+Node
+,
+Dir
+(
+TX
+/
+RX
+),
+Type
+,
+Event
+(e.g.
+DomeOpened
+,
+MousePresence Detected
+),
+ID
+and
+Data
+(raw CAN hex), and
+Details
+(human-readable fields).
+Logging structure
+Until you name an experiment, traffic lands in a timestamped file such as
+session_YYYYMMDD.csv
+. Starting a named run switches to
+<session>.csv
+in the same directory. Heartbeats always go to a sibling
+<name>_heartbeats.csv
+so the main file stays event / command / experiment traffic.
+Both files share one 15-column schema:
+timestamp_iso, timestamp_ms, elapsed_s, session, run_id, trial,
+source, direction, node_id, frame_type, event_name,
+raw_id_hex, raw_data_hex, fields_json, details
+run_id
+— Increments each time the same session name is started. Scope analysis to
+(session, run_id)
+; a single CSV can hold several runs.
+trial
+— Delivery-cycle counter, mirrored onto every row (CAN and experiment) once the engine calls
+next_trial()
+.
+fields_json
+— Lossless structured payload. Prefer this over parsing
+details
+when you write analysis code.
+elapsed_s
+— Resets to 0 when a session name is reopened. Prefer wall time (
+timestamp_ms
+) if you stitch runs together.
+That is enough to find a file, tell runs apart, and know which column is canonical. How to load these CSVs, compute metrics, and render reports is the analysis SDK (below).
+GUI, experiments, and custom designs
+This post is the operator walkthrough. The source of truth for installing, extending, and authoring lives in the repo:
+Install, run, simulator, CLI
+—
+packages/dev_gui/README.md
+Author a custom experiment
+(Python
+build()
+factory + JSON parameters that drive the GUI form) —
+Writing Custom Experiment Templates
+Headless runs
+(no GUI) — same experiment README, plus
+python run_experiment.py --list
+from
+tools/dev_gui/
+Short version of the design split: drop
+templates/<name>.py
+and
+experiments/<name>.json
+into the tree and the GUI form appears. Nodes stay command/event devices; your template decides the schedule.
+Analysis and reporting
+The base station records. Perform your analysis from anywhere.
+sfm-report --list
+sfm-report 'your session name' --open
+sfm-analysis
+is a separate package you install on a laptop (Windows, macOS, Raspberry Pi or other Linux).
+Install, CLI, and the Python API:
+packages/sfm-analysis/README.md
+.
+Field-by-field reference (every log column, event name, and derived metric):
+Analysis Guide
+. PyPI:
+sfm-analysis
+.
+Install
+On the machine that will read the logs (usually your laptop, not the Pi):
+pip install sfm-analysis
+On the base station itself you can also run
+python run_report.py
+from
+packages/dev_gui
+— that is a thin wrapper around the same CLI, with the station’s log-directory auto-detection already wired in.
+Report a session you recorded
+Copy file for a named session —
+<session>.csv
+— into a folder on the analysis machine. Then:
+# See what the folder contains
+sfm-report --log-dir /path/to/sfm_logs --list
+# One session, opened in the browser
+sfm-report --log-dir /path/to/sfm_logs cohortA_sub03_day1 --open
+# Or pass the CSV path directly
+sfm-report /path/to/sfm_logs/cohortA_sub03_day1.csv --open
+If you skip
+--log-dir
+, the CLI looks in
+$SFM_LOG_DIR
+, then an attached drive’s
+sfm_logs/
+folder, then
+~/sfm_logs
+— the same search the GUI uses on the Pi.
+Useful optional flags:
+--open
+— Open the HTML in the default browser when done.
+--run N
+— A CSV can hold several runs (reusing a session name appends and increments
+run_id
+). This reports only that run.
+--design NAME
+— Force a report layout instead of picking one from the session’s experiment field.
+sfm-report --list-designs
+lists them. Two-armed bandit sessions pick the bandit design on their own; anything unknown falls back to
+default
+.
+--check-names
+— Show how each session name parses into subject / cohort / day. Matches the naming convention suggested in the Experiment panel (
+cohortA_sub03_day1
+).
+--out
+/
+-o
+— Output file (one session) or directory (many).
+What a report is
+One self-contained
+.html
+file. Email it, drop it on a drive, open it later with the network unplugged. Charts are inline; nothing is fetched from the web.
+On screen, the report embeds an interactive timeline for the whole run:
+Drag on the main view to brush-select a range and zoom into it.
+Drag the overview strip (thin bar above the main view) to pan.
+Scroll to zoom, centered on the cursor.
+Reset zoom
+returns to the full run.
+Hover shows wall-clock time, time-of-day, and time into the run — all on the
+recording rig’s
+clock, not the laptop you are viewing on.
+Print with Ctrl+P / Cmd+P. The interactive view cannot run on paper, so the static raster panels (hidden on screen) still print. For a guaranteed script-free file, add
+--no-explorer
+.
+The design is chosen from the experiment that wrote the log. A two-armed-bandit session gets choice / win-stay-lose-shift / reversal views; a free-feeding session does not. Long runs paginate the printed timeline; a run that spans two or more calendar days also gets an actogram (one row per day, night phase shaded).
+Several sessions at once
+# Every session matching a glob, one comparative HTML
+sfm-report --log-dir /path/to/sfm_logs "cohortA_*" --combine -o cohortA.html
+# Everything in the folder since a date
+sfm-report --log-dir /path/to/sfm_logs --all --since 2026-08-01 --combine
+--align
+controls how combined sessions share an x-axis:
+relative
+(default, time from each run’s start),
+wall
+(rig wall-clock),
+trial
+, or
+event:<name>
+(align on the first occurrence of that event).
+Ask your own question
+The HTML report is one consumer of the metrics. The same numbers are a Python API, so a custom figure is not a second pipeline. Start here:
+from sfm_analysis.analysis import load_session
+s = load_session("cohortA_sub03_day1") # name, glob, or path
+cycles = s.cycles_table() # one row per dispense cycle
+bouts = s.bouts_table() # presence / dome / fault intervals
+cycles_table()
+,
+bouts_table()
+,
+events_table()
+, and
+trials_table()
+return plain lists of dicts. Drop them into pandas if you want (
+pip install sfm-analysis[pandas]
+); the core package does not require it.
+If the CSV holds more than one run (a short aborted start, then the real session),
+s.run()
+picks the run with the most rows. Pass
+run_id=
+to be explicit.
+Commented, runnable recipes live in the repo under
+packages/sfm-analysis/examples/analysis/
+— retrieval latency by node, dome-open during presence, takes after a fault, and an inventory of a custom template’s own
+EXP
+event names. Each runs against the bundled demo session with no extra data:
+python examples/analysis/retrieval_latency_by_node.py
+Going further
+Task-oriented (install, CLI, cookbook)
+—
+sfm-analysis README
+What every field means
+(including
+None
+semantics, so a missing duration does not become a zero in an average) —
+Analysis Guide
+A report design for your own experiment
+(JSON design + Python analysis + HTML section, same split as GUI templates) — copy
+examples/report_design/
+; walkthrough in Analysis Guide §9
+Before you trust a number
+The logging section above is the file format. Three extra facts show up the first time you compute from it:
+Scope to
+(session, run_id)
+.
+Reopening a session name appends. An inter-trial interval that crosses a run boundary is meaningless.
+load_session
+splits this for you; do not sum the raw CSV.
+Do not average
+elapsed_s
+.
+It resets when a session name is reopened. Use the SDK’s run-relative time (
+.t
+) or
+timestamp_ms
+.
+Prefer the tables over grepping event names.
+Two different “Dome Opened” frames share a display name; pairing by name double-counts. A bout still open at session end is
+censored
+(
+dur
+is
+None
+), not zero-length. Pellet totals have a gap-corrected form when a CAN frame was lost — that is usually the number you want, not a naive
+Loaded
+row count.
+Using
+load_session
+and the tidy tables handles the first and third of those. The Analysis Guide spells out the rest, field by field.

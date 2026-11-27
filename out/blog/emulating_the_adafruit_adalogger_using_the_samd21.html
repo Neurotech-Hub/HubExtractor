@@ -1,0 +1,142 @@
+<p class="is-style-lead wp-block-paragraph">Love the Adafruit/Arduino ecosystem? Here&#8217;s how to get a custom PCB using the SAMD21 off the ground.</p>
+
+
+
+<h2 class="wp-block-heading">Summary</h2>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://www.microchip.com/en-us/product/atsamd21g18">ATSAMD21G18</a> is the foundation for many Arduino boards, boasting a Cortex-M0+ CPU operating up to 48 MHz with 256KB of program memory. You will find this chip in the Arduino Zero, MKR, and Nano series, as well as in Adafruit&#8217;s M0 products.</p>
+
+
+
+<p class="wp-block-paragraph">Somehow, Adafruit leads Arduino themselves in terms of ready-to-use products with their Feather line. Their extensive tutorials and open source code/schematics make transitioning from a prototype-to-production a no brainer. </p>
+
+
+
+<p class="wp-block-paragraph"><strong>We&#8217;ve found a lot of utility in building around their pin maps</strong>—for example, using the <a href="https://www.adafruit.com/product/2796">Adafruit Feather M0 Adalogger</a> as a template—taking the guesswork out of pin functions and Arduino IDE compatibility. The only kicker is you need to initialize custom hardware with a bootloader before the USB lines will be ready to work with Arduino.</p>
+
+
+
+<h3 class="wp-block-heading">Hardware setup</h3>
+
+
+
+<p class="wp-block-paragraph">You will need a spare &#8220;bootloading&#8221; Feather M0 Adalogger to run as the host. It runs <code><a href="https://github.com/Neurotech-Hub/StepScreen-Arduino/tree/main/examples/Bootloader/flash_from_SD" data-type="link" data-id="https://github.com/Neurotech-Hub/StepScreen-Arduino/tree/main/examples/Bootloader/flash_from_SD">flash_from_SD</a></code> sketch which requires <a href="https://github.com/adafruit/Adafruit_DAP">Adafruit DAP</a> and <a href="https://github.com/adafruit/Adafruit_ImageReader">Adafruit ImageReader</a> library, reads <code>fw.bin</code> from the onboard microSD card, and writes that image into a target SAMD21 over SWD.</p>
+
+
+
+<p class="wp-block-paragraph">Install <a href="https://learn.adafruit.com/add-boards-arduino-v164/setup" data-type="link" data-id="https://learn.adafruit.com/add-boards-arduino-v164/setup">Adafruit SAMD</a> boards and above mentioned libraries. In the Arduino IDE, select <strong>Adafruit Feather M0 Adalogger</strong>. If that name is missing from the board list, select <strong>Adafruit Feather M0</strong>.</p>
+
+
+
+<h3 class="wp-block-heading">First-time SWD touch points</h3>
+
+
+
+<p class="wp-block-paragraph">The first flash of any SAMD21 uses the pads, because USB is not available yet. Your custom board needs to expose the pins below for the bootloader.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="576" data-attachment-id="2702" data-permalink="https://neurotechhub.wustl.edu/emulating-the-adafruit-adalogger-using-the-samd21/img_1318/" data-orig-file="https://neurotechhub.wustl.edu/files/2026/10/IMG_1318.jpg" data-orig-size="4032,2268" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;2.2&quot;,&quot;camera&quot;:&quot;iPhone 15 Pro Max&quot;,&quot;created_timestamp&quot;:&quot;1793172757&quot;,&quot;focal_length&quot;:&quot;2.2200000286119&quot;,&quot;iso&quot;:&quot;200&quot;,&quot;shutter_speed&quot;:&quot;0.016666666666667&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="IMG_1318" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2026/10/IMG_1318-1024x576.jpg" src="https://neurotechhub.wustl.edu/files/2026/10/IMG_1318-1024x576.jpg" alt="" class="wp-image-2702" srcset="https://neurotechhub.wustl.edu/files/2026/10/IMG_1318-1024x576.jpg 1024w, https://neurotechhub.wustl.edu/files/2026/10/IMG_1318-350x197.jpg 350w, https://neurotechhub.wustl.edu/files/2026/10/IMG_1318-768x432.jpg 768w, https://neurotechhub.wustl.edu/files/2026/10/IMG_1318-1536x864.jpg 1536w, https://neurotechhub.wustl.edu/files/2026/10/IMG_1318-2048x1152.jpg 2048w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Feather M0 Adalogger</th><th>Signal</th><th>SAMD21 target</th></tr></thead><tbody><tr><td>Pin 12</td><td>SWDIO</td><td>SWDIO pad</td></tr><tr><td>Pin 11</td><td>SWCLK</td><td>SWCLK pad</td></tr><tr><td>Pin 9</td><td>SWRST</td><td>RESET pad</td></tr><tr><td>GND</td><td>GND</td><td>GND</td></tr><tr><td>3.3V</td><td>3.3V</td><td>3.3V</td></tr></tbody></table><figcaption class="wp-element-caption">You can use this <a href="https://a.co/d/0j5y43fq">5-pin test clip module</a> to clip onto 2.54mm spaced pads.</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Run the bootloader sketch</h2>
+
+
+
+<div class="wp-block-washu-callout">
+<p class="wp-block-paragraph">We highly recommend using a current-limiting power supply across 3.3V and GND before trying to bootload to ensure your custom PCB doesn&#8217;t have critical power issues.</p>
+</div>
+
+
+
+<p class="wp-block-paragraph">USB bootloader image is from <a href="https://github.com/adafruit/ArduinoCore-samd/tree/master/bootloaders/featherM0">ArduinoCore-samd</a> renamed to <code>fw.bin</code>. The rename keeps the bootloader step to one filename in the sketch.</p>
+
+
+
+<ol class="wp-block-list">
+<li>Download <a href="https://raw.githubusercontent.com/Neurotech-Hub/Adafruit_DAP/master/data/fw.bin"><code>fw.bin</code></a> and copy it to the root of the bootloading microSD card.</li>
+
+
+
+<li>Upload <code><a href="https://github.com/Neurotech-Hub/StepScreen-Arduino/tree/main/examples/Bootloader/flash_from_SD" data-type="link" data-id="https://github.com/Neurotech-Hub/StepScreen-Arduino/tree/main/examples/Bootloader/flash_from_SD">flash_from_SD</a></code> sketch to the Feather M0 Adalogger.</li>
+
+
+
+<li>Connect your 5 programming points outlined in the table above.</li>
+
+
+
+<li>Open the Serial Monitor at <strong>115200</strong> baud. The sketch waits in <code>while (!Serial)</code> until the monitor is open, then connects, identifies the chip, erases, and programs.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">A successful run looks like this. The number after <code>Programming...</code> is how many milliseconds the write took.</p>
+
+
+
+<pre class="wp-block-code"><code>Initializing SD card...
+Card initialized
+Connecting...
+Found Target: …    Flash size: …    Flash pages: …
+Erasing...  done.
+Programming...  …
+Verifying...  …
+Protecting boot region... 8 KB
+Target released.
+Check the PC for the target's USB device.
+
+Done!</code></pre>
+
+
+
+<p class="wp-block-paragraph">When programming finishes, the bootloader Adalogger&#8217;s red LED on pin 13 blinks. The sketch halts on an error and prints the reason.</p>
+
+
+
+<p class="wp-block-paragraph">If successful, <strong>your custom board can now connect over USB and be programmed as an Adafruit Adalogger</strong>. This workflow can be adjusted for other compatible SAMD-based devices with SWD access.</p>
+
+
+
+<h3 class="wp-block-heading">Didn&#8217;t work?</h3>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Nothing prints.</strong> Open the Serial Monitor. The Feather waits for that connection before it touches the card or the target.</li>
+
+
+
+<li><strong>Card failed, or not present.</strong> Re-seat the card and confirm it is FAT with <code>fw.bin</code> in the root. The SD clock speed may be too high. The modified <code><a href="https://github.com/Neurotech-Hub/StepScreen-Arduino/blob/main/examples/Bootloader/flash_from_SD/flash_from_SD.ino">flash_from_SD</a></code> example falls back from 50 MHz to 12 MHz and 4 MHz.</li>
+
+
+
+<li><strong>Couldn&#8217;t open file.</strong> The card mounted, and <code>fw.bin</code> is missing or named differently. Download it again <a href="https://github.com/Neurotech-Hub/StepScreen-Arduino/blob/main/examples/Bootloader/fw.bin" data-type="link" data-id="https://github.com/Neurotech-Hub/StepScreen-Arduino/blob/main/examples/Bootloader/fw.bin">fw.bin</a>.</li>
+
+
+
+<li><strong>Connecting… then an error.</strong> Check the three touch points and shared ground. Pin 12 goes to SWDIO, pin 11 to SWCLK, and pin 9 to RESET.</li>
+
+
+
+<li><strong>Unknown device found.</strong> The link came up, and the chip ID is outside the SAMD parts this example knows. Confirm the target is a SAMD21 with 3.3 V power.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">Real-world applications</h2>
+
+
+
+<p class="wp-block-paragraph">We use this approach in a <a href="https://github.com/Neurotech-Hub/StepScreen-Arduino" data-type="link" data-id="https://github.com/Neurotech-Hub/StepScreen-Arduino">Stepscreen</a> SAMD21-based PCB that controls a stepper motor and provides a display interface for research equipment, including <a href="https://neurotechhub.wustl.edu/items/rodent-treadmill/" data-type="link" data-id="https://neurotechhub.wustl.edu/items/rodent-treadmill/">rodent treadmills</a>, syringe pumps, and <a href="https://neurotechhub.wustl.edu/items/tensioned-rodent-unloading-support-system-truss/">tensioned support systems for rodent unloading</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Installing the bootloader is a one-time setup step that enables USB programming through the Arduino IDE. After that, we can update the firmware for each application over USB without reconnecting the SWD programmer.</p>

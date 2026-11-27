@@ -1,0 +1,21 @@
+I built
+NextMove
+for a problem I kept hearing from colleagues: WashU has a rich innovation ecosystem—OTM, Gap Fund, ICTS, Needleman, Neurotech Hub, and more—but it is surprisingly hard to know
+what applies to you
+,
+when
+, and
+why
+.
+Most directories are organized around offices and programs. Investigators think in goals: strengthen the science, fund the next person in the lab, get a tool into other hands, reach patients, license without founding a company, or—sometimes—build one. Those are not the same path.
+A patent or a startup is a vehicle, not the destination.
+NextMove
+starts from that idea. You choose where you want to go, and it isolates a plausible path with a few concrete next moves: what to gather, what it can unlock, a program that might help, and what you do
+not
+need to do. There is also a full resource catalog if you just want to browse by location, need, or invention type.
+It is a small, static web app—no account, no disclosure intake, no pitch to become an entrepreneur. Feedback from this community will make it better.
+Launch NextMove Webapp
+An important aspect of this tool is the
+NextMove Resource Directory
+. This is over 40 resources here at WashU and beyond, filterable by region, your goal, or invention theme. These resources have been intelligently integrated into NextMove to help you.
+Try it out—if something is wrong, missing, or confusing, I want to hear it.

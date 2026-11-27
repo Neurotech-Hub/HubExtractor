@@ -1,5 +1,8 @@
 # Neurotech Hub Content Extraction Pipeline
 
+Repo: [neurotech-hub/HubExtractor](https://github.com/neurotech-hub/HubExtractor)  
+**GitHub Pages:** [https://neurotech-hub.github.io/HubExtractor/](https://neurotech-hub.github.io/HubExtractor/)
+
 Extracts Neurotech Hub newsletters, website pages, and blog posts into a structured archive (`out/`), then exposes that archive as:
 
 1. **A static JSON API** for agents (GitHub Pages)
@@ -20,6 +23,8 @@ pip install -r requirements.txt
 python main.py
 ```
 
+`main.py` always finishes by running `build_site.py`, so a content refresh also rebuilds the public API/UI.
+
 Outputs land in `out/`:
 
 | Path | Contents |
@@ -30,6 +35,8 @@ Outputs land in `out/`:
 | `out/content_index.json` | Master index with full text |
 
 ## Build the public API + Pages UI
+
+Usually unnecessary after `python main.py`. To rebuild alone:
 
 ```bash
 python build_site.py
@@ -49,14 +56,14 @@ This writes `docs/` (gitignored; also built in CI):
 
 ### Agent usage (static / Pages)
 
-After GitHub Pages is enabled (workflow deploys `docs/` on push to `main`):
+Live base: [https://neurotech-hub.github.io/HubExtractor/](https://neurotech-hub.github.io/HubExtractor/)
 
 ```text
-GET {pages-url}/api.json
-GET {pages-url}/api/v1/index.json
-GET {pages-url}/api/v1/newsletter/index.json
-GET {pages-url}/api/v1/newsletter/{id}.json
-GET {pages-url}/api/v1/search-index.json
+GET https://neurotech-hub.github.io/HubExtractor/api.json
+GET https://neurotech-hub.github.io/HubExtractor/api/v1/index.json
+GET https://neurotech-hub.github.io/HubExtractor/api/v1/newsletter/index.json
+GET https://neurotech-hub.github.io/HubExtractor/api/v1/newsletter/{id}.json
+GET https://neurotech-hub.github.io/HubExtractor/api/v1/search-index.json
 ```
 
 Categories: `newsletter`, `blog`, `website`.
@@ -75,9 +82,9 @@ python serve_api.py
 
 ## GitHub Pages
 
-A workflow at `.github/workflows/pages.yml` builds `docs/` and deploys on every push to `main`.
+Public site: [https://neurotech-hub.github.io/HubExtractor/](https://neurotech-hub.github.io/HubExtractor/)
 
-In the GitHub repo: **Settings → Pages → Source: GitHub Actions**.
+A workflow at `.github/workflows/pages.yml` builds `docs/` and deploys on every push to `main`. If the site is not live yet, set **Settings → Pages → Source: GitHub Actions** in [the repo](https://github.com/neurotech-hub/HubExtractor).
 
 ## Individual extractors
 

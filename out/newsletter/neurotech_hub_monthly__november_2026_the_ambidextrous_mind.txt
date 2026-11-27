@@ -1,0 +1,186 @@
+Campaign URL
+Copy
+Twitter
+0
+tweets
+Subscribe
+Past Issues
+RSS
+Translate
+English
+العربية
+Afrikaans
+беларуская мова
+български
+català
+中文（简体）
+中文（繁體）
+Hrvatski
+Česky
+Dansk
+eesti keel
+Nederlands
+Suomi
+Français
+Deutsch
+Ελληνική
+हिन्दी
+Magyar
+Gaeilge
+Indonesia
+íslenska
+Italiano
+日本語
+ភាសាខ្មែរ
+한국어
+македонски јазик
+بهاس ملايو
+Malti
+Norsk
+Polski
+Português
+Português - Portugal
+Română
+Русский
+Español
+Kiswahili
+Svenska
+עברית
+Lietuvių
+latviešu
+slovenčina
+slovenščina
+српски
+தமிழ்
+ภาษาไทย
+Türkçe
+Filipino
+украї́нська
+Tiếng Việt
+View this email in your browser
+The
+Ambidextrous
+Mind
+The
+Neurotech Hub
+Monthly
+·
+November 2026
+I recently heard Uber’s CEO describe great leaders as
+ambidextrous
+: equally capable of leading at scale and solving the problem right in front of them.
+Great scientists and engineers share this ability. They know when to zoom out, when to zoom in, and how to move fluidly between the two.
+As AI makes once-difficult technical problems increasingly tractable, that fluency may be our greatest advantage.
+Knowing which questions to ask. Connecting ideas across disciplines. And
+understanding the people we’re solving problems for.
+This month, I’m sharing a few tools and collaborations that help us do just that.
+Neuroscience 2026 · Washington, D.C.
+Your Guide to Neuroscience 2026
+Heading to Neuroscience 2026? So am I. We built a guide to
+every Department of Neuroscience presentation
+. Widen it to all of WashU Neuroscience, check session details, and add talks straight to your calendar.
+Open the Neuroscience 2026 Guide
+I’m also a co-author on
+one of the nanosymposium talks
+.
+Want to meet up?
+Reply to this email.
+Spotlight
+Opening the Hood
+This month, I’m opening the hood on the Hub. We only build internal tools for
+asymmetric wins
+: a little time invested, a big payoff in efficiency. Every hour saved goes back into building.
+HubTracker
+Our internal command center
+HubTracker is our database for every person, project, hour of effort and dollar. From one place, we generate invoices, track project revenue and expenses, log effort, schedule equipment, and deconflict shared space.
+New this fall:
+unique analytics tags for any web tool we build, and an internal API so our bots can drop in data and produce time-bound reports.
+View on GitHub
+→
+The Daily
+Updated daily by a Grok bot
+The Daily is our morning paper: news, innovation, opportunities, and potential leads for the Hub, each with a short note on why it matters to us.
+We try to read it every day.
+One focused read replaces scattered searching, so we stay current and spot opportunities while they’re still early.
+Read The Daily
+→
+Signals
+Updated weekly by a Grok bot
+Signals is an AI-driven research scouting tool featuring publicly disclosed work involving Washington University scientists. It maps WashU innovation by research domain and over time, so we can see who is building what, and where the Hub could help, without combing through papers one at a time.
+Explore Signals
+→
+NextMove
+Updated weekly by a Grok bot
+NextMove is an innovator’s roadmap. Pick a goal, from research impact and funding to licensing or starting a company, and it lays out a path along with up-to-date institutional and regional innovation resources. One well-maintained guide answers questions that might otherwise require individual meetings.
+Find your NextMove
+→
+Project Utilities
+Built alongside our hardware
+Hardware is only half the product.
+For
+ACORN
+, browser tools convert audio and plot device logs. For
+Juxta6
+, a plotter checks a tag’s daily logs and pyJuxta analyzes a whole deployment. Every question a utility answers is one our users don’t have to ask.
+ACORN Utilities
+·
+Juxta6 Utilities
+→
+Collaborations
+Amplifying our Impact
+A few collaborations where Hub engineering is taking science somewhere new.
+A Key Engineering Role in ARPA-H SPECTRA
+The Neurotech Hub is collaborating with
+Dr. Rebecca Schwarzlose
+on a proposed study exploring whether early sensory experiences and sleep patterns can help identify emerging autistic traits during infancy. Our engineering team will develop a
+miniature, low-power wearable
+that tracks environmental light, sound levels, and location throughout an infant’s first year of life, balancing precision sensing with comfort, battery life, and data privacy.
+The project brings together neuroscience, engineering, and design to explore new opportunities for earlier identification and support.
+Spatial Foraging Module Gets a User-Friendly Interface
+Led by our Senior Engineer, Jemin, this ongoing collaboration with
+Hengen Lab
+and the
+Animal Behavior Core
+is entering a refinement phase, where we’re enhancing usability through a new UI.
+See the project plan →
+The new UI walks a user through setting up their spatial foraging modules both technically and within real 2D space. Our novel proximity sensor is shown below tracking the animal’s location. Every event, including cache interaction and pellet delivery, is tracked, displayed, and logged for analysis.
+Proximity tracking.
+The novel sensor follows the animal’s location; cache interactions and pellet deliveries are logged for analysis.
+Kepecs Lab
+Precision Syringe Pump Scales Up
+We’re scaling up our precision syringe pump for a limited
+Kepecs Lab
+trial to deliver precise water rewards, driven by our open-source
+StepScreen
+controller module.
+Wake Forest University
+A Wearable for Primates
+Our latest-generation Juxta devices are being fitted to collars for a limited non-human primate trial with Wake Forest University:
+a new species for this device
+.
+Department of Surgery
+ICU Canopy Gets a Revamp
+With
+Dr. Rosengart
+, our rapidly deployable circadian canopy is back with brilliant blue LEDs and a custom control unit, now IRB-approved for testing alongside our
+XR glasses
+running
+Chronolume
+.
+Event recap
+Disrupt Neuroscience 2026: A Wild Success
+On October 23, the Department of Neuroscience and the Office of Technology Management hosted Disrupt Neuroscience, a live podcast event. We were joined by our academic community and
+over fifteen local luminaries
+, from venture capital to marketing, along with commercialization experts from BioSTL and BioGenerator. The audio from all three parts of the event is now online.
+Listen to the recap →
+Happy Thanksgiving
+, and here’s to a month of zooming out and zooming in. If you spot me in the poster hall in D.C., come say hi.
+This email was produced by Matt Gaidica, PhD (
+gaidica@wustl.edu
+), Director of Neuroscience Innovation and the Neurotech Hub.
+This email was sent to
+<<Email Address>>
+why did I get this?
+unsubscribe from this list
+update subscription preferences
+Department of Neuroscience · 660 S Euclid Ave · Saint Louis, MO 63110-1010 · USA

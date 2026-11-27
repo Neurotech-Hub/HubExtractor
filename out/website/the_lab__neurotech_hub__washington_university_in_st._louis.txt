@@ -16,9 +16,10 @@ Flexible/exotic material manufacturing
 Embedded coding (Arduino, MATLAB, C)
 Training:
 you can do it!
-If you think you will use the Hub often,
-Membership
-has a variety of advantages that eliminate hourly billing.
+Ready?
+Visit the
+Work With Us
+— from hourly rates to strategic collaborations.
 Capabilities
 Our lab has over 700 sq. ft. of working space and tooling with a wide range of capabilities.
 Electronics
@@ -98,7 +99,7 @@ don’t
 We take pride in
 finding a way
 , but there are certain things we will generally say “no” to. They include:
-Scaling past the prototype stage (e.g., we don’t take the place of a PCB fab house)
+Mass fabrication: we’ll help you scale but might not do it in-house
 Handle large part orders or maintain your inventory
 Debug undocumented software or perform IT work
 Unearth old equipment or electronics
