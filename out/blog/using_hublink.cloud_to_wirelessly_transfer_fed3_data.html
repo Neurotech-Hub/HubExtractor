@@ -1,0 +1,379 @@
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="254" data-attachment-id="1707" data-permalink="https://neurotechhub.wustl.edu/using-hublink-cloud-to-wirelessly-transfer-fed3-data/artboard-13x-1/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/11/Artboard-1@3x-1.png" data-orig-size="6000,1491" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Artboard-1@3x-1" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/11/Artboard-1@3x-1-1024x254.png" src="https://neurotechhub.wustl.edu/files/2024/11/Artboard-1@3x-1-1024x254.png" alt="" class="wp-image-1707" srcset="https://neurotechhub.wustl.edu/files/2024/11/Artboard-1@3x-1-1024x254.png 1024w, https://neurotechhub.wustl.edu/files/2024/11/Artboard-1@3x-1-350x87.png 350w, https://neurotechhub.wustl.edu/files/2024/11/Artboard-1@3x-1-768x191.png 768w, https://neurotechhub.wustl.edu/files/2024/11/Artboard-1@3x-1-1536x382.png 1536w, https://neurotechhub.wustl.edu/files/2024/11/Artboard-1@3x-1-2048x509.png 2048w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">There seems to be a perennial problem amongst data logging enthusiasts: those data get stored on an SD card but have to be retrieved manually. The explosive growth of <a href="https://kravitzlab.com/fed3" target="_blank" rel="noreferrer noopener">Feeding Experimentation Device 3 (FED3)</a> has compounded this issue for over 100 research labs, with over 3,000 FED3 devices in the wild: <em>that&#8217;s a lot of SD cards!</em></p>
+
+
+
+<p class="wp-block-paragraph">I began speaking with the FED3 developers and power users, and it was clear that transmitting every behavioral event was (1) hard to manage and (2) power-hungry. Real-time data was also not a huge deal, but faithfully transferring all the data every ~24 hours would be sufficient to enable morning-meeting dashboard discussions of all the running experiments.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>The Problem: transfer SD card data to the cloud at semi-regular intervals.</strong></p>
+
+
+
+<h2 class="wp-block-heading">A Wireless FED3</h2>
+
+
+
+<p class="wp-block-paragraph">The first task was to get <em>some</em> wireless module into the FED3. <span style="box-sizing: border-box; margin: 0px; padding: 0px;">This has been achieved using an ESP32-S3 dongle for&nbsp;<a href="https://groups.google.com/g/fedforum/c/5JuGmoBWiMY" target="_blank" rel="noopener">uploading behavioral metadata to Google Sheets</a>.</span> However, the more streamlined solution was replacing the microcontroller with an <a href="https://learn.adafruit.com/adafruit-esp32-s3-feather/overview" target="_blank" rel="noreferrer noopener">Adafruit ESP32-S3 Feather</a> that uses the original FED3 pin layout. This creates two new problems:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Now, the micro-SD from the original Adalogger is gone.</li>
+
+
+
+<li>The FED3 code does not natively support alternative architectures (e.g., ESP32).</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph"><strong>Firstly,</strong> I developed an SD card &#8220;backpack&#8221; module that co-opted pin A0 for the chip select (mapped initially to the BNC connector), with the option to perform chip select and detent detection over I2C.</p>
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="2268" height="2268" data-attachment-id="1684" data-permalink="https://neurotechhub.wustl.edu/img_5746_2-2/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/11/IMG_5746_2-edited.jpg" data-orig-size="2268,2268" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;2.2&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;iPhone 15 Pro Max&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1732276112&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;2.2200000286119&quot;,&quot;iso&quot;:&quot;40&quot;,&quot;shutter_speed&quot;:&quot;0.0055865921787709&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="IMG_5746_2" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/11/IMG_5746_2-edited-1024x1024.jpg" src="https://neurotechhub.wustl.edu/files/2024/11/IMG_5746_2-edited.jpg" alt="" class="wp-image-1684" srcset="https://neurotechhub.wustl.edu/files/2024/11/IMG_5746_2-edited.jpg 2268w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5746_2-edited-350x350.jpg 350w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5746_2-edited-1024x1024.jpg 1024w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5746_2-edited-150x150.jpg 150w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5746_2-edited-768x768.jpg 768w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5746_2-edited-1536x1536.jpg 1536w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5746_2-edited-2048x2048.jpg 2048w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5746_2-edited-720x720.jpg 720w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5746_2-edited-1440x1440.jpg 1440w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5746_2-edited-200x200.jpg 200w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5746_2-edited-50x50.jpg 50w" sizes="auto, (max-width: 2268px) 100vw, 2268px" /></figure>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="2268" height="2268" data-attachment-id="1685" data-permalink="https://neurotechhub.wustl.edu/img_5747-2/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/11/IMG_5747-edited.jpg" data-orig-size="2268,2268" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;2.2&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;iPhone 15 Pro Max&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1732276186&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;2.2200000286119&quot;,&quot;iso&quot;:&quot;40&quot;,&quot;shutter_speed&quot;:&quot;0.0066666666666667&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="IMG_5747" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/11/IMG_5747-edited-1024x1024.jpg" src="https://neurotechhub.wustl.edu/files/2024/11/IMG_5747-edited.jpg" alt="" class="wp-image-1685" srcset="https://neurotechhub.wustl.edu/files/2024/11/IMG_5747-edited.jpg 2268w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5747-edited-350x350.jpg 350w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5747-edited-1024x1024.jpg 1024w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5747-edited-150x150.jpg 150w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5747-edited-768x768.jpg 768w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5747-edited-1536x1536.jpg 1536w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5747-edited-2048x2048.jpg 2048w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5747-edited-720x720.jpg 720w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5747-edited-1440x1440.jpg 1440w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5747-edited-200x200.jpg 200w, https://neurotechhub.wustl.edu/files/2024/11/IMG_5747-edited-50x50.jpg 50w" sizes="auto, (max-width: 2268px) 100vw, 2268px" /></figure>
+</div>
+</div>
+
+
+
+<p class="wp-block-paragraph"><strong>Secondly,</strong> I created a <a href="https://github.com/Neurotech-Hub/FED3_library" target="_blank" rel="noreferrer noopener">multi-architecture fork of the FED3 Library</a>. <span style="box-sizing: border-box; margin: 0px; padding: 0px;">Notably, this gracefully handles GPIO assignments and interrupts and uses the native ESP32-S3 light sleep functionality in place of the&nbsp;<a href="https://docs.arduino.cc/libraries/arduino-low-power/" target="_blank" rel="noopener">Arduino Low Power</a>&nbsp;librar</span>y.</p>
+
+
+
+<h3 class="wp-block-heading">Selecting a Wireless Protocol</h3>
+
+
+
+<p class="wp-block-paragraph">The ESP32-S3 exposes a 2.4GHz radio that supports WiFi and Bluetooth Low Energy (BLE; and a few other niche wireless protocols), <em>so which one should we use?</em></p>
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<h4 class="wp-block-heading">WiFi</h4>
+
+
+
+<ul class="wp-block-list">
+<li>Straightforward libraries to connect to wireless networks</li>
+
+
+
+<li>Ability to directly interact with cloud storage REST APIs</li>
+
+
+
+<li>Requires direct access to a wireless network for internet</li>
+</ul>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<h3 class="wp-block-heading">BLE</h3>
+
+
+
+<ul class="wp-block-list">
+<li>Ubiquitous and adaptable protocol for two-way communication</li>
+
+
+
+<li>Inherent &#8220;node&#8221; architecture (i.e., peripheral-to-central model) </li>
+
+
+
+<li>Requires a &#8220;gateway&#8221; to the internet</li>
+</ul>
+</div>
+</div>
+
+
+
+<p class="wp-block-paragraph">WiFi would be an excellent solution for a single device with an open network, and you don&#8217;t mind embedding API keys and file handling directly in the firmware (take a look at this <a href="https://gist.github.com/mattgaidica/2448e9af8823e7fa4405b0e3aa27fb64" target="_blank" rel="noreferrer noopener">GitHub gist for WiFi Data Transfer</a> to understand the failure points of hard-coding). However, BLE wins in terms of power consumption, reconfigurability, and offline behavior. <strong>The BLE approach is superior in modularizing each system element, such that integration with something like the FED3 is lightweight and portable.</strong></p>
+
+
+
+<div class="wp-block-washu-callout">
+<p class="wp-block-paragraph">Some very good points are made about using BLE in <em><a href="https://www.nature.com/articles/s41551-021-00814-w#MOESM2" target="_blank" rel="noreferrer noopener">Scalable and modular wireless-network infrastructure for large-scale behavioural neuroscience</a></em>, including a comparison of wireless technologies in <a href="https://www.nature.com/articles/s41551-021-00814-w/tables/1" target="_blank" rel="noreferrer noopener">Table 1</a>.</p>
+</div>
+
+
+
+<h2 class="wp-block-heading">Creating an Internet Gateway</h2>
+
+
+
+<p class="wp-block-paragraph">Getting the data from a BLE device to the internet is best approached by first assuming that the gateway acts as the &#8220;central&#8221; device and the node (or FED3) acts as the &#8220;peripheral.&#8221; This is typically schematized as a one-to-many system, but indeed, multiple gateways can be used in a many-to-many model to expand coverage.</p>
+
+
+
+<p class="wp-block-paragraph">I chose the Raspberry Pi 5 as a gateway platform as a low-cost, reliable Linux machine that can create the link between BLE and the internet. The gateway runs its own <a href="https://www.docker.com/" target="_blank" rel="noreferrer noopener">Dockerized</a> container to enable a seamless deployment and update mechanism. In the spirit of modularization, the gateway partitions BLE communication from internet access, which can be configured through a wireless network or physical ethernet.</p>
+
+
+
+<p class="wp-block-paragraph"><span style="box-sizing: border-box; margin: 0px; padding: 0px;"><strong>The gateway is responsible for connecting to BLE nodes and collecting data with as little overhead as possible</strong>, after which the gateway manages where the data goes</span>. The gateway is also another data repository, ensuring your files live in multiple places.</p>
+
+
+
+<h3 class="wp-block-heading">A Coordinated Effort</h3>
+
+
+
+<p class="wp-block-paragraph">As we begin talking about managing n &gt;&gt; 5 BLE nodes, you start to appreciate why you need some central gateway to coordinate and manage data transfer. Ideally, it would be best if you had some control over the behavior of each node, including the ability to change where the data ends up in the cloud and how files are named and archived. <strong>As you scale from one location to many (e.g., separated rooms or a large lab space), gateways should work in a seamless, coordinated manner to push data to the cloud.</strong></p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">Introducing: Hublink</h2>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="254" data-attachment-id="1689" data-permalink="https://neurotechhub.wustl.edu/using-hublink-cloud-to-wirelessly-transfer-fed3-data/hublink-flow/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/11/hublink-flow.png" data-orig-size="6000,1491" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="hublink-flow" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/11/hublink-flow-1024x254.png" src="https://neurotechhub.wustl.edu/files/2024/11/hublink-flow-1024x254.png" alt="" class="wp-image-1689" srcset="https://neurotechhub.wustl.edu/files/2024/11/hublink-flow-1024x254.png 1024w, https://neurotechhub.wustl.edu/files/2024/11/hublink-flow-350x87.png 350w, https://neurotechhub.wustl.edu/files/2024/11/hublink-flow-768x191.png 768w, https://neurotechhub.wustl.edu/files/2024/11/hublink-flow-1536x382.png 1536w, https://neurotechhub.wustl.edu/files/2024/11/hublink-flow-2048x509.png 2048w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><strong>The Hublink architecture is a full-stack solution linking the embedded node to the cloud.</strong></p>
+
+
+
+<ol class="wp-block-list">
+<li>Hublink Node: a FED3 device integrated with the <a href="https://github.com/Neurotech-Hub/Hublink-Node" target="_blank" rel="noreferrer noopener">Hublink Node Library</a>.</li>
+
+
+
+<li>Hublink Gateway: a Raspberry Pi running the Hublink Gateway container.</li>
+
+
+
+<li><a href="https://hublink.cloud/" target="_blank" rel="noreferrer noopener">Hublink.cloud</a>: an endpoint and dashboard to efficiently manage, sync, and monitor data.</li>
+
+
+
+<li>Hublink Client: the <a href="https://github.com/Neurotech-Hub/HubLink-Client" target="_blank" rel="noreferrer noopener">Hublink Client Library</a> demonstrates to fetch/sync your data.</li>
+</ol>
+
+
+
+<div class="wp-block-washu-callout">
+<p class="wp-block-paragraph"><strong>What is this like, but not the same as?</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://thingsboard.io/" target="_blank" rel="noreferrer noopener">ThingsBoard</a>: An open-source IoT manager focused on large-scale device management. Excels at low-density data (key-value pairs) handling and analytics—device agnostic, requiring users to provision and architect their system based on entity hierarchies.</li>
+
+
+
+<li><a href="https://www.particle.io/" target="_blank" rel="noreferrer noopener">Particle.io</a>: &#8220;Application infrastructure for intelligent devices.&#8221; Excels at real-time data transfer using Particle Device APIs. Includes Bluetooth support but requires WiFi for direct data transfer. High-resolution data requires $599/mo plan.</li>
+
+
+
+<li><a href="https://ubidots.com/" target="_blank" rel="noreferrer noopener">Ubidots</a>: A platform focused on transferring industrial machine data to the cloud with a rich analytics panel. Requires the user to integrate embedded, WiFi-based firmware.</li>
+
+
+
+<li><a href="https://aws.amazon.com/iot/" target="_blank" rel="noreferrer noopener">AWS IoT Ecosystem</a>: Ideal for customers familiar with AWS and capable of navigating the AWS offering nuances. Support for several wireless technologies through partners.</li>
+
+
+
+<li><a href="https://www.balena.io/" target="_blank" rel="noreferrer noopener">Balena</a>: &#8220;Powerful IoT device management made simple.&#8221; Focused on IoT fleet management (e.g., internet-connected devices) and scalability.</li>
+
+
+
+<li><a href="https://thinger.io/pricing/" target="_blank" rel="noreferrer noopener">Thinger.io</a>: Cloud or on-premises backend architecture. No explicit embedded-level support; exposes API endpoints for common data transfer protocols.</li>
+
+
+
+<li><a href="https://grafana.com/" target="_blank" rel="noreferrer noopener">Grafana</a>: A visualization platform meant to connect with cloud storage services to provide elegant, real-time analytics—no embedded or device management support.</li>
+
+
+
+<li><a href="https://blynk.io/" target="_blank" rel="noreferrer noopener">Blynk</a>: &#8220;Low-code IoT cloud platform with user experience at its core.&#8221; Promotes using the Blynk Network Coprocessor, a hardware augmentation that relays data from UART to the Blynk platform. Excellent for producing custom analytics apps.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"><em>Many of these products either focus on industrial IoT hardware or simply provide a hierarchical scaffold/database for devices owned and users.</em></p>
+</div>
+
+
+
+<h3 class="wp-block-heading">The Hublink Web Application</h3>
+
+
+
+<p class="wp-block-paragraph"><strong>Hublink uses a risk-aware security model</strong>, acknowledging that things like API keys and your data are vitally private but that your ability to use, interact with, and share access is paramount. Therefore, Hublink uses a &#8220;secret URL&#8221; that exposes an account dashboard;<em> the probability that someone guesses your secret URL is one in 47.7 quadrillion</em>.</p>
+
+
+
+<div class="wp-block-jetpack-slideshow aligncenter" data-effect="slide"><div class="wp-block-jetpack-slideshow_container swiper-container"><ul class="wp-block-jetpack-slideshow_swiper-wrapper swiper-wrapper"><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1024" height="969" alt="" class="wp-block-jetpack-slideshow_image wp-image-1695" data-id="1695" src="https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.47.03 AM-1024x969.png" srcset="https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.47.03 AM-1024x969.png 1024w, https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.47.03 AM-350x331.png 350w, https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.47.03 AM-768x727.png 768w, https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.47.03 AM.png 1326w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1024" height="969" alt="" class="wp-block-jetpack-slideshow_image wp-image-1693" data-id="1693" src="https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.48.15 AM-1024x969.png" srcset="https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.48.15 AM-1024x969.png 1024w, https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.48.15 AM-350x331.png 350w, https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.48.15 AM-768x727.png 768w, https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.48.15 AM.png 1326w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1024" height="969" alt="" class="wp-block-jetpack-slideshow_image wp-image-1694" data-id="1694" src="https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.48.33 AM-1024x969.png" srcset="https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.48.33 AM-1024x969.png 1024w, https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.48.33 AM-350x331.png 350w, https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.48.33 AM-768x727.png 768w, https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.48.33 AM.png 1326w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="666" height="434" alt="" class="wp-block-jetpack-slideshow_image wp-image-1692" data-id="1692" src="https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.53.55 AM.png" srcset="https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.53.55 AM.png 666w, https://neurotechhub.wustl.edu/files/2024/11/Screenshot-2024-11-22-at-7.53.55 AM-350x228.png 350w" sizes="(max-width: 666px) 100vw, 666px" /></figure></li></ul><a class="wp-block-jetpack-slideshow_button-prev swiper-button-prev swiper-button-white" role="button"></a><a class="wp-block-jetpack-slideshow_button-next swiper-button-next swiper-button-white" role="button"></a><a aria-label="Pause Slideshow" class="wp-block-jetpack-slideshow_button-pause" role="button"></a><div class="wp-block-jetpack-slideshow_pagination swiper-pagination swiper-pagination-white"></div></div></div>
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:66.66%">
+<p class="wp-block-paragraph">The Hublink web app gives you some critical insights into the health of your ecosystem. The<strong> Homepage</strong> shows which gateways are actively pinging (i.e., gathering settings) and device uploads over time. The <strong>Settings</strong> page provides gateway-wide settings that coordinate how your system works. Lastly, the <strong>Data</strong> page shows what files have been transferred with click-to-download and file metadata.</p>
+
+
+
+<h4 class="wp-block-heading">Mobile Native</h4>
+
+
+
+<p class="wp-block-paragraph">The Hublink web app uses responsive Bootstrap elements to ensure access is usable and pleasing on mobile devices. Simply visit your secret URL to gain access to <em>everything</em>.</p>
+
+
+
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-default"><a class="wp-block-button__link wp-element-button" href="https://hublink.cloud/docs" target="_blank" rel="noreferrer noopener">View the Hublink.cloud Docs</a></div>
+</div>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:33.33%">
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="572" height="1024" data-attachment-id="1697" data-permalink="https://neurotechhub.wustl.edu/using-hublink-cloud-to-wirelessly-transfer-fed3-data/hublink-mobile-2/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/11/hublink-mobile.jpg" data-orig-size="1109,1987" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1730603203&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="hublink-mobile" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/11/hublink-mobile-572x1024.jpg" src="https://neurotechhub.wustl.edu/files/2024/11/hublink-mobile-572x1024.jpg" alt="" class="wp-image-1697" srcset="https://neurotechhub.wustl.edu/files/2024/11/hublink-mobile-572x1024.jpg 572w, https://neurotechhub.wustl.edu/files/2024/11/hublink-mobile-350x627.jpg 350w, https://neurotechhub.wustl.edu/files/2024/11/hublink-mobile-768x1376.jpg 768w, https://neurotechhub.wustl.edu/files/2024/11/hublink-mobile-857x1536.jpg 857w, https://neurotechhub.wustl.edu/files/2024/11/hublink-mobile.jpg 1109w" sizes="auto, (max-width: 572px) 100vw, 572px" /></figure>
+</div>
+</div>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">Integrating Hublink and FED3</h2>
+
+
+
+<p class="wp-block-paragraph">Once you have the Hublink hardware, the <a href="https://github.com/Neurotech-Hub/Hublink-Node" target="_blank" rel="noreferrer noopener">Hublink Node Library</a> outlines how to integrate it into any ESP32 device using the Arduino IDE.</p>
+
+
+
+<p class="wp-block-paragraph">I&#8217;ve created a simple <a href="https://github.com/Neurotech-Hub/FED3_library/tree/main/examples/1_Programs/FixedRatio1_Hublink" target="_blank" rel="noreferrer noopener">Fixed Ratio 1 example</a> on the FED3 Hublink fork. From a high level:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Include <code>FED3.h</code> and <code>HublinkNode.h</code>.</li>
+
+
+
+<li>Initialize FED3 hardware with a sketch identifier.</li>
+
+
+
+<li>Set up <code>HublinkNode</code> with BLE advertising name and callbacks.</li>
+
+
+
+<li>Define BLE sub-loop to manage connections and advertising.</li>
+
+
+
+<li>Use <code>loop</code> to periodically run BLE sub-loop, FED3 logic, and pellet delivery.</li>
+</ol>
+
+
+
+<h3 class="wp-block-heading">Current Consumption</h3>
+
+
+
+<p class="wp-block-paragraph">You will be responsible for when your device exposes itself over BLE. The Hublink gateway defaults to scanning for your devices every 30 seconds, but this can be modified.</p>
+
+
+
+<div class="wp-block-washu-callout">
+<p class="wp-block-paragraph"><strong>Managing BLE-Gateway intervals</strong> departs from the ability to &#8220;push&#8221; data on demand as you would over WiFi. However, it introduces control over the BLE handshaking process and lets you manage your own scheduling routine based on experimental constraints.</p>
+</div>
+
+
+
+<p class="wp-block-paragraph">Current consumption was tested with a 10-10 second connection interval, where a FED3 would enter the Hublink BLE subloop every 10 seconds for 10 seconds, then return to the FED3 business logic.</p>
+
+
+
+<div class="wp-block-jetpack-slideshow aligncenter" data-effect="slide"><div class="wp-block-jetpack-slideshow_container swiper-container"><ul class="wp-block-jetpack-slideshow_swiper-wrapper swiper-wrapper"><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1024" height="495" alt="" class="wp-block-jetpack-slideshow_image wp-image-1699" data-id="1699" src="https://neurotechhub.wustl.edu/files/2024/11/20241119_211511-1024x495.jpg" srcset="https://neurotechhub.wustl.edu/files/2024/11/20241119_211511-1024x495.jpg 1024w, https://neurotechhub.wustl.edu/files/2024/11/20241119_211511-350x169.jpg 350w, https://neurotechhub.wustl.edu/files/2024/11/20241119_211511-768x371.jpg 768w, https://neurotechhub.wustl.edu/files/2024/11/20241119_211511-1536x742.jpg 1536w, https://neurotechhub.wustl.edu/files/2024/11/20241119_211511.jpg 2036w" sizes="(max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-block-jetpack-slideshow_caption gallery-caption">FED3 Feed/Sleep</figcaption></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1024" height="495" alt="" class="wp-block-jetpack-slideshow_image wp-image-1698" data-id="1698" src="https://neurotechhub.wustl.edu/files/2024/11/20241119_211459-1024x495.jpg" srcset="https://neurotechhub.wustl.edu/files/2024/11/20241119_211459-1024x495.jpg 1024w, https://neurotechhub.wustl.edu/files/2024/11/20241119_211459-350x169.jpg 350w, https://neurotechhub.wustl.edu/files/2024/11/20241119_211459-768x371.jpg 768w, https://neurotechhub.wustl.edu/files/2024/11/20241119_211459-1536x742.jpg 1536w, https://neurotechhub.wustl.edu/files/2024/11/20241119_211459.jpg 2036w" sizes="(max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-block-jetpack-slideshow_caption gallery-caption">Hublink BLE</figcaption></figure></li></ul><a class="wp-block-jetpack-slideshow_button-prev swiper-button-prev swiper-button-white" role="button"></a><a class="wp-block-jetpack-slideshow_button-next swiper-button-next swiper-button-white" role="button"></a><a aria-label="Pause Slideshow" class="wp-block-jetpack-slideshow_button-pause" role="button"></a><div class="wp-block-jetpack-slideshow_pagination swiper-pagination swiper-pagination-white"></div></div></div>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Mode</th><th>FED3 Feed/Sleep</th><th>Hublink BLE</th></tr></thead><tbody><tr><td>Average Current</td><td>2.5 mA</td><td>56 mA</td></tr></tbody></table><figcaption class="wp-element-caption">You can appreciate that the BLE radio draws a lot of current! Managing your BLE-Gateway intervals, as well as what file types and sizes are sent from the node will determine your overall current draw.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">A Focus on Modularized Efficiency</h3>
+
+
+
+<p class="wp-block-paragraph">The Hublink gateway has features to assist in optimal and efficient data transfer:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>&#8220;Round-robin&#8221; BLE Connections: </strong>when the gateway scans and finds your devices, it will service the one that was least recently connected.</li>
+
+
+
+<li><strong>Local Storage:</strong> Each BLE scan and data transfer gets its own folder on the gateway that is tracked in a local database; if your internet network is down, it will attempt to upload all those files when it comes back up. This storage is partitioned to an external SD card that can be removed and archived with rules for when or if local storage is pruned to make room for new data.</li>
+
+
+
+<li><strong>Coordination with Hublink.cloud:</strong> Before every scan attempt, the gateway pins the hublink.cloud endpoint to get the most recent user settings. After each upload, it sends a sync command to ensure that the Data page reflects what files are currently in Amazon S3.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">The Future of Hublink</h2>
+
+
+
+<p class="wp-block-paragraph"><a href="https://hublink.cloud/" target="_blank" rel="noreferrer noopener">Hublink.cloud</a> was created to address a clear need, and as those needs evolve, our mission stays constant: <strong>to empower the research community with an intuitive platform</strong> for data collection, streamlining the process of observing, debugging, and analyzing experiments to enhance efficiency and insight.</p>
+
+
+
+<p class="wp-block-paragraph">Currently, the node and client software are the only open-source components. The node software, in particular, is designed to benefit from community collaboration and experimentation. <strong>Why isn’t everything open-source?</strong></p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Infrastructure Costs: </strong>Robust backend services come at a price. To ensure reliability and performance, we have to extend the costs of good tooling to the end user.</li>
+
+
+
+<li><strong>Support is de-incentivized by open-source projects.</strong> Unless there is a primary backer, there is no fire lit under the core team to maintain excellent standards in support and platform uptime.</li>
+
+
+
+<li><strong>Feature Development:</strong> Features flourish when users are invested. While friends may suggest ideas, customers provide actionable insights into what they truly need. This helps refine the Hublink roadmap and prioritize impactful features.</li>
+</ol>
+
+
+
+<h3 class="wp-block-heading">Tell us More</h3>
+
+
+
+<p class="wp-block-paragraph">We&#8217;re interested in your use case! Use the form to tell us more about you and your needs, and we&#8217;ll stay in touch along the way.</p>
+
+
+
+<script type="text/javascript" src="https://form.jotform.com/jsform/243083793129058"></script>

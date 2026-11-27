@@ -1,0 +1,161 @@
+<p class="wp-block-paragraph">I have always been a big fan of the nanoZ as a tool for measuring impedance and plating electrodes. It is specified as having a 1k ~ 100MΩ working range with 1kΩ resolution (see <a href="https://support.neuralynx.com/hc/en-us/article_attachments/360028456511">NanoZ User Manual</a>). However, in practice, I have had stability issues with the internal signal generation, making measurements impossible to interpret. This could be due to electrode type, but I have also found grounding to be a critical factor; it&#8217;s unclear how to resolve this with a USB-connected device&#8230; there will always be influences from your PC or laptop.</p>
+
+
+
+<img decoding="async" src="https://neurotechhub.wustl.edu/files/2024/09/IMG_5200.gif" style="width:100%;height:auto"/>
+
+
+
+<div style="height:30px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<h3 class="wp-block-heading">Impedance Theory</h3>
+
+
+
+<p class="wp-block-paragraph">Impedance is the opposition to electrical current in a circuit, and in brain electrodes, it matters because high impedance can reduce signal quality, leading to poor detection of neural activity or inefficient stimulation delivery. The nanoZ measures impedance using a simple circuit:</p>
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-full is-resized"><img loading="lazy" decoding="async" width="402" height="380" data-attachment-id="1463" data-permalink="https://neurotechhub.wustl.edu/how-to-measure-electrode-impedance-on-the-bench/screenshot-2024-09-27-at-8-22-01-am/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/09/Screenshot-2024-09-27-at-8.22.01 AM.png" data-orig-size="402,380" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Screenshot-2024-09-27-at-8.22.01 AM" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/09/Screenshot-2024-09-27-at-8.22.01 AM.png" src="https://neurotechhub.wustl.edu/files/2024/09/Screenshot-2024-09-27-at-8.22.01 AM.png" alt="" class="wp-image-1463" style="width:215px;height:auto" srcset="https://neurotechhub.wustl.edu/files/2024/09/Screenshot-2024-09-27-at-8.22.01 AM.png 402w, https://neurotechhub.wustl.edu/files/2024/09/Screenshot-2024-09-27-at-8.22.01 AM-350x331.png 350w" sizes="auto, (max-width: 402px) 100vw, 402px" /><figcaption class="wp-element-caption">For measuring impedance, the nanoZ utilizes a voltage divider circuit.</figcaption></figure>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-full is-resized"><img loading="lazy" decoding="async" width="424" height="235" data-attachment-id="1464" data-permalink="https://neurotechhub.wustl.edu/how-to-measure-electrode-impedance-on-the-bench/screenshot-2024-09-27-at-8-22-06-am/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/09/Screenshot-2024-09-27-at-8.22.06 AM.png" data-orig-size="424,235" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Screenshot-2024-09-27-at-8.22.06 AM" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/09/Screenshot-2024-09-27-at-8.22.06 AM.png" src="https://neurotechhub.wustl.edu/files/2024/09/Screenshot-2024-09-27-at-8.22.06 AM.png" alt="" class="wp-image-1464" style="width:359px;height:auto" srcset="https://neurotechhub.wustl.edu/files/2024/09/Screenshot-2024-09-27-at-8.22.06 AM.png 424w, https://neurotechhub.wustl.edu/files/2024/09/Screenshot-2024-09-27-at-8.22.06 AM-350x194.png 350w" sizes="auto, (max-width: 424px) 100vw, 424px" /><figcaption class="wp-element-caption">According to Ohm&#8217;s law, the ratio of voltages V1 and V2 in the circuit can be equated to the ratio of Rref to Zx (electrode impedance).</figcaption></figure>
+</div>
+</div>
+
+
+
+<div class="wp-block-washu-callout">
+<p class="has-text-align-center is-style-disclaimer wp-block-paragraph">&#8220;This formula generalizes to AC sinusoidal signals where V1, V2, and Zx are complex numbers whose angles represent phase relations in the circuit. When a known voltage V1 is applied, and V2 is measured, it is possible to solve the above equation for Zx, which is exactly how the nanoZ measures impedance. During impedance measurement, test currents flow through the circuit. The nanoZ uses a 4mV peak-to-peak sinusoidal waveform for V1, which yields a maximum test current through Zx of 1.4nA RMS when Zx is approaching zero, and 0.7nA RMS when Zx is 1MOhm.&#8221;</p>
+</div>
+
+
+
+<h3 class="wp-block-heading">Bench Impedance Measurements</h3>
+
+
+
+<p class="wp-block-paragraph">To perform impedance measurements on the bench, you&#8217;ll need a few things:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Test circuit (resistor or potentiometer).</li>
+
+
+
+<li>Oscilloscope (e.g., Siglent SDS 1104X-E)</li>
+
+
+
+<li>Waveform Generator (e.g., UNI-T UTG932E)</li>
+
+
+
+<li>Ohmmeter (e.g., BK Precision 5492C)</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">We will produce V1 with a sine wave of a known peak-to-peak voltage (50mVpp) and frequency (e.g., 1kHz). The test circuit I&#8217;ve created will replace Rref of 1MΩ with a potentiometer that should be roughly the maximum impedance you believe your electrode will be.</p>
+
+
+
+<figure class="wp-block-image aligncenter size-large is-resized"><img loading="lazy" decoding="async" width="576" height="1024" data-attachment-id="1465" data-permalink="https://neurotechhub.wustl.edu/how-to-measure-electrode-impedance-on-the-bench/img_5241/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/09/IMG_5241.jpg" data-orig-size="3213,5712" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;1.78&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;iPhone 15 Pro Max&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1727423774&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;6.7649998656528&quot;,&quot;iso&quot;:&quot;100&quot;,&quot;shutter_speed&quot;:&quot;0.0083333333333333&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="IMG_5241" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/09/IMG_5241-576x1024.jpg" src="https://neurotechhub.wustl.edu/files/2024/09/IMG_5241-576x1024.jpg" alt="" class="wp-image-1465" style="width:750px;height:auto" srcset="https://neurotechhub.wustl.edu/files/2024/09/IMG_5241-576x1024.jpg 576w, https://neurotechhub.wustl.edu/files/2024/09/IMG_5241-350x622.jpg 350w, https://neurotechhub.wustl.edu/files/2024/09/IMG_5241-768x1365.jpg 768w, https://neurotechhub.wustl.edu/files/2024/09/IMG_5241-864x1536.jpg 864w, https://neurotechhub.wustl.edu/files/2024/09/IMG_5241-1152x2048.jpg 1152w" sizes="auto, (max-width: 576px) 100vw, 576px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><strong>Here&#8217;s why:</strong> instead of fixing Rref and trying to measure the output voltage, I will make it variable and adjust it until V2 is precisely half of V1. That is, if V1 = 50mVpp, Rref will be tuned such that V2 = 25mVpp. In this situation, we maximize the resolution of V2 and know that Rref=Zx, a measurement we can make with an ohmmeter.</p>
+
+
+
+<p class="wp-block-paragraph">The other advantage of using your own signal generator is that you can increase the voltage beyond the 4mVpp that the nanoZ outputs, potentially overcoming the noise band.</p>
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="576" height="1024" data-attachment-id="1467" data-permalink="https://neurotechhub.wustl.edu/how-to-measure-electrode-impedance-on-the-bench/img_5239/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/09/IMG_5239.jpg" data-orig-size="2268,4032" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;2.2&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;iPhone 15 Pro Max&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1727423767&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;2.2200000286119&quot;,&quot;iso&quot;:&quot;125&quot;,&quot;shutter_speed&quot;:&quot;0.0083333333333333&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="IMG_5239" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/09/IMG_5239-576x1024.jpg" src="https://neurotechhub.wustl.edu/files/2024/09/IMG_5239-576x1024.jpg" alt="" class="wp-image-1467" style="aspect-ratio:1;object-fit:cover" srcset="https://neurotechhub.wustl.edu/files/2024/09/IMG_5239-576x1024.jpg 576w, https://neurotechhub.wustl.edu/files/2024/09/IMG_5239-350x622.jpg 350w, https://neurotechhub.wustl.edu/files/2024/09/IMG_5239-768x1365.jpg 768w, https://neurotechhub.wustl.edu/files/2024/09/IMG_5239-864x1536.jpg 864w, https://neurotechhub.wustl.edu/files/2024/09/IMG_5239-1152x2048.jpg 1152w" sizes="auto, (max-width: 576px) 100vw, 576px" /><figcaption class="wp-element-caption">Test circuit. Vin is the sine wave, Z is being scoped, and the blue potentiometer is 500kΩ.</figcaption></figure>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="576" height="1024" data-attachment-id="1468" data-permalink="https://neurotechhub.wustl.edu/how-to-measure-electrode-impedance-on-the-bench/img_5243/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/09/IMG_5243.jpg" data-orig-size="2268,4032" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;2.2&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;iPhone 15 Pro Max&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1727423790&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;2.2200000286119&quot;,&quot;iso&quot;:&quot;125&quot;,&quot;shutter_speed&quot;:&quot;0.0083333333333333&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="IMG_5243" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/09/IMG_5243-576x1024.jpg" src="https://neurotechhub.wustl.edu/files/2024/09/IMG_5243-576x1024.jpg" alt="" class="wp-image-1468" style="aspect-ratio:1;object-fit:cover" srcset="https://neurotechhub.wustl.edu/files/2024/09/IMG_5243-576x1024.jpg 576w, https://neurotechhub.wustl.edu/files/2024/09/IMG_5243-350x622.jpg 350w, https://neurotechhub.wustl.edu/files/2024/09/IMG_5243-768x1365.jpg 768w, https://neurotechhub.wustl.edu/files/2024/09/IMG_5243-864x1536.jpg 864w, https://neurotechhub.wustl.edu/files/2024/09/IMG_5243-1152x2048.jpg 1152w" sizes="auto, (max-width: 576px) 100vw, 576px" /><figcaption class="wp-element-caption">Electrodes. <a href="https://protechinternational.com/products/6-channel-twisted-wire-e363-6-2tw-stainless-steel?variant=47519858983217">6 Channel Twisted Wire (E363/6-2TW/SPC) Platinum Teflon</a> from Protech International.</figcaption></figure>
+</div>
+</div>
+
+
+
+<p class="wp-block-paragraph">This electrode was submerged roughly 3mm into normal saline (0.9% NaCl). The oscilloscope was set up to measure signal amplitude and frequency.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="800" height="480" data-attachment-id="1469" data-permalink="https://neurotechhub.wustl.edu/how-to-measure-electrode-impedance-on-the-bench/sds00060/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/09/SDS00060.png" data-orig-size="800,480" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="SDS00060" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/09/SDS00060.png" src="https://neurotechhub.wustl.edu/files/2024/09/SDS00060.png" alt="" class="wp-image-1469" srcset="https://neurotechhub.wustl.edu/files/2024/09/SDS00060.png 800w, https://neurotechhub.wustl.edu/files/2024/09/SDS00060-350x210.png 350w, https://neurotechhub.wustl.edu/files/2024/09/SDS00060-768x461.png 768w" sizes="auto, (max-width: 800px) 100vw, 800px" /><figcaption class="wp-element-caption">The green channel is V1, the input waveform (~50mVpp at 1kHz). The yellow channel is V2 after the potentiometer was adjusted to be half of V1 (~25mVpp).</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">Once I obtained V2 = 0.5 * V1, I disconnected everything from the circuit and measured Rref: this is the electrode impedance!</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th class="has-text-align-center" data-align="center">Electrode</th><th class="has-text-align-center" data-align="center">Impedance</th></tr></thead><tbody><tr><td class="has-text-align-center" data-align="center">1</td><td class="has-text-align-center" data-align="center">100.108 kΩ</td></tr><tr><td class="has-text-align-center" data-align="center">2</td><td class="has-text-align-center" data-align="center">186.05 kΩ</td></tr><tr><td class="has-text-align-center" data-align="center">3</td><td class="has-text-align-center" data-align="center">185.90 kΩ</td></tr><tr><td class="has-text-align-center" data-align="center">4</td><td class="has-text-align-center" data-align="center">132.02  kΩ</td></tr><tr><td class="has-text-align-center" data-align="center">5</td><td class="has-text-align-center" data-align="center">90.013 kΩ</td></tr></tbody></table><figcaption class="wp-element-caption">5 different electrodes, 138.82kΩ ± 40.92kΩ.</figcaption></figure>
+
+
+
+<div class="wp-block-washu-callout">
+<p class="has-text-align-center is-style-default wp-block-paragraph">This method was first tested with a fixed 10kΩ resistor to verify the procedure.</p>
+</div>
+
+
+
+<h3 class="wp-block-heading">End Notes</h3>
+
+
+
+<h4 class="wp-block-heading">How can I lower impedance?</h4>
+
+
+
+<p class="wp-block-paragraph">Resistance is inversely related to surface area. As the surface area increases, the resistance (or impedance) decreases in electrodes because a larger area provides more pathways for current to flow, reducing the overall opposition to the current. Conversely, a smaller surface area results in higher resistance due to fewer pathways for current.</p>
+
+
+
+<p class="wp-block-paragraph">The theory behind gold plating is that small nano-spheres accumulate on the electrode tip, increasing the surface area.</p>
+
+
+
+<p class="wp-block-paragraph">I was curious about the electrode tips of the large-diameter twisted pair electrodes I tested and whether similar strategies could be exploited.</p>
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="768" data-attachment-id="1485" data-permalink="https://neurotechhub.wustl.edu/how-to-measure-electrode-impedance-on-the-bench/neurotechhub_20240927101443/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927101443.jpg" data-orig-size="3000,2250" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;MU1803&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1727432083&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="NeurotechHub_20240927101443" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927101443-1024x768.jpg" src="https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927101443-1024x768.jpg" alt="" class="wp-image-1485" srcset="https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927101443-1024x768.jpg 1024w, https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927101443-350x263.jpg 350w, https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927101443-768x576.jpg 768w, https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927101443-1536x1152.jpg 1536w, https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927101443-2048x1536.jpg 2048w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption">Electrodes as received. The wire tips appear to be cut with a blunt tool (e.g., flush cutters).</figcaption></figure>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="768" data-attachment-id="1486" data-permalink="https://neurotechhub.wustl.edu/how-to-measure-electrode-impedance-on-the-bench/neurotechhub_20240927102000/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927102000.jpg" data-orig-size="3000,2250" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;MU1803&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1727432400&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="NeurotechHub_20240927102000" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927102000-1024x768.jpg" src="https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927102000-1024x768.jpg" alt="" class="wp-image-1486" srcset="https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927102000-1024x768.jpg 1024w, https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927102000-350x263.jpg 350w, https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927102000-768x576.jpg 768w, https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927102000-1536x1152.jpg 1536w, https://neurotechhub.wustl.edu/files/2024/09/NeurotechHub_20240927102000-2048x1536.jpg 2048w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption">Electrodes after wet sanding with 3000 grit sandpaper, create a clear, flat surface.</figcaption></figure>
+</div>
+</div>
+
+
+
+<p class="wp-block-paragraph">By simply wet sanding these electrodes, <strong>the impedance fell from 132.02kΩ to 22.14kΩ</strong>. This can make recording and stimulating more effective!</p>
+
+
+
+<div style="height:30px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<p class="wp-block-paragraph">If you&#8217;re struggling to home in on your single electrode impedances either due to range or noise issues, this method may help you get over the hump. Also, depending on your application, a little electrode prep can make a huge difference.</p>

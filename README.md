@@ -1,80 +1,87 @@
 # Neurotech Hub Content Extraction Pipeline
 
-This project extracts content from newsletters, website pages, and blog posts to create a comprehensive content index.
+Extracts Neurotech Hub newsletters, website pages, and blog posts into a structured archive (`out/`), then exposes that archive as:
+
+1. **A static JSON API** for agents (GitHub Pages)
+2. **A minimal browse UI** for humans
+3. **A local FastAPI server** with the same routes
 
 ## Setup
 
-### 1. Virtual Environment Setup
-
-The project uses a Python virtual environment located in `.venv/`. To set it up:
-
 ```bash
-# Create virtual environment
 python3 -m venv .venv
-
-# Activate virtual environment
-# On macOS/Linux:
-source .venv/bin/activate
-# On Windows:
-.venv\Scripts\activate
-
-# Install dependencies
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 2. VS Code Configuration
+## Extract content
 
-To use the VS Code play button with the virtual environment:
-
-1. **Open Command Palette**: `Cmd+Shift+P` (macOS) or `Ctrl+Shift+P` (Windows/Linux)
-2. **Select Python Interpreter**: Type "Python: Select Interpreter" and select it
-3. **Choose Virtual Environment**: Look for and select the interpreter in `.venv/bin/python` (macOS/Linux) or `.venv\Scripts\python.exe` (Windows)
-
-**Alternative method:**
-- Press `Cmd+Shift+P` (macOS) or `Ctrl+Shift+P` (Windows/Linux)
-- Type "Python: Select Interpreter"
-- Click "Enter interpreter path..."
-- Browse to `.venv/bin/python` (macOS/Linux) or `.venv\Scripts\python.exe` (Windows)
-
-### 3. Verify Setup
-
-You should see the selected Python interpreter in the bottom-left corner of VS Code, showing something like:
-```
-Python 3.x.x 64-bit ('.venv': venv)
-```
-
-## Usage
-
-### Run All Extractions
-Click the play button on `main.py` or run:
 ```bash
 python main.py
 ```
 
-### Run Individual Scripts
-- `extract_newsletters.py` - Extract newsletter content from Mailchimp
-- `extract_pages.py` - Extract static website pages  
-- `extract_posts.py` - Extract blog posts from RSS feeds
-- `create_content_index.py` - Generate master content index
+Outputs land in `out/`:
 
-## Output
+| Path | Contents |
+|------|----------|
+| `out/newsletter/` | Monthly newsletters (html / json / txt) |
+| `out/blog/` | Blog posts |
+| `out/website/` | Static site pages |
+| `out/content_index.json` | Master index with full text |
 
-All extracted content is saved to the `out/` directory:
-- `out/newsletters/` - Newsletter content (HTML, JSON, TXT)
-- `out/website/` - Static pages
-- `out/blog/` - Blog posts
-- `out/content_index.json` - Master index of all content
+## Build the public API + Pages UI
 
-## Troubleshooting
+```bash
+python build_site.py
+```
 
-**VS Code play button not working:**
-1. Ensure you've selected the correct Python interpreter (see VS Code Configuration above)
-2. Check that the virtual environment is activated
-3. Verify all dependencies are installed: `pip install -r requirements.txt`
+This writes `docs/` (gitignored; also built in CI):
 
-**Permission errors:**
-- On macOS/Linux, you may need to make scripts executable: `chmod +x *.py`
+| Path | Purpose |
+|------|---------|
+| `docs/index.html` | Human browse UI |
+| `docs/api.json` | Pointer file for agents |
+| `docs/api/v1/index.json` | API catalog |
+| `docs/api/v1/{category}/index.json` | Category listing |
+| `docs/api/v1/{category}/{id}.json` | Full item (includes `content`) |
+| `docs/api/v1/search-index.json` | Flat title/snippet index |
+| `docs/api/v1/openapi.json` | OpenAPI stub |
 
-**Virtual environment not found:**
-- Ensure the `.venv` directory exists
-- Recreate the virtual environment if needed
+### Agent usage (static / Pages)
+
+After GitHub Pages is enabled (workflow deploys `docs/` on push to `main`):
+
+```text
+GET {pages-url}/api.json
+GET {pages-url}/api/v1/index.json
+GET {pages-url}/api/v1/newsletter/index.json
+GET {pages-url}/api/v1/newsletter/{id}.json
+GET {pages-url}/api/v1/search-index.json
+```
+
+Categories: `newsletter`, `blog`, `website`.
+
+### Local API for agents
+
+```bash
+python serve_api.py
+# → http://127.0.0.1:8000
+# UI:  http://127.0.0.1:8000/
+# API: http://127.0.0.1:8000/api/v1/
+# Docs: http://127.0.0.1:8000/docs  (Swagger)
+```
+
+`GET /api/v1/search?q=hublink` filters the search index server-side.
+
+## GitHub Pages
+
+A workflow at `.github/workflows/pages.yml` builds `docs/` and deploys on every push to `main`.
+
+In the GitHub repo: **Settings → Pages → Source: GitHub Actions**.
+
+## Individual extractors
+
+- `extract_newsletters.py` — Mailchimp archive
+- `extract_pages.py` — static website pages
+- `extract_posts.py` — blog RSS
+- `create_content_index.py` — master `out/content_index.json`

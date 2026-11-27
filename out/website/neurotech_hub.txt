@@ -1,0 +1,77 @@
+The mission of the Neurotech Hub is to accelerate progress in neuroscience by providing cutting-edge technical services on demand. We
+seek
+,
+test
+, and
+deploy
+paradigm-shifting
+or
+bespoke
+technologies.
+What we do
+Electronics
+Complex multi-layer flex and rigid PCBs
+Bench testing & characterization
+3D Parts
+Bio-compatible (≥25µm)
+Wide-range of filaments
+3D design & consultation
+Other
+Laser & textile cutting
+Specialized training
+And more…
+Let’s build something great.
+Are you interested in creating a piece of equipment, implementing a new technology, or figuring out how to make your idea come to life? We can help.
+Submit a project
+How do I get started with the Neurotech Hub?
+Head to our
+Membership
+page and find a plan that fits, and then
+Get in Touch
+.
+We can also work on an hourly basis or collaborate on funding.
+Request Training
+to get a tour of the Hub and familiarize yourself with our equipment and safety protocols. We will require a cost center to be on file at this point.
+Schedule
+your equipment so we know
+who
+,
+what
+, and
+when
+.
+Monthly newsletter
+Subscribing to our newsletter is the
+best
+way to stay tuned:
+12 emails a year, that’s it.
+Newsletter Signup
+First Name
+*
+Last Name
+*
+Email
+*
+Submit
+If you are human, leave this field blank.
+This form is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+Δ
+Our work
+Dr. Gaidica takes on Director of Innovation
+August 15, 2026
+I’m excited to be appointed the inaugural Director of Innovation in the Department of Neuroscience at Washington University School of Medicine. This role feels like a natural next step in a career that has consistently lived at the intersection of engineering, neuroscience, entrepreneurship, and product development. Before academia, I built and operated technology businesses and […]
+Getting Started with Hub Wheel
+May 28, 2026
+The definitive guide to getting your Hub Wheel running. Summary The Hub Wheel is shipped with firmware (view on GitHub) to enable low power data logging at startup to a CSV file on the provided micro SD memory card. On the memory card includes a meta.json file that include specific settings that dictate many aspects […]
+Threading a 28-BYJ48 Stepper Motor Shaft
+May 5, 2026
+The 28-BYJ48 is a fantastic, widely available workhorse of a motor. The big issue I commonly see when driving a non-orthogonal load is that the coupler can lift away from the body. Machined couplers provide a better, more uniform interface to drive down a locking screw, but 3D-printed parts will never be that precise. In […]
+Posts pagination
+1
+of
+9
+Next Page

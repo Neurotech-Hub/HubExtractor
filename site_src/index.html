@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neurotech Hub Content Archive</title>
+  <meta name="description" content="Browse extracted Neurotech Hub newsletters, blog posts, and website pages. Machine-readable JSON API included." />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <p class="eyebrow">Neurotech Hub</p>
+      <h1>Content Archive</h1>
+      <p class="lede">Newsletters, lab posts, and website pages — browsable here, fetchable as JSON for agents.</p>
+    </div>
+    <aside class="api-card" id="api-card">
+      <h2>Agent API</h2>
+      <p>Start at <a id="catalog-link" href="./api/v1/index.json"><code>api/v1/index.json</code></a></p>
+      <p class="muted"><a href="./api/v1/openapi.json">OpenAPI</a> · <a href="./api.json">api.json</a></p>
+      <p class="meta" id="catalog-meta">Loading catalog…</p>
+    </aside>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <label class="sr-only" for="q">Search</label>
+      <input id="q" type="search" placeholder="Search titles and snippets…" autocomplete="off" />
+      <div class="filters" role="tablist" aria-label="Category">
+        <button type="button" class="chip active" data-cat="all">All</button>
+        <button type="button" class="chip" data-cat="newsletter">Newsletters</button>
+        <button type="button" class="chip" data-cat="blog">Blog</button>
+        <button type="button" class="chip" data-cat="website">Website</button>
+      </div>
+    </section>
+
+    <section id="list-view">
+      <p class="count" id="result-count"></p>
+      <ul id="results" class="results"></ul>
+    </section>
+
+    <section id="detail-view" class="detail hidden" hidden>
+      <button type="button" class="back" id="back">← Back</button>
+      <article id="article"></article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built from the Neurotech Hub Extractor archive. Prefer the API for agents; this page is for humans.</p>
+  </footer>
+
+  <script src="./assets/app.js" type="module"></script>
+</body>
+</html>

@@ -44,13 +44,20 @@ def fetch_html(s: requests.Session, url: str, timeout: float = 20.0):
     html = r.text
     return final_url, r.status_code, html
 
+def scrub_secrets(text: str) -> str:
+    """Remove scraped third-party API keys (e.g. Mapbox in Jetpack maps)."""
+    from sanitize_secrets import scrub_text
+
+    return scrub_text(text)
+
 def save_outputs(outdir: Path, slug: str, html: str, meta: dict):
     outdir.mkdir(parents=True, exist_ok=True)
     html_path = outdir / f"{slug}.html"
     txt_path = outdir / f"{slug}.txt"
     meta_path = outdir / f"{slug}.json"
+    html = scrub_secrets(html)
     html_path.write_text(html, encoding="utf-8")
-    text = extract_text(html)
+    text = scrub_secrets(extract_text(html))
     txt_path.write_text(text, encoding="utf-8")
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     return html_path, txt_path, meta_path

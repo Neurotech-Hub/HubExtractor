@@ -1,0 +1,145 @@
+<p class="is-style-lead wp-block-paragraph">It&#8217;s always good when someone has your back, <em>right</em>? </p>
+
+
+
+<p class="wp-block-paragraph">The <strong>Hublink Hypervisor</strong> is a sophisticated management and monitoring system designed specifically for <a href="https://hublink.cloud/">hublink.cloud<img src="https://s.w.org/images/core/emoji/17.0.2/72x72/2122.png" alt="™" class="wp-smiley" style="height: 1em; max-height: 1em;" /></a> gateways. Always in the background and accessible through the browser, this web application provides comprehensive oversight and intelligent automation for the Hublink container that is doing all the magic.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="795" data-attachment-id="2006" data-permalink="https://neurotechhub.wustl.edu/a-hypervisor-for-hublink/hypervisor/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/08/HYPERVISOR.jpg" data-orig-size="2133,1657" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="HYPERVISOR" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/08/HYPERVISOR-1024x795.jpg" src="https://neurotechhub.wustl.edu/files/2025/08/HYPERVISOR-1024x795.jpg" alt="" class="wp-image-2006" srcset="https://neurotechhub.wustl.edu/files/2025/08/HYPERVISOR-1024x795.jpg 1024w, https://neurotechhub.wustl.edu/files/2025/08/HYPERVISOR-350x272.jpg 350w, https://neurotechhub.wustl.edu/files/2025/08/HYPERVISOR-768x597.jpg 768w, https://neurotechhub.wustl.edu/files/2025/08/HYPERVISOR-1536x1193.jpg 1536w, https://neurotechhub.wustl.edu/files/2025/08/HYPERVISOR-2048x1591.jpg 2048w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">We wanted to give our users increased confidence that their hublink system is online and healthy. As we work to roll out new features to the hublink infrastructure, this hypervisor provides a high-level view of gateway operations without adding any burden to the hublink service itself.</p>
+
+
+
+<p class="wp-block-paragraph">The Hublink Hypervisor is entirely optional—to install or use. Your Hublink gateway will always reboot to its normal running state (out of sight, out of mind!). However, if you prefer to hook up a screen and monitor your gateway, this is a good way to do it.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Core Monitoring &amp; Management Features</strong></h3>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Real-time Container Status Monitoring</strong>: Continuously tracks the health, uptime, and performance of Hublink Docker containers with detailed status reporting, including container names, ports, images, and health states</li>
+
+
+
+<li><strong>Comprehensive Container Control</strong>: Full lifecycle management with start, stop, and restart operations that respect container dependencies and provide detailed success/failure feedback</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading"><strong>Advanced Auto-Fix Intelligence</strong></h3>
+
+
+
+<ul class="wp-block-list">
+<li><strong>BLE Error Resolution</strong>: Sophisticated Bluetooth Low Energy error detection and automatic resolution, including system-level Bluetooth service management, module reloading, and container restart sequences</li>
+
+
+
+<li><strong>Network Connectivity Recovery</strong>: Intelligent detection of internet connectivity issues between hypervisor and containers with automatic container restart sequences to resolve network isolation problems</li>
+
+
+
+<li><strong>Generic Error Recovery</strong>: Broad-spectrum error handling that applies appropriate fix strategies based on error type and severity</li>
+
+
+
+<li><strong>Smart Timing &amp; Prevention</strong>: Implements intelligent waiting periods (5-minute thresholds) to avoid premature interventions and prevent fix spam, with configurable enable/disable controls</li>
+
+
+
+<li><strong>Environment-Aware Fix Strategies</strong>: Different resolution approaches for development vs production environments &#8211; simplified container restarts for development, complete system-level fixes for production</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading"><strong>Comprehensive System Health Monitoring</strong></h3>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Dual Internet Connectivity Checks</strong>: Monitors both hypervisor app internet access and Hublink container internet connectivity independently with multiple endpoint testing</li>
+
+
+
+<li><strong>Hublink API Integration</strong>: Direct communication with Hublink containers to retrieve gateway status, secret URLs, and gateway names for complete system visibility</li>
+
+
+
+<li><strong>Detailed Error Tracking</strong>: Comprehensive error categorization with timestamps, error persistence tracking, and detailed logging for troubleshooting</li>
+
+
+
+<li><strong>Real-time Log Monitoring</strong>: Live container log streaming with configurable log depth and automatic log rotation</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading"><strong>Robust API &amp; Integration Capabilities</strong></h3>
+
+
+
+<ul class="wp-block-list">
+<li><strong>RESTful API Design</strong>: Complete REST API with endpoints for status monitoring, container control, auto-fix management, and system diagnostics</li>
+
+
+
+<li><strong>Real-time Status Updates</strong>: Continuous system status polling with automatic refresh and change detection</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading"><strong>Deployment &amp; Operational Features</strong></h3>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Automatic Updates</strong>: Watchtower integration for seamless container updates without manual intervention</li>
+
+
+
+<li><strong>Flexible Installation Options</strong>: One-command installation script for Raspberry Pi, manual Docker deployment, and local development setup options</li>
+
+
+
+<li><strong>Comprehensive Logging</strong>: Multi-level logging system with file and console output, configurable log levels, and structured log formatting</li>
+
+
+
+<li><strong>Production-Ready Configuration</strong>: Environment-specific configurations, proper volume mounting, and security considerations for production deployments</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading"><strong>User Experience &amp; Interface</strong></h3>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Clean, Minimal UI</strong>: Modern, responsive web interface with real-time status updates and intuitive container management controls</li>
+
+
+
+<li><strong>Status-Based Action Availability</strong>: Dynamic UI that shows only relevant actions based on current container state (start/stop/restart buttons appear/disappear appropriately)</li>
+
+
+
+<li><strong>Real-time Dashboard Updates</strong>: Automatic refresh of system status, container states, and error conditions without manual page reloads</li>
+
+
+
+<li><strong>Comprehensive Status Display</strong>: Clear visual indicators for system health, internet connectivity, container states, and auto-fix status</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">This hypervisor represents a complete solution for managing Hublink infrastructure with intelligent automation, comprehensive monitoring, and robust error recovery capabilities.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>As always, if you have questions, contact us at <a href="mailto:hi@hublink.cloud">hi@hublink.cloud</a>.</strong></p>

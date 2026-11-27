@@ -1,0 +1,86 @@
+[
+  {
+    "source_url": "https://neurotechhub.wustl.edu/",
+    "final_url": "https://neurotechhub.wustl.edu/",
+    "status": 200,
+    "title": "Neurotech Hub",
+    "description": "Neurotech Hub homepage",
+    "slug": "neurotech_hub",
+    "html_path": "out/website/neurotech_hub.html",
+    "text_path": "out/website/neurotech_hub.txt",
+    "meta_path": "out/website/neurotech_hub.json",
+    "error": ""
+  },
+  {
+    "source_url": "https://neurotechhub.wustl.edu/about-us/",
+    "final_url": "https://neurotechhub.wustl.edu/about-us/",
+    "status": 200,
+    "title": "About Us",
+    "description": "About the Neurotech Hub",
+    "slug": "about_us",
+    "html_path": "out/website/about_us.html",
+    "text_path": "out/website/about_us.txt",
+    "meta_path": "out/website/about_us.json",
+    "error": ""
+  },
+  {
+    "source_url": "https://neurotechhub.wustl.edu/about-us/culture-handbook/",
+    "final_url": "https://neurotechhub.wustl.edu/about-us/culture-handbook/",
+    "status": 200,
+    "title": "Culture Handbook",
+    "description": "Neurotech Hub culture and values",
+    "slug": "culture_handbook",
+    "html_path": "out/website/culture_handbook.html",
+    "text_path": "out/website/culture_handbook.txt",
+    "meta_path": "out/website/culture_handbook.json",
+    "error": ""
+  },
+  {
+    "source_url": "https://neurotechhub.wustl.edu/lab/",
+    "final_url": "https://neurotechhub.wustl.edu/lab/",
+    "status": 200,
+    "title": "The Lab  | Neurotech Hub | Washington University in St. Louis",
+    "description": "Lab information and equipment",
+    "slug": "the_lab__neurotech_hub__washington_university_in_st._louis",
+    "html_path": "out/website/the_lab__neurotech_hub__washington_university_in_st._louis.html",
+    "text_path": "out/website/the_lab__neurotech_hub__washington_university_in_st._louis.txt",
+    "meta_path": "out/website/the_lab__neurotech_hub__washington_university_in_st._louis.json",
+    "error": ""
+  },
+  {
+    "source_url": "https://neurotechhub.wustl.edu/lab/lab-manual/",
+    "final_url": "https://neurotechhub.wustl.edu/lab/lab-manual/",
+    "status": 200,
+    "title": "Lab Manual  | Neurotech Hub | Washington University in St. Louis",
+    "description": "Lab manual and procedures",
+    "slug": "lab_manual__neurotech_hub__washington_university_in_st._louis",
+    "html_path": "out/website/lab_manual__neurotech_hub__washington_university_in_st._louis.html",
+    "text_path": "out/website/lab_manual__neurotech_hub__washington_university_in_st._louis.txt",
+    "meta_path": "out/website/lab_manual__neurotech_hub__washington_university_in_st._louis.json",
+    "error": ""
+  },
+  {
+    "source_url": "https://neurotechhub.wustl.edu/membership/",
+    "final_url": "https://neurotechhub.wustl.edu/membership/",
+    "status": 200,
+    "title": "Membership  | Neurotech Hub | Washington University in St. Louis",
+    "description": "Membership information",
+    "slug": "membership__neurotech_hub__washington_university_in_st._louis",
+    "html_path": "out/website/membership__neurotech_hub__washington_university_in_st._louis.html",
+    "text_path": "out/website/membership__neurotech_hub__washington_university_in_st._louis.txt",
+    "meta_path": "out/website/membership__neurotech_hub__washington_university_in_st._louis.json",
+    "error": ""
+  },
+  {
+    "source_url": "https://neurotechhub.wustl.edu/contact/",
+    "final_url": "https://neurotechhub.wustl.edu/contact/",
+    "status": 200,
+    "title": "Contact",
+    "description": "Contact information and forms",
+    "slug": "contact",
+    "html_path": "out/website/contact.html",
+    "text_path": "out/website/contact.txt",
+    "meta_path": "out/website/contact.json",
+    "error": ""
+  }
+]

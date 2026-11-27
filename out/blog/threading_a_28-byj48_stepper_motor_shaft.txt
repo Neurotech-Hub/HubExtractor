@@ -1,0 +1,24 @@
+The
+28-BYJ48
+is a fantastic, widely available workhorse of a motor. The big issue I commonly see when driving a non-orthogonal load is that the coupler can lift away from the body. Machined couplers provide a better, more uniform interface to drive down a locking screw, but 3D-printed parts will never be that precise.
+In addition to that, if the locking screw doesn’t sit perpendicular to the key on the shaft, the coupled part may tilt during tightening. The motor shaft also has some play in the shaft axis, such that a coupled part that needs to sit with zero clearance to a part is hard to achieve.
+Why threaded shafts are not a standard on these motors is a wonder. It’s nice to source these motors from anywhere (e.g.,
+Amazon
+), so creating the thread in-house has some rapid prototyping advantages.
+The Jig
+Pilot hole orientation.
+Tap-assist orientation.
+The jig (available:
+https://a360.co/4uubf5k
+) is basically a block of 3D printed PLA with a few strategic holes: two for the motor (M4) and one for a drill guide. The drill guide is a 6mm piece of round aluminum with a ~2mm hold lathed through the center to support drilling a ~1.8mm hole for an M2 tap.
+Drilling & Tapping
+The key to this motor is the shaft is a nice, workable material (brass coated but some alloy underneath). The primary consideration is not drilling past the shaft’s end and be careful about tapping too far or too fast where debris might accumulate and impede precise threading (or break your tap).
+This whole thing could also be done on a mill but that takes a little more skill and part swapping.
+Vice the jig and drill the shaft with a ~1.8mm drill bit ~10mm deep.
+Reverse the mount orientation to assist with tapping.
+Hand-tap using an M2 tap ~8mm deep, utilizing tapping oil, clearing the debris regularly.
+Application
+A locking screw can still be useful to get the shaft aligned in the part. The 3D part should should extend slightly above the shaft if you want that zero-clearance fit in your assembly.
+These two features give you two axis of freedom over locking and clamping in a coupled part. Using some thread locker (
+Loctite Blue 242
+) is recommended to prevent future slipping of your screws.

@@ -1,0 +1,28 @@
+Hublink.cloud
+continues to make progress in integrating new features to enhance the user experience. Below, we recap some significant upgrades as of today.
+Dashboard
+Optimized loading experience for all data modules: they will now load sequentially, gathering real-time data from the database.
+New
+gateway and node tables! These tables now provide information in a sortable table for you to easily find what you need.
+Alert system and battery level
+integrated into node firmware. Use your application logic to set node alerts that show up on the dashboard. Add a device ID to your
+meta.json
+file to view it on the dashboard. See the
+Hublink Docs
+for more information.
+hublink.setAlert("Pellet jammed!"); // send alert to gateway
+hublink.setBatteryLevel(vbatt); // send battery level to gateway
+hublink.sync(); // only blocks when ready
+These new features will only work with
+Hublink Node v1.0.7+
+. Please utilize the Arduino IDE to ensure your library is up to date.
+Downloading Paths
+We have expanded the download options to allow downloading entire paths. Note that, because these files are being gathered directly from Amazon S3 and then zipped on the server, download times may vary.
+Other Improvements
+Time-bin plot type logic has been upgraded to sum all data accurately
+Staging server and database were launched to isolate development
+Database performance and garbage collection enhancements
+$30k invested into end-user feedback and testing with additional tranches planned for better database/plot functionality (via WashU Gap Fund)
+Feel free to email
+hi@hublink.cloud
+for any questions.

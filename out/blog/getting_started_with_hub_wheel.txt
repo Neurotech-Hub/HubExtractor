@@ -1,0 +1,117 @@
+The definitive guide to getting your Hub Wheel running.
+Hub Wheel is a two part set:
+bottom “igloo” style base with embedded electronics and top FastTrak with magnet. You can learn more and purchase Hub Wheels at our store:
+Hub Wheel with Hublink
+.
+Summary
+The Hub Wheel is shipped with firmware (
+view on GitHub
+) to enable low power data logging at startup to a CSV file on the provided micro SD memory card. On the memory card includes a
+meta.json
+file that include specific settings that dictate many aspects of the wheel’s behavior.
+{
+"hublink": {
+"advertise": "HUBLINK",
+"advertise_every": 120, // wheel overrides this
+"advertise_for": 30, // wheel overrides this
+"try_reconnect": false,
+"reconnect_attempts": 2,
+"reconnect_every": 30,
+"upload_path": "/WHEEL", // root path
+"append_path": "device:id", // sub path
+"disable": false
+},
+"wheel": {
+"sleep_time_seconds": 300, // wake-up every
+"sync_every_seconds": 14400, // sync to Hublink
+"sync_for_seconds": 30 // try to sync for
+},
+"logger": {
+"log_base_name": "WHEEL",
+"log_file_mode": "daily", // creates new file daily
+"log_fields": [
+"datetime",
+"magnet_passes",
+"passes_min",
+"batt_v",
+"batt_per",
+"temp_c",
+"lux"
+],
+"inc_on_reboot": false // do not increment filename on reset
+},
+"device": {
+"id": "001"
+}
+}
+Because the Hub Wheel utilizes a ‘deep sleep’ routine and effectively reboots every
+sleep_time_seconds
+, we override some of the
+hublink
+options using the
+wheel
+structure.
+Turning On Hub Wheel
+Avoid using metallic tools
+to manipulate anything inside of the Hub Wheel.
+Using the provided plastic tool, turn on the wheel switch to the ON position. This executes:
+Wheel boots with top (green) and bottom (blue) LEDs briefly blinking to indicate sensors and memory card were found.
+Wheel enters low power state monitoring for wheel passes using embedded magnet sensor.
+Every
+sleep_time_seconds
+the wheel briefly wakes up and logs dat to the CSV file. With the above
+meta.json
+structure, it will look like this:
+magnet_passes,passes_min,datetime,batt_v,batt_per,lux,temp_c
+364,72.80,2026-05-19 00:02:50,4.028,81.2,0.00,24.07
+358,71.60,2026-05-19 00:07:53,4.030,81.6,0.00,23.84
+353,70.60,2026-05-19 00:12:57,4.028,81.2,0.00,23.63
+If
+hublink.disable = false
+, the wheel will try to sync with a Hublink gateway every
+sync_every_seconds
+.
+Charging the Wheel
+We recommend turning the device off using the switch during charging to disable operations. To charge, simply insert the provided USB-C charge into the node module.
+The top-red LED indicates USB-C power is good. The bottom-yellow LED indicates the battery is charging: this will turn off when charging is complete;
+no yellow LED = fully charged.
+Manually Retrieving Data
+At any time, the micro SD memory card can be removed for manual retrieval of data. The card is connected using a flap style locking connector.
+The gallery below shows how to
+unlock
+the card, which releases the locking flap (pressing the card flap toward the microcontroller.
+Re-inserting and
+locking
+the card requires that the card is properly oriented: the flap will fold back over the card and can then be slid in the
+LOCK>>>
+direction.
+The Hub Wheel will flash alternating green/blue LEDs if the device boots and does not recognize the memory card: this represents an error state and the wheel will not operate.
+Hublink Gateway
+Hublink Gateways come pre-configured to seek any Bluetooth advertisement from Hublink devices. See the
+Hublink Docs
+for advanced usage information.
+Use the provided HDMI cable for the gateway and a USB keyboard and mouse to login to the gateway. It’s recommended to do this from the permanent location of the gateway, within 30 feet of your wheels.
+If using a LAN connection, connect the cable. If using WiFi, connect using the wireless options in the upper-right toolbar.
+Open the web browser and navigate to any website to ensure you’re connected. Note: many institutions have firewalls that will immediately or eventually lock out unregistered devices; you will need to contact your IT department to ensure the IP address is allowed (listed on the front sticker of the gateway).
+The Hublink Hypervisor can be viewed at
+http://localhost:8081
+which displays Hublink gateway health.
+Visit your Hublink dashboard using your provided
+secret_url
+and look for the gateway.
+Gateway device should appear in
+Gateway Activity section
+if successfully connected.
+If properly setup, the gateway should automatically recognize nearby wheels and upload the data according to the set schedule. Data will appear in a pseudo-directory format based on:
+upload_path/append_path
+.
+Altering these paths can be used to isolate data for separate experiments or subjects, making plotting easier in the Hublink dashboard (Plots tab).
+It’s recommended to work with the Neurotech Hub on developing your first Data Source and Layout for viewing wheel data.
+This requires at least one data file be uploaded first.
+File Operations via USB-C
+The Hublink Raven Node includes an interactive file viewer/operator. This mode can be entered by opening the Arduino IDE Serial Terminal, then connecting the node via USB-C. When the device appears, the wheel will fade the green LED for 5s during which time, you need to send the character
+e
+to the device.
+The full list of file operations will be listed in the terminal and are also available on the
+Raven Node README.md
+.

@@ -1,0 +1,247 @@
+<p class="wp-block-paragraph">The ESP32 devices&#8217; Ultra-Low-Power (ULP) coprocessor enables access to peripherals such as RTC GPIO, RTC I2C, SAR ADC, or temperature sensors (TSENS). The features stated in the <a href="https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf">ESP32-S3 Technical Reference</a> (TR; Section 2.2) are:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Access up to 8 KB of SRAM RTC slow memory for instructions and data</li>
+
+
+
+<li>Clocked with 17.5 MHz RTC_FAST_CLK</li>
+
+
+
+<li>Support working in normal mode and in monitor mode</li>
+
+
+
+<li>Wake up the CPU or send an interrupt to the CPU</li>
+
+
+
+<li>Access peripherals, internal sensors and RTC registers</li>
+</ul>
+
+
+
+<div class="wp-block-washu-callout">
+<p class="wp-block-paragraph">To enable ESP32 programming, follow the guide to <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html">install ESP32 support in Arduino IDE</a>. You will later see a series of <code>#includes</code> and you will want to hover (or CTRL/⌘) to ensure you are referencing the correct board version (e.g., <code>esp32</code>s3).</p>
+</div>
+
+
+
+<h2 class="wp-block-heading">Memory and ULP Architecture</h2>
+
+
+
+<p class="wp-block-paragraph">The ESP32-S3 internal memory architecture is outlined in TR 4.3.2: Internal ROM, Internal SRAM, and RTC Memory. The RTC memory is 16 KB in total, split between RTC FAST and RTC SLOW memory (8 KB each).</p>
+
+
+
+<h3 class="wp-block-heading">RTC Memory</h3>
+
+
+
+<p class="wp-block-paragraph">The RTC (Real Time Clock) memory is implemented as Static RAM (SRAM), making it volatile. However, RTC memory has the added benefit of being persistent throughout deep sleep, meaning it retains its values during deep sleep.</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>RTC FAST Memory (8 KB):</strong><br>RTC FAST memory can only be accessed by the CPU and is not accessible by the ULP co-processor. It typically stores instructions and data that need to persist across deep sleep.</li>
+
+
+
+<li><strong>RTC SLOW Memory (8 KB):</strong><br>RTC SLOW memory can be accessed by both the CPU and the ULP co-processor, making it useful for storing instructions and sharing data between the CPU and the ULP co-processor.</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">ULP Coprocessor Overview</h3>
+
+
+
+<p class="wp-block-paragraph">We will focus on the RTC SLOW memory (<code>RTC_SLOW_MEM</code> in Arduino IDE) because it bridges the main CPU and the ULP coprocessor (see TR Section 2.2).</p>
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="752" height="436" data-attachment-id="1499" data-permalink="https://neurotechhub.wustl.edu/using-the-esp32-s3-ulp-coprocessor-with-the-arduino-ide/screenshot-2024-10-10-at-7-54-23-am-1/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-7.54.23 AM-1.png" data-orig-size="752,436" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Screenshot-2024-10-10-at-7.54.23 AM-1" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-7.54.23 AM-1.png" src="https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-7.54.23 AM-1.png" alt="" class="wp-image-1499" srcset="https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-7.54.23 AM-1.png 752w, https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-7.54.23 AM-1-350x203.png 350w" sizes="auto, (max-width: 752px) 100vw, 752px" /></figure>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="779" height="554" data-attachment-id="1500" data-permalink="https://neurotechhub.wustl.edu/using-the-esp32-s3-ulp-coprocessor-with-the-arduino-ide/screenshot-2024-10-10-at-8-01-27-am/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-8.01.27 AM.png" data-orig-size="779,554" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Screenshot-2024-10-10-at-8.01.27 AM" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-8.01.27 AM.png" src="https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-8.01.27 AM.png" alt="" class="wp-image-1500" srcset="https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-8.01.27 AM.png 779w, https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-8.01.27 AM-350x249.png 350w, https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-8.01.27 AM-768x546.png 768w" sizes="auto, (max-width: 779px) 100vw, 779px" /></figure>
+</div>
+</div>
+
+
+
+<p class="wp-block-paragraph">They mention a ULP-FSM and ULP-RISC-V coprocessors: Arduino IDE will use the FSM; the RISC-V is only available through <a href="https://github.com/espressif/esp-idf">ESP-IDF</a>.  Work mode is determined automatically by the sleep functions you implement.</p>
+
+
+
+<h3 class="wp-block-heading">RTC_SLOW_MEM &amp; ULP in Practice</h3>
+
+
+
+<div class="wp-block-washu-callout">
+<p class="wp-block-paragraph"><em><code><strong>RTC_SLOW_MEM</strong></code></em> is where the entire ULP program and any data IO are stored, nowhere else.</p>
+</div>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="320" data-attachment-id="1513" data-permalink="https://neurotechhub.wustl.edu/using-the-esp32-s3-ulp-coprocessor-with-the-arduino-ide/screenshot-2024-10-10-at-12-37-09-pm/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-12.37.09 PM.png" data-orig-size="1452,454" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Screenshot-2024-10-10-at-12.37.09 PM" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-12.37.09 PM-1024x320.png" src="https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-12.37.09 PM-1024x320.png" alt="" class="wp-image-1513" srcset="https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-12.37.09 PM-1024x320.png 1024w, https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-12.37.09 PM-350x109.png 350w, https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-12.37.09 PM-768x240.png 768w, https://neurotechhub.wustl.edu/files/2024/10/Screenshot-2024-10-10-at-12.37.09 PM.png 1452w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The best way to think about <code>RTC_SLOW_MEM</code> is that you will have an optional block of memory to interact with, followed by the ULP program itself. As the figure shows, the <strong>interactive memory is protected by loading the ULP program relative to an offset</strong>. If you modify any memory associated with the ULP program after loading it, you are effectively overwriting assembly code instructions.</p>
+
+
+
+<p class="wp-block-paragraph">You can read more about the <a href="https://docs.espressif.com/projects/esp-idf/en/v5.3.1/esp32/api-reference/system/ulp_instruction_set.html#ulp-fsm-addressing">ESP32 ULP Coprocessor Instruction Set</a>; note that although <code>RTC_SLOW_MEM</code> uses 32-bit addressing and value stores, <strong>the ULP coprocessor effectively operates on 16-bit logic</strong>. Therefore, <strong>you should read values from <code>RTC_SLOW_MEM</code> with a <code>0xFFFF</code> mask</strong> to isolate the lower 16-bits. This also means that the assembly instructions that involve integer comparisons (or the delay function) will only work with values <code>0x0000</code> to <code>0xFFFF</code>.</p>
+
+
+
+<h2 class="wp-block-heading">Coding for the ULP in Arduino IDE</h2>
+
+
+
+<div class="wp-block-washu-callout">
+<p class="wp-block-paragraph">There is some precedence for including pure assembly files using the <a href="https://github.com/duff2013/ulptool">ulptool on GitHub</a>; however, this project has not been maintained for over four years and requires installing OS-specific toolchains. There also exists some commentary on <a href="https://tasmota.github.io/docs/ULP/#tasmota-conventions">using micropython for ULP programming</a>. You might be inspired (or misguided) by <a href="https://github.com/espressif/esp-idf/tree/master/examples/system/ulp/ulp_fsm">ESP-IDF ULP Examples</a>, but they require an assembly compiler native to ESP-IDF; an alternative is to refer to projects like this <a href="https://github.com/SensorsIot/ESP32-ULP-Arduino-IDE/blob/master/ulp_adc/adc.s">ADC sampler on GitHub</a> that have assembly code written.</p>
+</div>
+
+
+
+<p class="wp-block-paragraph">To program the ULP &#8220;natively&#8221; in Arduino IDE, we will focus on the <span style="box-sizing: border-box; margin: 0px; padding: 0px;">Espressif-documented method of <a href="https://docs.espressif.com/projects/esp-idf/en/v5.3.1/esp32/api-reference/system/ulp_macros.html" target="_blank" rel="noopener">Programming the ULP FSM Coprocessor Using C Macros</a></span>. <strong>Note, you should refer to your own <code>ulp.h</code> file for the accurate list of co-processor instructions</strong>—the Espressif documentation differs slightly.</p>
+
+
+
+<p class="wp-block-paragraph">The ULP C-macros are assembly-like functions in a ULP program structure and are loaded into the ULP coprocessor at runtime. As the figure above highlights, the ULP program itself is not limited by RTC_SLOW_MEM itself, but CONFIG_ULP_COPROC_RESERVE_MEM, which is currently set to 512 (bytes) for the ESP32-S3.</p>
+
+
+
+<p class="wp-block-paragraph">As I understand it, this reserves 512 * 32-bit-words for a total of 2,048 bytes, in contrast to the 8 KB stated in the technical reference. The function used to load the program will toss an error if your ULP program is too large, so it is wise to handle it.</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://github.com/duff2013/ulptool/issues/21">GitHub issue regarding ULP program limits</a></li>
+
+
+
+<li>See also <a href="https://docs.espressif.com/projects/esp-idf/en/v3.3.4/api-reference/kconfig.html">Espressif Configuration Options</a></li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">The Pulse Counter Challenge</h3>
+
+
+
+<p class="wp-block-paragraph">The particular problem I set out to solve is how to count the pulses of a square wave using the ULP (in deep sleep). Before solving that, let&#8217;s review some similar problems. We can easily wake up from deep sleep using state-based interrupts on the ESP32.</p>
+
+
+
+<div class="wp-block-washu-callout">
+<p class="wp-block-paragraph"><strong>The ESP32 does not have a concept of <code>onChange</code> interrupts</strong> that you might be familiar with for other Arduino devices. The ESP32-S3 has a <a href="https://docs.espressif.com/projects/esp-idf/en/v5.3.1/esp32s3/api-reference/peripherals/pcnt.html">pulse counter</a>, but this <a href="https://github.com/espressif/arduino-esp32/issues/4267">does not operate in deep sleep</a>; it is ideal for main-core, background encoder counting (see an <a href="https://github.com/Embedded-Linux-Developement/Arduino_Sample_Programs/blob/main/ESP_32/Water_Flow_Pulse_counter_WithOut_Interrupt_Using_PCNT/Water_Flow_Pulse_counter_WithOut_Interrupt_Using_PCNT.ino">Arduino Example on GitHub</a>, *no deep sleep*).</p>
+</div>
+
+
+
+<script src="https://gist.github.com/mattgaidica/b3fffc20bad6a1a91732f29b411f3009.js"></script>
+
+
+
+<p class="wp-block-paragraph">This interrupt routine does not work well for counting pulses because you will be exiting deep sleep just to increment a number, all while handling states and adjusting the interrupt level. <strong>Deep sleep can take 100-500 milliseconds to wake up, depending on what needs re-initialization.</strong></p>
+
+
+
+<p class="wp-block-paragraph"><strong>That is<span style="box-sizing: border-box; margin: 0px; padding: 0px;">, with one caveat: </span></strong><span style="box-sizing: border-box; margin: 0px; padding: 0px;">You can implement a&nbsp;</span><a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/deep-sleep-stub.html" target="_blank" rel="noreferrer noopener">Deep-sleep Wake Stub</a> that runs before virtually any other initialization. As seen in the <a href="https://github.com/espressif/esp-idf/tree/6e5a178b3120dced7fa5c29c655cc22ea182df3d/examples/system/deep_sleep_wake_stub/main">Application Example</a>, you can hit the stub and go right back to deep sleep (roughly ~25 milliseconds awake; see a power profile in an <a href="https://esp32.com/viewtopic.php?t=15216">Espressif blog post</a>). However, as you can see in <a href="https://gist.github.com/igrr/54f7fbe0513ac14e1aea3fd7fbecfeab">another GPIO counting example</a>, it&#8217;s unclear if you can swap the interrupt level; in this example, the wake stub waits for the logic level to flop before entering deep sleep again.</p>
+
+
+
+<h4 class="wp-block-heading">Arduino Pulse Counter using a ULP Program</h4>
+
+
+
+<p class="wp-block-paragraph"><strong>View my <a href="https://github.com/Neurotech-Hub/ULP_Example-ESP32-S3-Arduino/blob/main/ULP_Example.ino" target="_blank" rel="noreferrer noopener">ULP_Example.ino on GitHub</a>.</strong> The pulse counter ULP program counts all transitions, which can be divided by two if you want a single-state transition (e.g., all HIGH-to-LOW).</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Transition Detection</strong>: The program monitors a GPIO pin (through <code>RTC_GPIO_INDEX</code>) to detect transitions (state changes) between HIGH and LOW.</li>
+
+
+
+<li><strong>Transition Counter</strong>: The program uses register <code>R3</code> as a counter to track the number of transitions (edge detections) observed on the monitored GPIO pin.</li>
+
+
+
+<li><strong>State Comparison</strong>: The current GPIO state is stored in <code>R1</code> and compared to the previous state stored in <code>R2</code>. If the state has changed, the transition counter (<code>R3</code>) is incremented.</li>
+
+
+
+<li><strong>Debounce Mechanism</strong>: After each GPIO state check, the program introduces a delay (<code>I_DELAY(0xFFFF)</code>) to debounce the input, ensuring that rapid transitions are not falsely counted. The total delay is approximately 22.44 ms.</li>
+
+
+
+<li><strong>Store Transition Count</strong>: The value of the transition counter is periodically stored in <code>RTC_SLOW_MEM[EDGE_COUNT]</code>, making it available to the main processor for further use.</li>
+
+
+
+<li><strong>Looping Behavior</strong>: The program continuously loops, checking for GPIO state changes and updating the transition counter while applying the debounce delay to prevent noise from being detected as multiple transitions.</li>
+
+
+
+<li><strong>GPIO indexes</strong> are offset by <code>RTC_GPIO_IN_NEXT_S</code>. This is the mapping provided in <code>rtc_io_reg.h</code>—GPIO and RTC indexes are not the same.</li>
+</ul>
+
+
+
+<div class="wp-block-washu-callout">
+<p class="wp-block-paragraph">Because some of the instruction <a href="https://docs.espressif.com/projects/esp-idf/en/release-v3.3/api-guides/ulp_macros.html">macros expand to inline function calls</a>, defining such array in global scope may cause the compiler to produce an “initializer element is not constant” error. To fix this error, move the definition of instructions array into local scope.</p>
+</div>
+
+
+
+<h3 class="wp-block-heading">Other Resources</h3>
+
+
+
+<p class="wp-block-paragraph">I found these <a href="https://lang-ship.com/blog/work/esp32-ulp-l06/">examples of reading an ADC</a> to be informative, and I like leveraging an enum to set both ULP variables and program address for <code>RTC_SLOW_MEM</code>. I found that <code>RTC_DATA_ATTR</code> variable types are placed somewhere downstream of <code>RTC_SLOW_MEM</code>, making it difficult to rely on a known location in the ULP program (this is likely determined by the linker). For example:</p>
+
+
+
+<pre class="wp-block-code"><code>RTC_DATA_ATTR int countValue = 0; // locates to 0x50000200, not sure why</code></pre>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/sleep_modes.html">Sleep Modes &#8211; ESP32-S3 &#8211; ESP-IDF Programming Guide v5.2.3</a></li>
+
+
+
+<li><a href="https://www.reddit.com/r/esp32/comments/se6t1m/my_new_esp32s3_boards_have_amazing_low_power_in/">My new ESP32-S3 boards have amazing low power in deep sleep : r/esp32</a></li>
+
+
+
+<li><a href="https://randomnerdtutorials.com/esp32-deep-sleep-arduino-ide-wake-up-sources/">ESP32 Deep Sleep with Arduino IDE and Wake Up Sources</a></li>
+</ul>
+
+
+
+<h4 class="wp-block-heading">Working ULP Program Snippets</h4>
+
+
+
+<script src="https://gist.github.com/mattgaidica/afbbaa4320ce4b716b4d97a0491ed5fd.js"></script>
+
+
+
+<script src="https://gist.github.com/mattgaidica/754e91385527945931330407f4b32b98.js"></script>
+
+
+
+<script src="https://gist.github.com/mattgaidica/27514c781d1c4e156d32c48929d91037.js"></script>

@@ -1,0 +1,112 @@
+Campaign URL
+Copy
+Twitter
+0
+tweets
+Subscribe
+Past Issues
+RSS
+Translate
+English
+العربية
+Afrikaans
+беларуская мова
+български
+català
+中文（简体）
+中文（繁體）
+Hrvatski
+Česky
+Dansk
+eesti keel
+Nederlands
+Suomi
+Français
+Deutsch
+Ελληνική
+हिन्दी
+Magyar
+Gaeilge
+Indonesia
+íslenska
+Italiano
+日本語
+ភាសាខ្មែរ
+한국어
+македонски јазик
+بهاس ملايو
+Malti
+Norsk
+Polski
+Português
+Português - Portugal
+Română
+Русский
+Español
+Kiswahili
+Svenska
+עברית
+Lietuvių
+latviešu
+slovenčina
+slovenščina
+српски
+தமிழ்
+ภาษาไทย
+Türkçe
+Filipino
+украї́нська
+Tiếng Việt
+Pruning Your Failure Tree
+View this email in your browser
+Neurotech Hub
+— Monthly Newsletter —
+Pruning Your Failure Tree
+Two things have been on my mind this month: unique selling point (USP = “special sauce”) and failure tree analysis (FTA = the elements and logic gates that determine success).
+That’s because the special sauce of the Neurotech Hub is to understand your failure tree and prune it.
+I’ve observed all of these failure modes in science:
+Low project vigor
+Efficient spend of time and money
+Inability to rapidly fail, pivot, or discover
+Inability to ideate and create preliminary data
+Lack of great, persisting documentation or SOPs
+Poor project continuity plan (e.g., trainees move on)
+If you can remove (or transfer ownership) of these elements of your failure tree, wouldn’t that be great?
+None of us want to see good science die!
+I show a lot of photos in this newsletter, but the 1,000 words every photo doesn’t tell is contained in the documentation, code, or collaboration dialogue that made that thing come to life.
+New Capabilities at the Hub
+In the pursuit of smaller, faster, and more precise: we’ve invested in the new
+FormLabs Form 4B
+resin 3D printer (“Blazing Speed Meets Surgical Precision”) and a multi-material, variable speed
+Laguna CX14 bandsaw
+. Look at what we’re making:
+Biocompatible Neuropixel Advancer
+Mouse Recording Chamber
+In-house Actuation
+I’m really excited about this project exploring multiple dimensions of effort through independent control of a hill and treadmill. It’s a good example of whiteboard-to-reality in short order using 3D-printed parts and aluminum.
+Need something like this? We can help.
+Even if you’re not a
+Member
+yet, take the first step and tell us what you need.
+Submit a New Project
+New Antenna Creation Tools
+A recent NFC-powered project prompted the need for a reconfigurable tool to generate rectangular and circular antenna patterns. This turned into developing
+KiCad plugins on GitHub
+to produce the circuit board footprints.
+If you ever have questions about wireless electronics—from NFC to Bluetooth—stop on by.
+July Highlights
+Optical Sensor/Optogenetic Module Assembly and Protocol Development
+Novel Chemical Sensor Data Collection Tool
+Custom Micro Surgical Hardware
+MRI-to-3D Skull for Surgical Planning
+This email was produced by Matt Gaidica, PhD (
+gaidica@wustl.edu
+), Director of the Neurotech Hub.
+Were you forwarded this email?
+Signup for our monthly newsletter
+.
+Copyright (C) 2024 Department of Neuroscience. All rights reserved.
+You can also
+update your preferences
+or
+unsubscribe

@@ -1,7 +1,4 @@
-# Extracted website content / build output
-out/
-
-# Virtual environments
+# Virtual environments (any depth)
 .venv/
 venv/
 ENV/
@@ -38,5 +35,16 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# JetBrains / PyCharm
+# Editors / IDEs
 .idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Pandoc / Word temp
+~$*
+*.tmp
+
+# Generated GitHub Pages site (built by build_site.py / CI)
+docs/

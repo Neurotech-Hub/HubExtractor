@@ -1,0 +1,190 @@
+<p class="is-style-lead wp-block-paragraph">The definitive guide to getting your Hub Wheel running.</p>
+
+
+
+<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="1024" height="576" data-attachment-id="2236" data-permalink="https://neurotechhub.wustl.edu/getting-started-with-hub-wheel/img_9895/" data-orig-file="https://neurotechhub.wustl.edu/files/2026/05/IMG_9895.jpg" data-orig-size="2000,1125" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;2.2&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;iPhone 15 Pro Max&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1779948676&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;2.2200000286119&quot;,&quot;iso&quot;:&quot;40&quot;,&quot;shutter_speed&quot;:&quot;0.0026954177897574&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="IMG_9895" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2026/05/IMG_9895-1024x576.jpg" src="https://neurotechhub.wustl.edu/files/2026/05/IMG_9895-1024x576.jpg" alt="" class="wp-image-2236" srcset="https://neurotechhub.wustl.edu/files/2026/05/IMG_9895-1024x576.jpg 1024w, https://neurotechhub.wustl.edu/files/2026/05/IMG_9895-350x197.jpg 350w, https://neurotechhub.wustl.edu/files/2026/05/IMG_9895-768x432.jpg 768w, https://neurotechhub.wustl.edu/files/2026/05/IMG_9895-1536x864.jpg 1536w, https://neurotechhub.wustl.edu/files/2026/05/IMG_9895.jpg 2000w" sizes="(max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption"><strong>Hub Wheel is a two part set:</strong> bottom &#8220;igloo&#8221; style base with embedded electronics and top FastTrak with magnet. You can learn more and purchase Hub Wheels at our store: <a href="https://neurotechhub.wustl.edu/items/hub-wheel-with-hublink/">Hub Wheel with Hublink</a>.</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Summary</h2>
+
+
+
+<p class="wp-block-paragraph">The Hub Wheel is shipped with firmware (<a href="https://github.com/Neurotech-Hub/Hublink-Node-Raven/blob/main/examples/HubWheelHublink/HubWheelHublink.ino">view on GitHub</a>) to enable low power data logging at startup to a CSV file on the provided micro SD memory card. On the memory card includes a <code>meta.json</code> file that include specific settings that dictate many aspects of the wheel&#8217;s behavior.</p>
+
+
+
+<pre class="wp-block-code"><code>{
+    "hublink": {
+        "advertise": "HUBLINK",
+        "advertise_every": 120, // wheel overrides this
+        "advertise_for": 30,    // wheel overrides this
+        "try_reconnect": false,
+        "reconnect_attempts": 2,
+        "reconnect_every": 30,
+        "upload_path": "/WHEEL",    // root path
+        "append_path": "device:id", // sub path
+        "disable": false
+    },
+    "wheel": {
+        "sleep_time_seconds": 300,    // wake-up every
+        "sync_every_seconds": 14400,  // sync to Hublink
+        "sync_for_seconds": 30        // try to sync for
+    },
+    "logger": {
+        "log_base_name": "WHEEL",
+        "log_file_mode": "daily", // creates new file daily
+        "log_fields": &#91;
+            "datetime",
+            "magnet_passes",
+            "passes_min",
+            "batt_v",
+            "batt_per",
+            "temp_c",
+            "lux"
+        ],
+        "inc_on_reboot": false // do not increment filename on reset
+    },
+    "device": {
+        "id": "001"
+    }
+}</code></pre>
+
+
+
+<p class="wp-block-paragraph">Because the Hub Wheel utilizes a &#8216;deep sleep&#8217; routine and effectively reboots every <code>sleep_time_seconds</code>, we override some of the <code>hublink</code> options using the <code>wheel</code> structure.</p>
+
+
+
+<h3 class="wp-block-heading">Turning On Hub Wheel</h3>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="605" data-attachment-id="2238" data-permalink="https://neurotechhub.wustl.edu/getting-started-with-hub-wheel/hub_2026-05-28-06-38-11/" data-orig-file="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.38.11.png" data-orig-size="2073,1224" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="hub_2026-05-28-06.38.11" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.38.11-1024x605.png" src="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.38.11-1024x605.png" alt="" class="wp-image-2238" srcset="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.38.11-1024x605.png 1024w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.38.11-350x207.png 350w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.38.11-768x453.png 768w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.38.11-1536x907.png 1536w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.38.11-2048x1209.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption"><strong>Avoid using metallic tools</strong> to manipulate anything inside of the Hub Wheel.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">Using the provided plastic tool, turn on the wheel switch to the ON position. This executes:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Wheel boots with top (green) and bottom (blue) LEDs briefly blinking to indicate sensors and memory card were found.</li>
+
+
+
+<li>Wheel enters low power state monitoring for wheel passes using embedded magnet sensor.</li>
+
+
+
+<li>Every <code>sleep_time_seconds</code> the wheel briefly wakes up and logs dat to the CSV file. With the above <code>meta.json</code> structure, it will look like this:</li>
+</ol>
+
+
+
+<pre class="wp-block-code"><code>magnet_passes,passes_min,datetime,batt_v,batt_per,lux,temp_c
+364,72.80,2026-05-19 00:02:50,4.028,81.2,0.00,24.07
+358,71.60,2026-05-19 00:07:53,4.030,81.6,0.00,23.84
+353,70.60,2026-05-19 00:12:57,4.028,81.2,0.00,23.63</code></pre>
+
+
+
+<p class="wp-block-paragraph">If <code>hublink.disable = false</code>, the wheel will try to sync with a Hublink gateway every <code>sync_every_seconds</code>.</p>
+
+
+
+<h3 class="wp-block-heading">Charging the Wheel</h3>
+
+
+
+<p class="wp-block-paragraph">We recommend turning the device off using the switch during charging to disable operations. To charge, simply insert the provided USB-C charge into the node module.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="604" data-attachment-id="2239" data-permalink="https://neurotechhub.wustl.edu/getting-started-with-hub-wheel/hub_2026-05-28-06-49-29/" data-orig-file="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.49.29.png" data-orig-size="2074,1224" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="hub_2026-05-28-06.49.29" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.49.29-1024x604.png" src="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.49.29-1024x604.png" alt="" class="wp-image-2239" srcset="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.49.29-1024x604.png 1024w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.49.29-350x207.png 350w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.49.29-768x453.png 768w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.49.29-1536x906.png 1536w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.49.29-2048x1209.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption">The top-red LED indicates USB-C power is good. The bottom-yellow LED indicates the battery is charging: this will turn off when charging is complete; <strong>no yellow LED = fully charged.</strong></figcaption></figure>
+
+
+
+<h3 class="wp-block-heading" id="data">Manually Retrieving Data</h3>
+
+
+
+<p class="wp-block-paragraph">At any time, the micro SD memory card can be removed for manual retrieval of data. The card is connected using a flap style locking connector.</p>
+
+
+
+<p class="wp-block-paragraph">The gallery below shows how to <strong>unlock</strong> the card, which releases the locking flap (pressing the card flap toward the microcontroller.</p>
+
+
+
+<p class="wp-block-paragraph">Re-inserting and <strong>locking</strong> the card requires that the card is properly oriented: the flap will fold back over the card and can then be slid in the <code>LOCK&gt;&gt;&gt;</code> direction.</p>
+
+
+
+<div class="wp-block-jetpack-slideshow aligncenter" data-effect="slide"><div class="wp-block-jetpack-slideshow_container swiper"><ul class="wp-block-jetpack-slideshow_swiper-wrapper swiper-wrapper"><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1024" height="604" alt="" class="wp-block-jetpack-slideshow_image wp-image-2240" data-id="2240" src="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.57.17-1024x604.png" srcset="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.57.17-1024x604.png 1024w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.57.17-350x207.png 350w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.57.17-768x453.png 768w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.57.17-1536x906.png 1536w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.57.17-2048x1209.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1024" height="604" alt="" class="wp-block-jetpack-slideshow_image wp-image-2241" data-id="2241" src="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.58.21-1024x604.png" srcset="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.58.21-1024x604.png 1024w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.58.21-350x207.png 350w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.58.21-768x453.png 768w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.58.21-1536x906.png 1536w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-06.58.21-2048x1209.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></li></ul><a class="wp-block-jetpack-slideshow_button-prev swiper-button-prev swiper-button-white" role="button"></a><a class="wp-block-jetpack-slideshow_button-next swiper-button-next swiper-button-white" role="button"></a><a aria-label="Pause Slideshow" class="wp-block-jetpack-slideshow_button-pause" role="button"></a><div class="wp-block-jetpack-slideshow_pagination swiper-pagination swiper-pagination-white"></div></div></div>
+
+
+
+<p class="wp-block-paragraph">The Hub Wheel will flash alternating green/blue LEDs if the device boots and does not recognize the memory card: this represents an error state and the wheel will not operate.</p>
+
+
+
+<h2 class="wp-block-heading">Hublink Gateway</h2>
+
+
+
+<p class="wp-block-paragraph">Hublink Gateways come pre-configured to seek any Bluetooth advertisement from Hublink devices. See the <a href="https://hublink.cloud/docs">Hublink Docs</a> for advanced usage information.</p>
+
+
+
+<ol class="wp-block-list">
+<li>Use the provided HDMI cable for the gateway and a USB keyboard and mouse to login to the gateway. It&#8217;s recommended to do this from the permanent location of the gateway, within 30 feet of your wheels.</li>
+
+
+
+<li>If using a LAN connection, connect the cable. If using WiFi, connect using the wireless options in the upper-right toolbar.</li>
+
+
+
+<li>Open the web browser and navigate to any website to ensure you&#8217;re connected. Note: many institutions have firewalls that will immediately or eventually lock out unregistered devices; you will need to contact your IT department to ensure the IP address is allowed (listed on the front sticker of the gateway).
+<ul class="wp-block-list">
+<li>The Hublink Hypervisor can be viewed at <code>http://localhost:8081</code> which displays Hublink gateway health.</li>
+</ul>
+</li>
+
+
+
+<li>Visit your Hublink dashboard using your provided <code>secret_url</code> and look for the gateway.</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="879" height="236" data-attachment-id="2242" data-permalink="https://neurotechhub.wustl.edu/getting-started-with-hub-wheel/hub_2026-05-28-07-10-53/" data-orig-file="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-07.10.53.png" data-orig-size="879,236" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="hub_2026-05-28-07.10.53" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-07.10.53.png" src="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-07.10.53.png" alt="" class="wp-image-2242" srcset="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-07.10.53.png 879w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-07.10.53-350x94.png 350w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-07.10.53-768x206.png 768w" sizes="auto, (max-width: 879px) 100vw, 879px" /><figcaption class="wp-element-caption">Gateway device should appear in <strong>Gateway Activity section</strong> if successfully connected.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">If properly setup, the gateway should automatically recognize nearby wheels and upload the data according to the set schedule. Data will appear in a pseudo-directory format based on: <code>upload_path/append_path</code>.</p>
+
+
+
+<p class="wp-block-paragraph">Altering these paths can be used to isolate data for separate experiments or subjects, making plotting easier in the Hublink dashboard (Plots tab).</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="457" data-attachment-id="2243" data-permalink="https://neurotechhub.wustl.edu/getting-started-with-hub-wheel/hub_2026-05-28-07-05-00/" data-orig-file="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-07.05.00.png" data-orig-size="1084,484" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="hub_2026-05-28-07.05.00" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-07.05.00-1024x457.png" src="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-07.05.00-1024x457.png" alt="" class="wp-image-2243" srcset="https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-07.05.00-1024x457.png 1024w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-07.05.00-350x156.png 350w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-07.05.00-768x343.png 768w, https://neurotechhub.wustl.edu/files/2026/05/hub_2026-05-28-07.05.00.png 1084w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s recommended to work with the Neurotech Hub on developing your first Data Source and Layout for viewing wheel data. <strong>This requires at least one data file be uploaded first.</strong></p>
+
+
+
+<h2 class="wp-block-heading">File Operations via USB-C</h2>
+
+
+
+<p class="wp-block-paragraph">The Hublink Raven Node includes an interactive file viewer/operator. This mode can be entered by opening the Arduino IDE Serial Terminal, then connecting the node via USB-C. When the device appears, the wheel will fade the green LED for 5s during which time, you need to send the character <code>e</code> to the device.</p>
+
+
+
+<p class="wp-block-paragraph">The full list of file operations will be listed in the terminal and are also available on the <a href="https://github.com/Neurotech-Hub/Hublink-Node-Raven#metajson-programmatic-access">Raven Node README.md</a>.</p>

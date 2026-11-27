@@ -1,0 +1,99 @@
+<p class="wp-block-paragraph">A common failure mode for the Kravitz Lab <a href="https://kravitzlab.com/fed3">FED3</a> is a broken/burned out &#8220;beam break&#8221; or photointerrupter module. The can happen either because the lenses are marred via scratching or chewing, or the module itself has outlived its stated &#8220;50% degradation over 5<br>years&#8221; (see the <a href="http://[gp1a57hr_e - gp1a57hr_e.pdf](https://www.socle-tech.com/doc/IC%20Channel%20Product/Optoelectronic%20Components/Photointerrupter/Transmissive%20type/gp1a57hr_e.pdf)">SHARP GP1A57HRJ00F Datasheet</a> or <a href="https://www.digikey.com/en/products/detail/sharp-socle-technology/GP1A57HRJ00F/718287">purchase them on DigiKey</a>).</p>
+
+
+
+<div class="wp-block-washu-callout">
+<p class="wp-block-paragraph"><strong>Note: </strong>These modules are not easy to replace; they have small leads and are placed in small PCB through holes (high aspect ratio), so it can be difficult to reflow solder enough to get all 5 pins free. We have tried this with manual desoldering (e.g., solder wick) methods but it almost necessitates a dedicated desoldering machine like the <a href="https://www.jbctools.com/cs-precision-desoldering-station-product-7.html?srsltid=AfmBOorch99DMjHWEUxS2-r9PaQTCHwYKKLDTQiJg4kGWOgcv7VXonvA">JBC Tools CS Precision Desoldering Station</a>.</p>
+</div>
+
+
+
+<h2 class="wp-block-heading">Testing the Photointerrupter Module</h2>
+
+
+
+<p class="wp-block-paragraph">The photointerrupter has two pins for power and ground on each side to power the transmitter and receiver, respectively. The receiver side has an additional pin for the signal: as seen below, this is the middle pin.</p>
+
+
+
+<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="1024" height="576" data-attachment-id="1807" data-permalink="https://neurotechhub.wustl.edu/replacing-beam-break-photointerrupters-on-the-fed3/img_6450/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/02/IMG_6450.jpg" data-orig-size="4032,2268" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;2.2&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;iPhone 15 Pro Max&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1739795480&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;2.2200000286119&quot;,&quot;iso&quot;:&quot;320&quot;,&quot;shutter_speed&quot;:&quot;0.0083333333333333&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="IMG_6450" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/02/IMG_6450-1024x576.jpg" src="https://neurotechhub.wustl.edu/files/2025/02/IMG_6450-1024x576.jpg" alt="" class="wp-image-1807" srcset="https://neurotechhub.wustl.edu/files/2025/02/IMG_6450-1024x576.jpg 1024w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6450-350x197.jpg 350w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6450-768x432.jpg 768w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6450-1536x864.jpg 1536w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6450-2048x1152.jpg 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption">Oscilloscope probing the photointerrupter signal pin.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">To test the module for proper operation:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Power the FED board either using a regulated 3.3V (as shown) or USB power. Since you are probing a pin, I recommend a current-limited supply in case you accidentally bridge pins during testing.</li>
+
+
+
+<li>Touch an oscilloscope (or multimeter) lead to the &#8220;middle&#8221; signal pin; ensure the other side of the scope/meter is grounded to your power supply or board for proper reference.</li>
+
+
+
+<li>Use your finger or a tool to break the photointerrupter on the bottom side and observe the signal (these modules should go from HIGH to LOW when an object breaks the beam). </li>
+</ol>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="576" data-attachment-id="1808" data-permalink="https://neurotechhub.wustl.edu/replacing-beam-break-photointerrupters-on-the-fed3/img_6452/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/02/IMG_6452.jpg" data-orig-size="4032,2268" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;2.2&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;iPhone 15 Pro Max&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1739795503&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;2.2200000286119&quot;,&quot;iso&quot;:&quot;200&quot;,&quot;shutter_speed&quot;:&quot;0.016666666666667&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="IMG_6452" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/02/IMG_6452-1024x576.jpg" src="https://neurotechhub.wustl.edu/files/2025/02/IMG_6452-1024x576.jpg" alt="" class="wp-image-1808" srcset="https://neurotechhub.wustl.edu/files/2025/02/IMG_6452-1024x576.jpg 1024w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6452-350x197.jpg 350w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6452-768x432.jpg 768w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6452-1536x864.jpg 1536w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6452-2048x1152.jpg 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption">Breaking the photointerrupter &#8220;beam&#8221;.</figcaption></figure>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="800" height="480" data-attachment-id="1810" data-permalink="https://neurotechhub.wustl.edu/replacing-beam-break-photointerrupters-on-the-fed3/sds00070/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/02/SDS00070.png" data-orig-size="800,480" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="SDS00070" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/02/SDS00070.png" src="https://neurotechhub.wustl.edu/files/2025/02/SDS00070.png" alt="" class="wp-image-1810" srcset="https://neurotechhub.wustl.edu/files/2025/02/SDS00070.png 800w, https://neurotechhub.wustl.edu/files/2025/02/SDS00070-350x210.png 350w, https://neurotechhub.wustl.edu/files/2025/02/SDS00070-768x461.png 768w" sizes="(max-width: 800px) 100vw, 800px" /><figcaption class="wp-element-caption">Observing the HIGH-LOW transition indicating proper photointerrupter operation.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Additional Testing</h3>
+
+
+
+<p class="wp-block-paragraph">Even if the photointerrupters work a their main solder point, it&#8217;s possible that corrosion is prevent that signal from reaching the microcontroller itself. If you suspect this is the issue you may try to probe the microcontroller pins themselves according to the pinouts below.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="894" height="662" data-attachment-id="1839" data-permalink="https://neurotechhub.wustl.edu/replacing-beam-break-photointerrupters-on-the-fed3/pinouts/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/02/Pinouts.png" data-orig-size="894,662" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Pinouts" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/02/Pinouts.png" src="https://neurotechhub.wustl.edu/files/2025/02/Pinouts.png" alt="" class="wp-image-1839" srcset="https://neurotechhub.wustl.edu/files/2025/02/Pinouts.png 894w, https://neurotechhub.wustl.edu/files/2025/02/Pinouts-350x259.png 350w, https://neurotechhub.wustl.edu/files/2025/02/Pinouts-768x569.png 768w" sizes="auto, (max-width: 894px) 100vw, 894px" /><figcaption class="wp-element-caption">FED3 Pinouts. Left Poke (D6), Right Poke (D5), Pellet well (D1).</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Desoldering the Photointerrupter</h2>
+
+
+
+<p class="wp-block-paragraph">By utilizing some <a href="https://a.co/d/hhgQvVk">solder flux</a> and gentle pressure in a circular motion, along with a desoldering tool with ample heat and suction, the solder can be reflowed and removed from each pin.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="576" data-attachment-id="1811" data-permalink="https://neurotechhub.wustl.edu/replacing-beam-break-photointerrupters-on-the-fed3/img_6453/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/02/IMG_6453.jpg" data-orig-size="4032,2268" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;2.2&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;iPhone 15 Pro Max&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1739795550&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;2.2200000286119&quot;,&quot;iso&quot;:&quot;160&quot;,&quot;shutter_speed&quot;:&quot;0.0083333333333333&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="IMG_6453" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/02/IMG_6453-1024x576.jpg" src="https://neurotechhub.wustl.edu/files/2025/02/IMG_6453-1024x576.jpg" alt="" class="wp-image-1811" srcset="https://neurotechhub.wustl.edu/files/2025/02/IMG_6453-1024x576.jpg 1024w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6453-350x197.jpg 350w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6453-768x432.jpg 768w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6453-1536x864.jpg 1536w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6453-2048x1152.jpg 2048w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption">Desoldering pump heated to 400°C.</figcaption></figure>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="576" data-attachment-id="1813" data-permalink="https://neurotechhub.wustl.edu/replacing-beam-break-photointerrupters-on-the-fed3/img_6455/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/02/IMG_6455.jpg" data-orig-size="4032,2268" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;2.2&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;iPhone 15 Pro Max&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1739795570&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;2.2200000286119&quot;,&quot;iso&quot;:&quot;125&quot;,&quot;shutter_speed&quot;:&quot;0.016666666666667&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="IMG_6455" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/02/IMG_6455-1024x576.jpg" src="https://neurotechhub.wustl.edu/files/2025/02/IMG_6455-1024x576.jpg" alt="" class="wp-image-1813" srcset="https://neurotechhub.wustl.edu/files/2025/02/IMG_6455-1024x576.jpg 1024w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6455-350x197.jpg 350w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6455-768x432.jpg 768w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6455-1536x864.jpg 1536w, https://neurotechhub.wustl.edu/files/2025/02/IMG_6455-2048x1152.jpg 2048w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption">Apply flux locally to aid heat transfer and reflow solder then press the vacuum button.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">The small pads on these boards have a tendency to lift/peel/scratch off, so be very gentle with the tip of the desoldering iron and do not apply heat for longer than required to reflow the solder.</p>
+
+
+
+<p class="wp-block-paragraph">When you have completed the desolder/resolder process, follow <a href="https://neurotechhub.wustl.edu/an-unofficial-fed-cleaning-protocol/" data-type="post" data-id="1435">An Unofficial FED Cleaning Protocol</a> to properly clean the boards before performing a final functional test.</p>
+
+
+
+<h3 class="wp-block-heading">Troubleshooting</h3>
+
+
+
+<p class="wp-block-paragraph">If you can not get all the solder out of a hole you have a few options.</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>If only a subset of the pins are stuck</strong>, clamp either the photointerrupter or the PCB, apply heat to the stuck pin with a soldering iron and pull the parts away from each other. Use may want to add <em>more</em> solder (and flux) to the pad to aid in the reflow process.</li>
+
+
+
+<li><strong>If multiple pins are stuck</strong>, you may want to try to introduce fresh solder to them and retry desoldering. Solder will itself aid in the heat transfer. Unless you have experience with low-melt solder, I do not suggest trying to use it here.</li>
+</ol>

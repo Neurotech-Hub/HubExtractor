@@ -1,0 +1,57 @@
+About Us
+Our vision is to enable
+order-of-magnitude
+progress.
+We came together
+in 2018 imagining a nexus—or “hub”—within the new
+Neuroscience Research Building
+that could provide our scientists with breakthrough services and resources. Today that vision is a reality:
+Our Lab
+is more than 700 sq. ft. and contains tooling from precision laser cutters to high-resolution 3D printers that will accelerate in-house ideation, prototyping, and one-of-a-kind applications.
+View Our Work
+Our mission
+We aim to accelerate progress in neuroscience by providing cutting-edge technical services on demand, and seeking, testing, and deploying paradigm-shifting or bespoke technologies. In pursuit of this mission, we are guided by three core values:
+communication
+,
+service
+, and
+innovation
+.
+COMMUNICATION
+Our culture revolves around fostering open and effective dialogue, creating an environment where ideas are freely shared and collaboration thrives. By embodying this value in all we do, we facilitate the exchange of knowledge, insights, and needs, ensuring that we implement and advocate in all the right directions.
+SERVICE
+Our commitment to service ensures that we prioritize the needs of our community and stakeholders, delivering exceptional solutions. Our service also extends beyond the laboratory into our physical and virtual communities, where we find meaningful ways to promote science education and open-source domain knowledge.
+INNOVATION
+Innovation is at the heart of our work, as we seek to continually push the boundaries of what is possible. By cultivating a spirit of exploration, we empower our team and community to challenge conventional wisdom and drive transformative breakthroughs.
+If you are interested in learning more, our
+Culture Handbook
+is publicly available.
+Meet the Director
+I am bringing in tools and services to not only anticipate the needs of our community but to advocate for them—I want to be your resource for making ideas come to life, big or small.
+Matt Gaidica, PhD
+Director, Neurotech Hub
+Assistant Professor of Neuroscience
+When the opportunity came along to blend my entrepreneurial background with my academic training in engineering and neuroscience within the amazing (and growing!) community at Washington University in St. Louis, the decision to come here was simple.
+My goal is to break down any barrier in communication or impediment to success that might normally be at the interface between you and a conventional center or core. As we grow, I want to become the premier training ground anyone seeking new technical skills to help realize our collective vision of doing
+incredible
+science.
+I hope you will consider signing up for our
+monthly newsletter
+. I eagerly look forward to meeting you.
+Our Staff
+Jemin Kachhadiya, M.S., B.E.
+Jemin is an embedded systems and automation engineer with over four years of experience in PCB design, electromechanical prototyping, software development, and data analytics. He holds a Master’s degree in Computer Science (AI/ML) and excels at leading projects that integrate hardware and software into robust, real-time systems. Jemin leverages his expertise in Arduino/C++, PCB tools, and 3D printing to move rapidly from concept to deployment. He also applies data engineering and DevOps principles to streamline development and deployment pipelines for AI models, and uses cloud technologies for scalable data management and computational support. Jemin brings a cross-disciplinary approach to building robust, user-focused technical solutions.
+Steering Committee
+Linda J Richards, AO, FAA, FAHMS, PhD
+Chair, Department of Neuroscience and Edison Professor of Neuroscience
+Robert Gereau, PhD
+Vice Chair for Research; Chief of the Washington University Pain Center; Dr. Seymour & Rose T. Brown Professor of Anesthesiology
+Adam Kepecs, PhD
+Robert J. Terry Professor of Neuroscience, Professor of Psychiatry
+Alexxai Kravitz, PhD
+Associate Professor of Psychiatry
+Yao Chen, PhD
+Assistant Professor of Neuroscience
+General Resources
+Culture Handbook »
+Steering Committee Terms of Reference »

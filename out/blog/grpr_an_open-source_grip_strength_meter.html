@@ -1,0 +1,153 @@
+<figure class="wp-block-image alignright size-full"><img loading="lazy" decoding="async" width="300" height="300" data-attachment-id="531" data-permalink="https://neurotechhub.wustl.edu/gr-pr-an-open-source-grip-strength-meter/grpr-on-ios/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/grpr-on-ios.jpeg" data-orig-size="300,300" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1668761635&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="grpr-on-ios" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/grpr-on-ios.jpeg" src="https://neurotechhub.wustl.edu/files/2023/05/grpr-on-ios.jpeg" alt="Illustration of gr/pr or gripr" class="wp-image-531" srcset="https://neurotechhub.wustl.edu/files/2023/05/grpr-on-ios.jpeg 300w, https://neurotechhub.wustl.edu/files/2023/05/grpr-on-ios-150x150.jpeg 150w, https://neurotechhub.wustl.edu/files/2023/05/grpr-on-ios-200x200.jpeg 200w, https://neurotechhub.wustl.edu/files/2023/05/grpr-on-ios-50x50.jpeg 50w" sizes="auto, (max-width: 300px) 100vw, 300px" /><figcaption class="wp-element-caption">GR/PR on iOS</figcaption></figure>
+
+
+
+<p class="has-drop-cap wp-block-paragraph" id="yui_3_17_2_1_1685458525830_477">In animal models of limb disuse, grip strength (or force) is a measure used to characterize the time course and severity of muscle atrophy. For example, in a hindlimb suspension experiment, <a rel="noreferrer noopener" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8493566/" target="_blank">Morteux et al. (2021) </a>demonstrates significant decreases in max rear paw grip force over 14-days in rats to nearly 50% of baseline. There are several <a rel="noreferrer noopener" href="https://stoeltingco.com/Neuroscience/Ugo-Basile-Grip-Strength~9837" target="_blank">specialized units</a> to measure max grip force in rodents, as well as more <a rel="noreferrer noopener" href="https://www.scalesgalore.com/product/Chatillon-DFS050-Series-Force-Gauge-with-Integral-Load-Cell-50-x-0005-lb-px5763.cfm" target="_blank">general-purpose force meters</a>, but they are expensive and lack modern integration to retrieve the data.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Could I make a grip strength meter (“gripr” or GR/PR) under $50 that solves this problem?</strong></p>
+
+
+
+<h2 class="wp-block-heading">Design &amp; integration</h2>
+
+
+
+<p class="wp-block-paragraph">All types of digital scales use some form of load sensor. Rodent grip strength falls into the 0~1000 gram range, such that these <a href="https://www.amazon.com/dp/B00880RSTK" target="_blank" rel="noreferrer noopener">low-cost, rigid sensors</a> represent an ideal solution. These load sensors receive a constant voltage input and then output an analog voltage that fluctuates with a load presented orthogonal to the mounting posts. The primary consideration for using these sensors is that the analog voltage can be quite small, such that it requires a good analog-to-digital converter (ADC) to process the signal. <a href="https://www.amazon.com/DIYmall-Weighing-Conversion-Sensors-Microcontroller/dp/B010FG9RXO" target="_blank" rel="noreferrer noopener">External ADC modules</a> are common and cheap, but some microcontrollers very good ADC modules built-in.</p>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://store-usa.arduino.cc/products/arduino-nano-33-iot" target="_blank" rel="noreferrer noopener">Arduino Nano 33 IoT</a> is built on <a href="https://www.microchip.com/en-us/product/ATsamd21g18" target="_blank" rel="noreferrer noopener">Microchip&#8217;s ARM® Cortex®-M0+ SAMD21</a> microprocessor that has an internal ADC capable of oversampling the input to a resolution of up to 16-bits, while, importantly, offering a differential input (i.e., between two pins) that is required for the load sensor. The Arduino Nano 33 IoT also has the latest Bluetooth Low Energy (BLE) capabilities that can be easily implemented with the <a href="https://www.arduino.cc/reference/en/libraries/arduinoble/" target="_blank" rel="noreferrer noopener">Arduino BLE library</a>.</p>
+
+
+
+<p class="wp-block-paragraph">With these components, the integration scheme is: <strong>Load cell → Arduino 33 IoT → iPhone</strong></p>
+
+
+
+<h2 class="wp-block-heading">The mount &amp; enclosure</h2>
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="819" data-attachment-id="532" data-permalink="https://neurotechhub.wustl.edu/gr-pr-an-open-source-grip-strength-meter/gripr_enclosure_for_table_2022-nov-09_07-03-46pm-000_customizedview7869265279/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/Gripr_Enclosure_for_Table_2022-Nov-09_07-03-46PM-000_CustomizedView7869265279.png" data-orig-size="1280,1024" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Gripr_Enclosure_for_Table_2022-Nov-09_07-03-46PM-000_CustomizedView7869265279" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/Gripr_Enclosure_for_Table_2022-Nov-09_07-03-46PM-000_CustomizedView7869265279-1024x819.png" src="https://neurotechhub.wustl.edu/files/2023/05/Gripr_Enclosure_for_Table_2022-Nov-09_07-03-46PM-000_CustomizedView7869265279-1024x819.png" alt="Gripr mount and enclosure" class="wp-image-532" srcset="https://neurotechhub.wustl.edu/files/2023/05/Gripr_Enclosure_for_Table_2022-Nov-09_07-03-46PM-000_CustomizedView7869265279-1024x819.png 1024w, https://neurotechhub.wustl.edu/files/2023/05/Gripr_Enclosure_for_Table_2022-Nov-09_07-03-46PM-000_CustomizedView7869265279-350x280.png 350w, https://neurotechhub.wustl.edu/files/2023/05/Gripr_Enclosure_for_Table_2022-Nov-09_07-03-46PM-000_CustomizedView7869265279-768x614.png 768w, https://neurotechhub.wustl.edu/files/2023/05/Gripr_Enclosure_for_Table_2022-Nov-09_07-03-46PM-000_CustomizedView7869265279.png 1280w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="819" data-attachment-id="533" data-permalink="https://neurotechhub.wustl.edu/gr-pr-an-open-source-grip-strength-meter/gripr_enclosure_for_table_2022-nov-09_07-09-52pm-000_customizedview27137288114/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/Gripr_Enclosure_for_Table_2022-Nov-09_07-09-52PM-000_CustomizedView27137288114.png" data-orig-size="1280,1024" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Gripr_Enclosure_for_Table_2022-Nov-09_07-09-52PM-000_CustomizedView27137288114" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/Gripr_Enclosure_for_Table_2022-Nov-09_07-09-52PM-000_CustomizedView27137288114-1024x819.png" src="https://neurotechhub.wustl.edu/files/2023/05/Gripr_Enclosure_for_Table_2022-Nov-09_07-09-52PM-000_CustomizedView27137288114-1024x819.png" alt="Gripr mount and enclosure" class="wp-image-533" srcset="https://neurotechhub.wustl.edu/files/2023/05/Gripr_Enclosure_for_Table_2022-Nov-09_07-09-52PM-000_CustomizedView27137288114-1024x819.png 1024w, https://neurotechhub.wustl.edu/files/2023/05/Gripr_Enclosure_for_Table_2022-Nov-09_07-09-52PM-000_CustomizedView27137288114-350x280.png 350w, https://neurotechhub.wustl.edu/files/2023/05/Gripr_Enclosure_for_Table_2022-Nov-09_07-09-52PM-000_CustomizedView27137288114-768x614.png 768w, https://neurotechhub.wustl.edu/files/2023/05/Gripr_Enclosure_for_Table_2022-Nov-09_07-09-52PM-000_CustomizedView27137288114.png 1280w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+</div>
+</div>
+
+
+
+<p class="wp-block-paragraph">The most straightforward mounting solution is a simple 1/4” bolt/thread that is commonly used for cameras. This offers a range of brackets/mounts, but I chose a <a href="https://www.amazon.com/LEADRISE-Universal-C-Clamp-Desktop-Worktables/dp/B08JYDWMR4" target="_blank" rel="noreferrer noopener">C-clamp perfect for a workbench</a>.</p>
+
+
+
+<p class="wp-block-paragraph">The enclosure was designed to house all the components and secure tightly to the C-clamp. It is comprised of two pieces that click together while the load bar is mounted separately and can easily be modified using <a rel="noreferrer noopener" href="https://www.autodesk.com/products/fusion-360/overview" target="_blank">Autodesk Fusion 360</a>. It only takes a few hours to print in PLA on a <a rel="noreferrer noopener" href="https://www.prusa3d.com/category/original-prusa-mini/" target="_blank">Prusa Mini</a> and assembles with M3 hardware (plus the 1/4” bolt).</p>
+
+
+
+<h2 class="wp-block-heading">The printed circuit board (PCB)</h2>
+
+
+
+<figure class="wp-block-image alignright size-full"><img loading="lazy" decoding="async" width="300" height="397" data-attachment-id="534" data-permalink="https://neurotechhub.wustl.edu/gr-pr-an-open-source-grip-strength-meter/pcb/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/pcb.jpeg" data-orig-size="300,397" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="pcb" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/pcb.jpeg" src="https://neurotechhub.wustl.edu/files/2023/05/pcb.jpeg" alt="Printed circuit board for gripr" class="wp-image-534"/><figcaption class="wp-element-caption">GR/PR PCB</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph" id="yui_3_17_2_1_1685458525830_532">Since the Arduino interfaces directly with the load sensor there are only a few connections: these could be soldered directly, or connected with a breadboard or prototype PCB. However, I wanted to make all the electronics as tidy as possible using a custom PCB that has pins for the Arduino as well as some terminal blocks for the load sensor wires. Plus, PCBs from <a rel="noreferrer noopener" href="https://jlcpcb.com/" target="_blank">JLCPCB</a> are so inexpensive ($2 boards, $19 shipping).</p>
+
+
+
+<h2 class="wp-block-heading">Software</h2>
+
+
+
+<h3 class="wp-block-heading">Arduino</h3>
+
+
+
+<p class="wp-block-paragraph">The Arduino simply samples its internal ADC connected to the load sensor. This is accomplished using a <a rel="noreferrer noopener" href="https://github.com/Molorius/ATSAMD21-ADC" target="_blank">third-party ADC library for the SAMD21</a> that configures and enables differential measurements and provides the code to select ADC gain and resolution; the standard <a rel="noreferrer noopener" href="https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/" target="_blank">analogRead()</a> function will <em>not</em> work. The other two pieces of magic concern calibrating the sensor (which requires a little linear algebra) and saving calibration values into non-volatile memory.</p>
+
+
+
+<figure class="wp-block-image alignleft size-full"><img loading="lazy" decoding="async" width="300" height="300" data-attachment-id="535" data-permalink="https://neurotechhub.wustl.edu/gr-pr-an-open-source-grip-strength-meter/grpr-prototype/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/grpr-prototype.jpeg" data-orig-size="300,300" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="grpr-prototype" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/grpr-prototype.jpeg" src="https://neurotechhub.wustl.edu/files/2023/05/grpr-prototype.jpeg" alt="GR/PR prototype" class="wp-image-535" srcset="https://neurotechhub.wustl.edu/files/2023/05/grpr-prototype.jpeg 300w, https://neurotechhub.wustl.edu/files/2023/05/grpr-prototype-150x150.jpeg 150w, https://neurotechhub.wustl.edu/files/2023/05/grpr-prototype-200x200.jpeg 200w, https://neurotechhub.wustl.edu/files/2023/05/grpr-prototype-50x50.jpeg 50w" sizes="auto, (max-width: 300px) 100vw, 300px" /><figcaption class="wp-element-caption">GR/PR prototype</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph" id="yui_3_17_2_1_1685458525830_568">The calibration requires that a known load (e.g., 200 grams) be applied and then a function in the form, <em>y = mx + b</em>, is built to readily convert the raw ADC signal into grams. Note: I tested these sensors and indeed, their load-voltage response is linear.</p>
+
+
+
+<p class="wp-block-paragraph">Calibration values are stored in flash memory which is maintained through power cycles unless the Arduino itself is reprogrammed. I used <a href="https://www.arduino.cc/reference/en/libraries/flashstorage_samd/" target="_blank" rel="noreferrer noopener">a library for the SAMD21 chipset that emulates EEPROM</a>. I have yet to determine if these calibration values can be hardcoded but I assume these low-cost load sensors have some variability and will require a one-time calibration.</p>
+
+
+
+<p class="wp-block-paragraph">The Arduino is programmed to spit out calibrated load values through the serial port if iOS is unavailable, but it does not, itself, do the work of identifying max load values. However, these could be extracted from the Arduino IDE Serial Plotter.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="750" height="307" data-attachment-id="536" data-permalink="https://neurotechhub.wustl.edu/gr-pr-an-open-source-grip-strength-meter/arduino/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/arduino.png" data-orig-size="750,307" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="arduino" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/arduino.png" src="https://neurotechhub.wustl.edu/files/2023/05/arduino.png" alt="Arduino IDE Serial Plotter" class="wp-image-536" srcset="https://neurotechhub.wustl.edu/files/2023/05/arduino.png 750w, https://neurotechhub.wustl.edu/files/2023/05/arduino-350x143.png 350w" sizes="auto, (max-width: 750px) 100vw, 750px" /><figcaption class="wp-element-caption">Arduino IDE Serial Plotter</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">iOS (iPhone) &amp; BLE</h2>
+
+
+
+<figure class="wp-block-image alignleft size-full is-resized"><img loading="lazy" decoding="async" data-attachment-id="537" data-permalink="https://neurotechhub.wustl.edu/gr-pr-an-open-source-grip-strength-meter/iphone13proandpromaxmockup/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/iPhone13ProandProMaxMockup.png" data-orig-size="500,1018" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="iPhone13ProandProMaxMockup" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/iPhone13ProandProMaxMockup.png" src="https://neurotechhub.wustl.edu/files/2023/05/iPhone13ProandProMaxMockup.png" alt="GR/PR iOS app" class="wp-image-537" width="332" height="676" srcset="https://neurotechhub.wustl.edu/files/2023/05/iPhone13ProandProMaxMockup.png 500w, https://neurotechhub.wustl.edu/files/2023/05/iPhone13ProandProMaxMockup-350x713.png 350w" sizes="auto, (max-width: 332px) 100vw, 332px" /><figcaption class="wp-element-caption">GR/PR iOS app</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">The Arduino has one BLE service and a single characteristic for the load data. Architecturally, this allows the “central” BLE device (iPhone) to decide what to do with the data instead of trying to conform to something programmed into the Arduino. The load data are sent in Int32 (4-bytes) packets using BLE notifications.</p>
+
+
+
+<p class="wp-block-paragraph">The GR/PR app is designed to monitor the load data, display it, and create a log of max grip strength measures. Once the Arduino is connected, the data is plotted and a threshold can be set for logging. After starting the log, when the load exceeds the threshold the program begins tracking the maximum load until the load goes back below the threshold—this ends a trial. The log will accrue trials automatically and provide a mean and standard deviation for the collected data. The log data can be copied to the iPhone clipboard (lower-left) in CSV form for archiving.</p>
+
+
+
+<h2 class="wp-block-heading">Conclusion</h2>
+
+
+
+<p class="wp-block-paragraph">There are quite a few barriers to entry in this project, one being that the GR/PR app is being deployed using my personal iOS developer account. But with a 3D printer already in-house and the essentials for electronics fab, the total part cost was down in the $50 range. The initial prototype took about 3 days (~20 hours) to build. It would be great to see if anyone in the medical/science community is thinking about limb disuse or fractional gravity and its impact on mammalian physiology (e.g., exposure to space).</p>
+
+
+
+<p class="wp-block-paragraph">In an effort to move towards an accessible grip strength meter and other projects requiring load sensing, here are all the links to the parts and software for GR/PR:</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://github.com/mattgaidica/Gripr" target="_blank" rel="noreferrer noopener">GR/PR Arduino Github Repo</a></li>
+
+
+
+<li><a href="https://github.com/mattgaidica/Gripr-Central" target="_blank" rel="noreferrer noopener">GR/PR iOS Github Repo</a></li>
+
+
+
+<li><a href="https://a360.co/3fUjebl" target="_blank" rel="noreferrer noopener">GR/PR Fusion 360 Design</a></li>
+
+
+
+<li><a rel="noreferrer noopener" href="https://www.dropbox.com/sh/g89uec5ywj0hl7a/AADWKrtROkqcltcvpc3E7WHma?dl=0" target="_blank">GR/PR PCB</a> (KiCAD Project), requires:
+<ul class="wp-block-list">
+<li><a rel="noreferrer noopener" href="https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1776275-2/1826899?s=N4IgTCBcDaIIYE4AcAGAzANgLQDsAmIAugL5A" target="_blank">Wire to Board Terminal Block (3.5mm)</a></li>
+
+
+
+<li><a href="https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC151LFBN-RC/810153" target="_blank" rel="noreferrer noopener">15 Position Header Connector 0.100&#8243; (2.54mm)</a></li>
+
+
+
+<li><a rel="noreferrer noopener" href="https://www.amazon.com/dp/B00880RSTK" target="_blank">100g Load Sensor</a></li>
+</ul>
+</li>
+</ul>

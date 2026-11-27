@@ -1,0 +1,143 @@
+<p class="has-drop-cap wp-block-paragraph">Typically, electrodes (and electrode leads) are made of a single piece of solid wire. <a rel="noreferrer noopener" href="https://pubmed.ncbi.nlm.nih.gov/12971619/" target="_blank">Geddes &amp; Roeder</a> highlight the wide use of different anticorrosive, biocompatible metals and alloys (e.g., stainless steel, silver, nichrome) used in electrophysiology. Solid wire has the advantage of low resistivity but suffers in situations where electrodes are not fully encapsulated (like in dental cement) and require routing due to their tendency to sheer when bent only a few times. A multi-strand cable is not an ideal solution either because it can still sheer, the small internal wires have poorer electrical qualities, and the air gaps between wires can wick, collect, and hold fluid which also affects performance.</p>
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="357" height="233" data-attachment-id="555" data-permalink="https://neurotechhub.wustl.edu/helical-electrodes-for-electrophysiology-in-wild-animals/screenshot2020-08-26at12-40-27pm/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2020-08-26at12.40.27PM.png" data-orig-size="357,233" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="ScreenShot2020-08-26at12.40.27PM" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2020-08-26at12.40.27PM.png" src="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2020-08-26at12.40.27PM.png" alt="DSI helical leads for small rodent applications." class="wp-image-555" srcset="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2020-08-26at12.40.27PM.png 357w, https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2020-08-26at12.40.27PM-350x228.png 350w" sizes="auto, (max-width: 357px) 100vw, 357px" /><figcaption class="wp-element-caption">DSI helical leads for small rodent applications.</figcaption></figure>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="357" height="233" data-attachment-id="556" data-permalink="https://neurotechhub.wustl.edu/helical-electrodes-for-electrophysiology-in-wild-animals/screenshot2020-08-26at12-40-27pm-1/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2020-08-26at12.40.27PM-1.png" data-orig-size="357,233" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="ScreenShot2020-08-26at12.40.27PM-1" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2020-08-26at12.40.27PM-1.png" src="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2020-08-26at12.40.27PM-1.png" alt="Medtronic helical leads for human applications." class="wp-image-556" srcset="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2020-08-26at12.40.27PM-1.png 357w, https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2020-08-26at12.40.27PM-1-350x228.png 350w" sizes="auto, (max-width: 357px) 100vw, 357px" /><figcaption class="wp-element-caption">Medtronic helical leads for human applications.</figcaption></figure>
+</div>
+</div>
+
+
+
+<p class="wp-block-paragraph">One solution to this problem is to use helical electrodes, which are common to pacemakers and deep brain stimulators since those electrodes undergo substantial routing. This has been adopted by small animal physiologists and can be seen in Data Sciences International (DSI) <a href="https://support.datasci.com/hc/en-us/articles/360041758074-Surgical-Manuals-and-Videos-for-PhysioTel-PhysioTel-HD-and-PhysioTel-Digital-Implants" target="_blank" rel="noreferrer noopener">documentation</a>. Open Source Instruments has done an immense amount of work on <a href="http://www.opensourceinstruments.com/Electronics/A3013/Flexible_Wires.html" target="_blank" rel="noreferrer noopener">developing and testing flexible electrodes</a> (that you can buy), leveraging spring manufacturers, which is quite clever. In applications where electrodes are being routed or weaved—especially if the animal will undergo full recovery and resume normal behavior (like in a wild or free-ranging animal)—lead flexibility is going to be critical to the endurance and quality of the electrophysiological recordings.</p>
+
+
+
+<h2 class="wp-block-heading">Building helical electrodes</h2>
+
+
+
+<p class="wp-block-paragraph">I happened to have some nichrome sitting around (from <a rel="noreferrer noopener" href="https://www.amazon.com/Nichrome-Wire-Sample-Pack-Gauge/dp/B07DGJKKSK" target="_blank">Amazon</a>) and wondered if these electrodes could be easily built.</p>
+
+
+
+<div class="wp-block-jetpack-slideshow aligncenter" data-effect="slide"><div class="wp-block-jetpack-slideshow_container swiper-container"><ul class="wp-block-jetpack-slideshow_swiper-wrapper swiper-wrapper"><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1000" height="750" alt="36g music wire" class="wp-block-jetpack-slideshow_image wp-image-558" data-id="558" src="https://neurotechhub.wustl.edu/files/2023/05/wire-packaging.jpeg" srcset="https://neurotechhub.wustl.edu/files/2023/05/wire-packaging.jpeg 1000w, https://neurotechhub.wustl.edu/files/2023/05/wire-packaging-350x263.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/wire-packaging-768x576.jpeg 768w" sizes="(max-width: 1000px) 100vw, 1000px" /></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1000" height="750" alt="0.38mm (0.015”) steel music wire" class="wp-block-jetpack-slideshow_image wp-image-561" data-id="561" src="https://neurotechhub.wustl.edu/files/2023/05/music-wire.jpeg" srcset="https://neurotechhub.wustl.edu/files/2023/05/music-wire.jpeg 1000w, https://neurotechhub.wustl.edu/files/2023/05/music-wire-350x263.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/music-wire-768x576.jpeg 768w" sizes="(max-width: 1000px) 100vw, 1000px" /></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1000" height="607" alt="glue gun resting on a piece of paper with hot glue on the end of a wire" class="wp-block-jetpack-slideshow_image wp-image-567" data-id="567" src="https://neurotechhub.wustl.edu/files/2023/05/glue-gun.jpeg" srcset="https://neurotechhub.wustl.edu/files/2023/05/glue-gun.jpeg 1000w, https://neurotechhub.wustl.edu/files/2023/05/glue-gun-350x212.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/glue-gun-768x466.jpeg 768w" sizes="(max-width: 1000px) 100vw, 1000px" /></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="768" height="1024" alt="steel wire secured to nichrome using a small bead of hot glue" class="wp-block-jetpack-slideshow_image wp-image-563" data-id="563" src="https://neurotechhub.wustl.edu/files/2023/05/scissors-768x1024.jpeg" srcset="https://neurotechhub.wustl.edu/files/2023/05/scissors-768x1024.jpeg 768w, https://neurotechhub.wustl.edu/files/2023/05/scissors-350x467.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/scissors.jpeg 1000w" sizes="(max-width: 768px) 100vw, 768px" /></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1000" height="750" alt="helical nichrome coiled around music wire held in a person's hand" class="wp-block-jetpack-slideshow_image wp-image-560" data-id="560" src="https://neurotechhub.wustl.edu/files/2023/05/wire.jpeg" srcset="https://neurotechhub.wustl.edu/files/2023/05/wire.jpeg 1000w, https://neurotechhub.wustl.edu/files/2023/05/wire-350x263.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/wire-768x576.jpeg 768w" sizes="(max-width: 1000px) 100vw, 1000px" /></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1000" height="764" alt="helical nichrome coiled around music wire" class="wp-block-jetpack-slideshow_image wp-image-559" data-id="559" src="https://neurotechhub.wustl.edu/files/2023/05/wire-under-scope.jpeg" srcset="https://neurotechhub.wustl.edu/files/2023/05/wire-under-scope.jpeg 1000w, https://neurotechhub.wustl.edu/files/2023/05/wire-under-scope-350x267.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/wire-under-scope-768x587.jpeg 768w" sizes="(max-width: 1000px) 100vw, 1000px" /></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1000" height="687" alt="nichrome secured to a wire spool using a small vice and a bead of hot glue" class="wp-block-jetpack-slideshow_image wp-image-557" data-id="557" src="https://neurotechhub.wustl.edu/files/2023/05/wire-in-grips.jpeg" srcset="https://neurotechhub.wustl.edu/files/2023/05/wire-in-grips.jpeg 1000w, https://neurotechhub.wustl.edu/files/2023/05/wire-in-grips-350x240.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/wire-in-grips-768x528.jpeg 768w" sizes="(max-width: 1000px) 100vw, 1000px" /></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1000" height="750" alt="helical nichrome" class="wp-block-jetpack-slideshow_image wp-image-566" data-id="566" src="https://neurotechhub.wustl.edu/files/2023/05/coil.jpeg" srcset="https://neurotechhub.wustl.edu/files/2023/05/coil.jpeg 1000w, https://neurotechhub.wustl.edu/files/2023/05/coil-350x263.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/coil-768x576.jpeg 768w" sizes="(max-width: 1000px) 100vw, 1000px" /></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1000" height="750" alt="3ml syringe" class="wp-block-jetpack-slideshow_image wp-image-562" data-id="562" src="https://neurotechhub.wustl.edu/files/2023/05/syringe.jpeg" srcset="https://neurotechhub.wustl.edu/files/2023/05/syringe.jpeg 1000w, https://neurotechhub.wustl.edu/files/2023/05/syringe-350x263.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/syringe-768x576.jpeg 768w" sizes="(max-width: 1000px) 100vw, 1000px" /></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="1000" height="797" alt="pincers grip silicon tubing around helical electrode" class="wp-block-jetpack-slideshow_image wp-image-565" data-id="565" src="https://neurotechhub.wustl.edu/files/2023/05/pincers.jpeg" srcset="https://neurotechhub.wustl.edu/files/2023/05/pincers.jpeg 1000w, https://neurotechhub.wustl.edu/files/2023/05/pincers-350x279.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/pincers-768x612.jpeg 768w" sizes="(max-width: 1000px) 100vw, 1000px" /></figure></li><li class="wp-block-jetpack-slideshow_slide swiper-slide"><figure><img loading="lazy" decoding="async" width="768" height="1024" alt="helical electrode" class="wp-block-jetpack-slideshow_image wp-image-564" data-id="564" src="https://neurotechhub.wustl.edu/files/2023/05/housing-768x1024.jpeg" srcset="https://neurotechhub.wustl.edu/files/2023/05/housing-768x1024.jpeg 768w, https://neurotechhub.wustl.edu/files/2023/05/housing-350x467.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/housing.jpeg 1000w" sizes="(max-width: 768px) 100vw, 768px" /></figure></li></ul><a class="wp-block-jetpack-slideshow_button-prev swiper-button-prev swiper-button-white" role="button"></a><a class="wp-block-jetpack-slideshow_button-next swiper-button-next swiper-button-white" role="button"></a><a aria-label="Pause Slideshow" class="wp-block-jetpack-slideshow_button-pause" role="button"></a><div class="wp-block-jetpack-slideshow_pagination swiper-pagination swiper-pagination-white"></div></div></div>
+
+
+
+<ol class="wp-block-list" id="yui_3_17_2_1_1685461256967_1928">
+<li>I used 36 gauge (0.005in, 0.127mm) nichrome 80 wire as the electrode and 0.38mm (0.015”) steel music wire as the wrapping “core”.</li>
+
+
+
+<li>I unspooled about 12” of nichrome, secured the spool using a small vice so it wouldn’t spin, and then the steel wire was secured to the nichrome using a small bead of hot glue.</li>
+
+
+
+<li>I spun the music wire in my fingers to create the helix. I don’t see any reason why this needs to be super precise, other than keeping in mind you don’t want clumps of wire.</li>
+
+
+
+<li>The nichrome was then clipped on both ends and slid off the music wire.</li>
+
+
+
+<li>I filled a 3ml syringe with <a rel="noreferrer noopener" href="https://www.factor2.com/Silicone_Adhesive_Silicon_Adhesive_p/a-100.htm" target="_blank">Factor II A-100</a> medical-grade silicone, but I’m sure any silicone will work and this might have been a little thick for this application (see note below about using Vetbond at each end).</li>
+
+
+
+<li>The helical nichrome was then inserted into <a href="https://www.digikey.com/en/products/detail/alpha-wire/f221b3-64-cl100/281666" target="_blank" rel="noreferrer noopener">translucent heat shrink tubing</a> and plugged using a blunt needle to which the syringe was attached (use a twist lock).</li>
+
+
+
+<li>The heat shrink tubing was then heated near the blunt needle end which creates a seal by hugging the nichrome.</li>
+
+
+
+<li>The syringe was then depressed to force the silicone into the tube cavity down about 75% of the nichrome helix electrode.</li>
+
+
+
+<li>The heat shrink is then held at the needle junction so it doesn’t slide off and heated towards the open end, compressing onto the wire and forcing the silicone into the remaining 25% of the shrink tube. During this process, you can pull lightly on the heat shrink which will effectively make its diameter smaller and squeeze the nichrome better.</li>
+
+
+
+<li>After the silicone has encapsulated the nichrome, the needle end is pulled off and the heat shrink is sheared at its end and the helix wire is left hanging upright to set the silicone.</li>
+
+
+
+<li>Each end is exposed using small wire strippers that will grab the silicone and heat shrink, but not the nichrome. Gripping forceps or delicate pliers can be used to help hold the helix wire.</li>
+</ol>
+
+
+
+<h2 class="wp-block-heading">Notes</h2>
+
+
+
+<figure class="wp-block-image alignright size-full is-resized"><img loading="lazy" decoding="async" data-attachment-id="568" data-permalink="https://neurotechhub.wustl.edu/helical-electrodes-for-electrophysiology-in-wild-animals/ruler/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/ruler.jpeg" data-orig-size="500,497" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1599213414&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="ruler" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/ruler.jpeg" src="https://neurotechhub.wustl.edu/files/2023/05/ruler.jpeg" alt="Smaller and larger heat shrink tubing for helical electrode with ruler" class="wp-image-568" width="391" height="389" srcset="https://neurotechhub.wustl.edu/files/2023/05/ruler.jpeg 500w, https://neurotechhub.wustl.edu/files/2023/05/ruler-350x348.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/ruler-150x150.jpeg 150w, https://neurotechhub.wustl.edu/files/2023/05/ruler-200x200.jpeg 200w, https://neurotechhub.wustl.edu/files/2023/05/ruler-50x50.jpeg 50w" sizes="auto, (max-width: 391px) 100vw, 391px" /><figcaption class="wp-element-caption">Left: larger, more flexible, low heat requirement. Right: smaller, less flexible, higher heat requirement.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph" id="yui_3_17_2_1_1685461256967_3171">I investigated two alternative configurations: larger wire and smaller heat shrink tubing. 32 gauge nichrome (0.008in, 0.2032mm) is more difficult to twist and adds undesirable rigidity. The <a href="https://www.digikey.com/product-detail/en/HSTTT04-48-Q/298-19807-ND/449309/?itemSeq=336518635" target="_blank" rel="noreferrer noopener">smallest heat shrink tubing</a> I could find has a 0.038&#8243; (0.97mm) inner diameter, compared to the 0.046&#8243; (1.17mm) inner diameter of the heat shrink linked in the procedure. The problem is, the smaller heat shrink tubing (photo right) is made of a different, more rigid material, and shrinks at 340°C compared to 90°C of the slightly larger heat shrink tubing (photo left). The higher temperature also causes the silicone to boil and creates air pockets.</p>
+
+
+
+<h3 class="wp-block-heading">Connectorization</h3>
+
+
+
+<p class="wp-block-paragraph">The real challenge is interfacing these electrodes because 36 gauge wire is so small and fragile. One reason that I used nichrome was that it can be easily soldered (unlike stainless steel) to connector receptors or PCB pads. Other options would be using <a href="https://www.amazon.com/MG-Chemicals-Adhesive-Conductivity-Dispeners/dp/B00AJVAT3S" target="_blank" rel="noreferrer noopener">silver epoxy</a> or crimping the bare wire.</p>
+
+
+
+<h3 class="wp-block-heading">Sterile practices</h3>
+
+
+
+<p class="wp-block-paragraph">The electrodes in this tutorial are only prototypes. A major practical concern is maintaining the sterility of each material since they all come in contact with the organism. Some tips include:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Use a sterile pouch and autoclave the bare wire (removed from the reel)</li>
+
+
+
+<li>Also, autoclave some gloves for use in the sterile assembly of electrodes</li>
+
+
+
+<li>Use medical-grade silicone (I haven’t found anything affordable that suggests it is sterile, but some materials like this are inherently innocuous)</li>
+
+
+
+<li>Soak the tubing in a cold sterilization formula like glutaraldehyde solution like Wavicide-01 before assembly (use a syringe to permeate the inner tube) and then soak the final, assembled device before implanting</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">In-practice</h3>
+
+
+
+<p class="wp-block-paragraph">As of June 10, 2022, I have implanted many of these electrodes for ~7-day periods with great results. I will note, as with any solid wire, that if the heat shrink tubing is not mounted within a cold acrylic/cement or otherwise fixed, it will shear (when wrapped or pinched by a skull screw). I would offer that it requires a minimum of 0.25” of the heat shrink tube within the cement to stay secured, meaning that posterior skull electrodes can be challenging. My solution is to feed all electrodes anteriorly, collect them with a suture, secure them in that forward position with at least one skull screw, then bend the posterior-bound electrodes 180°; otherwise, those posterior wires will wiggle loose over time and break off.</p>
+
+
+
+<h3 class="wp-block-heading">Electromyogram (EMG)</h3>
+
+
+
+<p class="wp-block-paragraph">Most applications require an EMG wire but I am not excited about introducing a suture or shank into the muscle of an animal that is meant to behave normally and survive a surgery. I am currently exploring a method of creating bipolar (two-electrode) EMG side-by-side electrodes.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="1000" height="563" data-attachment-id="569" data-permalink="https://neurotechhub.wustl.edu/helical-electrodes-for-electrophysiology-in-wild-animals/emg/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/emg.jpeg" data-orig-size="1000,563" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1654846556&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="emg" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/emg.jpeg" src="https://neurotechhub.wustl.edu/files/2023/05/emg.jpeg" alt="Proposed EMG Electrode Pair. Two electrodes are cut such that the exposed wires are slightly offset and can not short together. These two wires are held closely together with heat shrink tubing (left). Each electrode has a small portion of wire exposed (~1/8”, right) and folded back with the wire end secured under a piece of heat shrink tubing. This way, the exposed wire is smooth and should gracefully sit over the intended muscle." class="wp-image-569" srcset="https://neurotechhub.wustl.edu/files/2023/05/emg.jpeg 1000w, https://neurotechhub.wustl.edu/files/2023/05/emg-350x197.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/emg-768x432.jpeg 768w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /><figcaption class="wp-element-caption"><strong>Proposed EMG Electrode Pair.</strong> Two electrodes are cut such that the exposed wires are slightly offset and can not short together. These two wires are held closely together with heat shrink tubing (left). Each electrode has a small portion of wire exposed (~1/8”, right) and folded back with the wire end secured under a piece of heat shrink tubing. This way, the exposed wire is smooth and should gracefully sit over the intended muscle.<br></figcaption></figure>

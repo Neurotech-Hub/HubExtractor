@@ -1,0 +1,125 @@
+<p class="wp-block-paragraph"><strong>Barrett, M.</strong><sup> 1</sup>, <strong>Allen, C.</strong><sup> 2</sup><strong>, Kravitz, A. V.</strong><sup> 1</sup><strong>, Gaidica, M.</strong><sup> 2</sup></p>
+
+
+
+<p class="wp-block-paragraph"><sup>1</sup>Department of Psychiatry, Washington University in St Louis School of Medicine, St Louis, MO</p>
+
+
+
+<p class="wp-block-paragraph"><sup>2</sup>The Neurotech Hub, Department of Neuroscience, Washington University in St Louis School of Medicine, St Louis, MO</p>
+
+
+
+<h2 class="wp-block-heading"><strong>P</strong>roblem</h2>
+
+
+
+<p class="wp-block-paragraph">Monitoring liquid intake in rodents is a key measure to understanding what interventions might alter consumption—acutely and over longer experimental timeframes [1]. Manual quantification is tedious and delivering liquid via a pump is not truly ad libitum. Ideally, sensing liquid intake could performed using standard vials and even integrated in a manner impervious to the inside of a cage [2]. <strong>Here, we present a tube-based magnet float and enclosed magnetic sensor array to determine and record sub-milliliter liquid intake every 10s called “Tubetrode” (Fig 1).</strong></p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="558" data-attachment-id="1348" data-permalink="https://neurotechhub.wustl.edu/at-a-distance-liquid-measurement-sensor-for-tracking-sub-ml-consumption/screenshot-2024-05-07-at-12-02-18-pm-dcf399308683da9a/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.02.18 PM-dcf399308683da9a.png" data-orig-size="1293,705" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Screenshot-2024-05-07-at-12.02.18 PM-dcf399308683da9a" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.02.18 PM-dcf399308683da9a-1024x558.png" src="https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.02.18 PM-dcf399308683da9a-1024x558.png" alt="Fig 1. Tubetrode Printed Circuit Board (PCB)." class="wp-image-1348" srcset="https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.02.18 PM-dcf399308683da9a-1024x558.png 1024w, https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.02.18 PM-dcf399308683da9a-350x191.png 350w, https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.02.18 PM-dcf399308683da9a-768x419.png 768w, https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.02.18 PM-dcf399308683da9a.png 1293w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="is-style-disclaimer wp-block-paragraph"><strong>Fig 1. Tubetrode Printed Circuit Board (PCB). </strong>The PCB contains eight magnetic sensors (red arrow) and is meant to be enclosed or encapsulated adjacent to a conical liquid delivery tube. R1-R8 are the address select jumpers that can be soldered to address the analog-to-digital converters.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>M</strong>ethods</h2>
+
+
+
+<p class="wp-block-paragraph"><strong>Circuit Design. </strong>Eight ratiometric linear hall effect magnetic sensors (Texas Instruments DRV5053; ±9mT sensitivity) were vertically aligned and integrated with two,  4-channel, 16-bit analog-to-digital converters (ADCs; Texas Instruments  ADS1115) to convert magnetic strength into a digital signal [3]. The ADCs are read via I2C bus with four selectable addresses, allowing for two Tubetrode devices to be used together. Power to the board can be gracefully controlled by a load switch (Diodes Incorporated AP22804); see Fig 2.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="423" data-attachment-id="1349" data-permalink="https://neurotechhub.wustl.edu/at-a-distance-liquid-measurement-sensor-for-tracking-sub-ml-consumption/picture1-73ead72bcb638a7f/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/05/Picture1-73ead72bcb638a7f.png" data-orig-size="2406,994" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Picture1-73ead72bcb638a7f" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/05/Picture1-73ead72bcb638a7f-1024x423.png" src="https://neurotechhub.wustl.edu/files/2024/05/Picture1-73ead72bcb638a7f-1024x423.png" alt="Fig 2. Tubetrode Schematic" class="wp-image-1349" srcset="https://neurotechhub.wustl.edu/files/2024/05/Picture1-73ead72bcb638a7f-1024x423.png 1024w, https://neurotechhub.wustl.edu/files/2024/05/Picture1-73ead72bcb638a7f-350x145.png 350w, https://neurotechhub.wustl.edu/files/2024/05/Picture1-73ead72bcb638a7f-768x317.png 768w, https://neurotechhub.wustl.edu/files/2024/05/Picture1-73ead72bcb638a7f-1536x635.png 1536w, https://neurotechhub.wustl.edu/files/2024/05/Picture1-73ead72bcb638a7f-2048x846.png 2048w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="is-style-disclaimer wp-block-paragraph"><strong>Fig 2. Tubetrode Schematic.</strong> Created using KiCad with parts sources from DigiKey.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Magnetic Float.</strong> An epoxy-coated magnetic (22mm diameter) was sandwiched between two 3D-printed parts (printed on a FormLabs 3B): the top acting as a waterproof air vessel and the bottom used to guide air bubbles to the sides (Fig 3).</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="429" data-attachment-id="1350" data-permalink="https://neurotechhub.wustl.edu/at-a-distance-liquid-measurement-sensor-for-tracking-sub-ml-consumption/screenshot-2024-05-07-at-12-02-41-pm-fb96753218fe5fb4/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.02.41 PM-fb96753218fe5fb4.png" data-orig-size="1347,564" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Screenshot-2024-05-07-at-12.02.41 PM-fb96753218fe5fb4" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.02.41 PM-fb96753218fe5fb4-1024x429.png" src="https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.02.41 PM-fb96753218fe5fb4-1024x429.png" alt="Fig 3. Magnetic Float for Conical Tube." class="wp-image-1350" srcset="https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.02.41 PM-fb96753218fe5fb4-1024x429.png 1024w, https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.02.41 PM-fb96753218fe5fb4-350x147.png 350w, https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.02.41 PM-fb96753218fe5fb4-768x322.png 768w, https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.02.41 PM-fb96753218fe5fb4.png 1347w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="is-style-disclaimer wp-block-paragraph"><strong>Fig 3. Magnetic Float for Conical Tube.</strong> (Left) 3D render of float object with magnet cavity (red arrow). (Middle) Cross section. (Right) 3D printed float with embedded, epoxy-coated magnet next to conical tube.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Software. </strong>An Arduino software library was written to:</p>
+
+
+
+<p class="wp-block-paragraph">1.<strong>Establish addresses for Tubetrode devices.</strong></p>
+
+
+
+<p class="wp-block-paragraph">2.<strong>Read raw sensor values.</strong></p>
+
+
+
+<p class="wp-block-paragraph">3.<strong>Estimated milliliters remaining in the tube.</strong></p>
+
+
+
+<p class="wp-block-paragraph">Estimated milliliters were calculated by a manually generated calibration table. Tubetrode for Arduino is available on GitHub: <strong><a href="https://github.com/Neurotech-Hub/Tubetrode">https://github.com/Neurotech-Hub/Tubetrode</a></strong></p>
+
+
+
+<h2 class="wp-block-heading">Results</h2>
+
+
+
+<p class="wp-block-paragraph">Tubetrode was deployed in a mouse cage overnight for testing with data logged to an SD card (Fig 4).</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="822" data-attachment-id="1351" data-permalink="https://neurotechhub.wustl.edu/at-a-distance-liquid-measurement-sensor-for-tracking-sub-ml-consumption/screenshot-2024-05-07-at-12-26-04-pm-c53348016a07d82f/" data-orig-file="https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.26.04 PM-c53348016a07d82f.png" data-orig-size="1211,972" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Screenshot-2024-05-07-at-12.26.04 PM-c53348016a07d82f" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.26.04 PM-c53348016a07d82f-1024x822.png" src="https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.26.04 PM-c53348016a07d82f-1024x822.png" alt="Fig 4. Tubetrode data over 12 hours." class="wp-image-1351" srcset="https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.26.04 PM-c53348016a07d82f-1024x822.png 1024w, https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.26.04 PM-c53348016a07d82f-350x281.png 350w, https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.26.04 PM-c53348016a07d82f-768x616.png 768w, https://neurotechhub.wustl.edu/files/2024/05/Screenshot-2024-05-07-at-12.26.04 PM-c53348016a07d82f.png 1211w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="is-style-disclaimer wp-block-paragraph"><strong>Fig 4. Tubetrode data over 12 hours. </strong>(Top) Raw sensor values (S1-S8) measured in volts over time. The magnet float is modulating S3-S5 the most. (Middle) On-board decoding of remaining liquid (mL) based on raw sensor values. (Bottom) The change in liquid level (∆Liquid) over time.</p>
+
+
+
+<h2 class="wp-block-heading">Conclusion</h2>
+
+
+
+<p class="wp-block-paragraph">Using a custom circuit design and software library, we were able to design a system “Tubetrode” that could measure liquid at-a-distance with sub-mL resolution.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">References</h2>
+
+
+
+<p class="wp-block-paragraph">[1] Godynyuk et al., “An Open-Source, Automated Home-Cage Sipper Device for Monitoring Liquid Ingestive Behavior in Rodents.”</p>
+
+
+
+<p class="wp-block-paragraph">[2] García-Diego et al., “Array of Hall Effect Sensors for Linear Positioning of a Magnet Independently of Its Strength Variation. A Case Study.”</p>
+
+
+
+<p class="wp-block-paragraph">[3] Scott Bryson of Texas Instruments, “Application Note: Linear Hall-Effect Sensor Array Design”.</p>
+
+
+
+<p class="wp-block-paragraph">The Neurotech Hub is supported by the McDonnell Center’s for Systems Neuroscience, and Cellular and Molecular Neurobiology.</p>
+
+
+
+<p class="wp-block-paragraph">View the <a href="https://wustl.box.com/s/7qmt1cs1m3g7c3po1mn7dk8bl6x16qem">poster PDF</a>.</p>

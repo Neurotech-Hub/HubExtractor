@@ -1,0 +1,85 @@
+<p class="wp-block-paragraph"><a href="https://hublink.cloud/">Hublink.cloud</a> continues to make progress in integrating new features to enhance the user experience. Below, we recap some significant upgrades as of today.</p>
+
+
+
+<h2 class="wp-block-heading">Dashboard</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Optimized loading experience for all data modules: they will now load sequentially, gathering real-time data from the database.</li>
+
+
+
+<li><strong>New</strong> gateway and node tables! These tables now provide information in a sortable table for you to easily find what you need.</li>
+</ul>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="1114" height="480" data-attachment-id="1950" data-permalink="https://neurotechhub.wustl.edu/hublink-cloud-launches-new-management-tools/batteryplot_3/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/07/batteryPlot_3.gif" data-orig-size="1114,480" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="batteryPlot_3" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/07/batteryPlot_3-1024x441.gif" src="https://neurotechhub.wustl.edu/files/2025/07/batteryPlot_3.gif" alt="" class="wp-image-1950"/></figure>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Alert system and battery level</strong> integrated into node firmware. Use your application logic to set node alerts that show up on the dashboard. Add a device ID to your <code>meta.json</code> file to view it on the dashboard. See the <a href="https://hublink.cloud/docs">Hublink Docs</a> for more information.</li>
+</ul>
+
+
+
+<pre class="wp-block-code"><code>hublink.setAlert("Pellet jammed!"); // send alert to gateway
+hublink.setBatteryLevel(vbatt);     // send battery level to gateway
+hublink.sync();                     // only blocks when ready</code></pre>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img loading="lazy" decoding="async" width="706" height="413" data-attachment-id="1952" data-permalink="https://neurotechhub.wustl.edu/hublink-cloud-launches-new-management-tools/hub_2025-07-21-09-29-34/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.29.34.png" data-orig-size="706,413" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="hub_2025-07-21-09.29.34" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.29.34.png" src="https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.29.34.png" alt="" class="wp-image-1952" style="width:750px;height:auto" srcset="https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.29.34.png 706w, https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.29.34-350x205.png 350w" sizes="auto, (max-width: 706px) 100vw, 706px" /></figure>
+
+
+
+<div class="wp-block-washu-callout">
+<p class="is-style-default wp-block-paragraph">These new features will only work with <a href="https://github.com/Neurotech-Hub/Hublink-Node">Hublink Node v1.0.7+</a>. Please utilize the Arduino IDE to ensure your library is up to date.</p>
+</div>
+
+
+
+<h2 class="wp-block-heading">Downloading Paths</h2>
+
+
+
+<p class="wp-block-paragraph">We have expanded the download options to allow downloading entire paths. Note that, because these files are being gathered directly from Amazon S3 and then zipped on the server, download times may vary.</p>
+
+
+
+<figure data-carousel-extra='{&quot;blog_id&quot;:4101,&quot;permalink&quot;:&quot;https://neurotechhub.wustl.edu/hublink-cloud-launches-new-management-tools/&quot;}'  class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-1 is-layout-flex wp-block-gallery-is-layout-flex">
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="531" height="410" data-attachment-id="1954" data-permalink="https://neurotechhub.wustl.edu/hublink-cloud-launches-new-management-tools/hub_2025-07-21-09-45-07/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.45.07.png" data-orig-size="531,410" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="hub_2025-07-21-09.45.07" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.45.07.png" data-id="1954" src="https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.45.07.png" alt="" class="wp-image-1954" srcset="https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.45.07.png 531w, https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.45.07-350x270.png 350w" sizes="auto, (max-width: 531px) 100vw, 531px" /></figure>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="756" height="607" data-attachment-id="1953" data-permalink="https://neurotechhub.wustl.edu/hublink-cloud-launches-new-management-tools/hub_2025-07-21-09-45-49/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.45.49.png" data-orig-size="756,607" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="hub_2025-07-21-09.45.49" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.45.49.png" data-id="1953" src="https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.45.49.png" alt="" class="wp-image-1953" srcset="https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.45.49.png 756w, https://neurotechhub.wustl.edu/files/2025/07/hub_2025-07-21-09.45.49-350x281.png 350w" sizes="auto, (max-width: 756px) 100vw, 756px" /></figure>
+</figure>
+
+
+
+<h2 class="wp-block-heading">Other Improvements</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Time-bin plot type logic has been upgraded to sum all data accurately</li>
+
+
+
+<li>Staging server and database were launched to isolate development</li>
+
+
+
+<li>Database performance and garbage collection enhancements</li>
+
+
+
+<li>$30k invested into end-user feedback and testing with additional tranches planned for better database/plot functionality (via WashU Gap Fund)</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Feel free to email <a href="mailto:hi@hublink.cloud">hi@hublink.cloud</a> for any questions.</p>

@@ -1,0 +1,67 @@
+<p class="is-style-default wp-block-paragraph">The <a href="https://learn.adafruit.com/adafruit-esp32-s3-feather/overview">Adafruit Feather ESP32-S3</a> is a little powerhouse of a module. It has a neopixel, LiPo charger and monitor, your ESP32 reset and boot buttons, and a nice little isolated I2C power line with a Stemma QT connector.</p>
+
+
+
+<p class="is-style-default wp-block-paragraph">I recently implemented a deep sleep program with the ULP co-processor (see also, Using the ESP32-S3 ULP Coprocessor with the Arduino IDE) and couldn&#8217;t track down the extra ~300µA. If you run Ohm&#8217;s Law, that&#8217;s just about what a 10kΩ pull-up or pull-down resistor would draw if you&#8217;re fighting it (330µA to be exact). <strong>The hunt was on.</strong></p>
+
+
+
+<h2 class="wp-block-heading">Application Details</h2>
+
+
+
+<p class="wp-block-paragraph">My application requires that I2C lines stay active during deep sleep. I&#8217;m using a PIR sensor that hijacks the SDA line to provide LOW-going pulses that I want to sense in deep sleep.</p>
+
+
+
+<p class="wp-block-paragraph">Looking at the Feather&#8217;s schematic, you will find a VSENSOR net that controls the I2C power and pull-ups. This is no problem since the I2C pull-ups are not contesting ground (my I2C devices stay powered in deep sleep).</p>
+
+
+
+<p class="wp-block-paragraph">However, if you wander over to the RT9080-3.3—the LDO making the 3.3V possible—there is a 10kΩ pulldown on the enable line. That&#8217;s not a bad idea since you don&#8217;t want that line floating if its control line is not explicitly made an output.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="217" data-attachment-id="1787" data-permalink="https://neurotechhub.wustl.edu/achieving-super-low-deep-sleep-current-with-adafruit-feather-esp32-s3-with-i2c-enabled/screenshot-2025-01-03-at-1-12-27-pm/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/01/Screenshot-2025-01-03-at-1.12.27 PM.png" data-orig-size="1419,301" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Screenshot-2025-01-03-at-1.12.27 PM" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/01/Screenshot-2025-01-03-at-1.12.27 PM-1024x217.png" src="https://neurotechhub.wustl.edu/files/2025/01/Screenshot-2025-01-03-at-1.12.27 PM-1024x217.png" alt="" class="wp-image-1787" srcset="https://neurotechhub.wustl.edu/files/2025/01/Screenshot-2025-01-03-at-1.12.27 PM-1024x217.png 1024w, https://neurotechhub.wustl.edu/files/2025/01/Screenshot-2025-01-03-at-1.12.27 PM-350x74.png 350w, https://neurotechhub.wustl.edu/files/2025/01/Screenshot-2025-01-03-at-1.12.27 PM-768x163.png 768w, https://neurotechhub.wustl.edu/files/2025/01/Screenshot-2025-01-03-at-1.12.27 PM.png 1419w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption"><strong>Adafruit Feather ESP32-S3 I2C Subcircuit. </strong>See 10kΩ resistor next to blue arrow. View <a href="https://learn.adafruit.com/adafruit-esp32-s3-feather/downloads">full schematic on Adafruit</a>.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">However, if you bring the RT9080-3.3 line HIGH, you <em>are</em> contesting 3.3V, and the current will flow through the resistor. <strong>Found it.</strong></p>
+
+
+
+<h2 class="wp-block-heading" id="fix">The Fix</h2>
+
+
+
+<div class="wp-block-washu-callout">
+<p class="is-style-default wp-block-paragraph"><strong>If you are using a custom board</strong> and not using the Stemma QT port (or the optional BME280 sensor) in deep sleep you could just put in your own I2C pull-ups and always keep the <code>PIN_I2C_POWER</code> GPIO (the I2C_PWR net) at logic LOW.</p>
+</div>
+
+
+
+<p class="wp-block-paragraph">But let&#8217;s see where that 10kΩ resistor is on the Feather PCB itself.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="727" data-attachment-id="1788" data-permalink="https://neurotechhub.wustl.edu/achieving-super-low-deep-sleep-current-with-adafruit-feather-esp32-s3-with-i2c-enabled/screenshot-2025-01-03-at-1-08-13-pm-1/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/01/Screenshot-2025-01-03-at-1.08.13 PM-1.png" data-orig-size="1510,1072" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Screenshot-2025-01-03-at-1.08.13 PM-1" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/01/Screenshot-2025-01-03-at-1.08.13 PM-1-1024x727.png" src="https://neurotechhub.wustl.edu/files/2025/01/Screenshot-2025-01-03-at-1.08.13 PM-1-1024x727.png" alt="" class="wp-image-1788" srcset="https://neurotechhub.wustl.edu/files/2025/01/Screenshot-2025-01-03-at-1.08.13 PM-1-1024x727.png 1024w, https://neurotechhub.wustl.edu/files/2025/01/Screenshot-2025-01-03-at-1.08.13 PM-1-350x248.png 350w, https://neurotechhub.wustl.edu/files/2025/01/Screenshot-2025-01-03-at-1.08.13 PM-1-768x545.png 768w, https://neurotechhub.wustl.edu/files/2025/01/Screenshot-2025-01-03-at-1.08.13 PM-1.png 1510w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption"><strong>Feather PCB with 10kΩ Resistor Array Pads Circled.</strong></figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">The bad news is that a resistor array is being used for the RT9080-3.3 enable line along with the I2C pull-ups. <strong>The lifesaver: that enable line is on the lower-most pads of the array.</strong> We can shift the resistor array up by one pad and <em>poof!</em>—no more pull-down.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="768" data-attachment-id="1789" data-permalink="https://neurotechhub.wustl.edu/achieving-super-low-deep-sleep-current-with-adafruit-feather-esp32-s3-with-i2c-enabled/neurotechhub_20250103111434-compressed/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111434-compressed.jpg" data-orig-size="2000,1500" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;MU1803&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1735902874&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="NeurotechHub_20250103111434-compressed" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111434-compressed-1024x768.jpg" src="https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111434-compressed-1024x768.jpg" alt="" class="wp-image-1789" srcset="https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111434-compressed-1024x768.jpg 1024w, https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111434-compressed-350x263.jpg 350w, https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111434-compressed-768x576.jpg 768w, https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111434-compressed-1536x1152.jpg 1536w, https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111434-compressed.jpg 2000w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption"><strong>The Feather&#8217;s RT9080-3.3 Enable Line&#8217;s Pull-down Resistor.</strong> The forceps point to the ground net with the other side of the resistor going to the RT9080-3.3 enable line.</figcaption></figure>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="768" data-attachment-id="1790" data-permalink="https://neurotechhub.wustl.edu/achieving-super-low-deep-sleep-current-with-adafruit-feather-esp32-s3-with-i2c-enabled/neurotechhub_20250103111933-compressed/" data-orig-file="https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111933-compressed.jpg" data-orig-size="2000,1500" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;MU1803&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1735903173&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="NeurotechHub_20250103111933-compressed" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111933-compressed-1024x768.jpg" src="https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111933-compressed-1024x768.jpg" alt="" class="wp-image-1790" srcset="https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111933-compressed-1024x768.jpg 1024w, https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111933-compressed-350x263.jpg 350w, https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111933-compressed-768x576.jpg 768w, https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111933-compressed-1536x1152.jpg 1536w, https://neurotechhub.wustl.edu/files/2025/01/NeurotechHub_20250103111933-compressed.jpg 2000w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption"><strong>Shifting the Resistor Array &#8220;Up&#8221;.</strong> Now the bottom pad is empty (blue arrow)—no more pull-down.</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Conclusion</h2>
+
+
+
+<p class="wp-block-paragraph">This little modification allows you to maintain your I2C line states during deep sleep without incurring the extra 330µA of current draw.</p>

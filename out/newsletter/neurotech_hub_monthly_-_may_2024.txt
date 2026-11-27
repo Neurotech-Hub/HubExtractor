@@ -1,0 +1,125 @@
+Campaign URL
+Copy
+Twitter
+0
+tweets
+Subscribe
+Past Issues
+RSS
+Translate
+English
+العربية
+Afrikaans
+беларуская мова
+български
+català
+中文（简体）
+中文（繁體）
+Hrvatski
+Česky
+Dansk
+eesti keel
+Nederlands
+Suomi
+Français
+Deutsch
+Ελληνική
+हिन्दी
+Magyar
+Gaeilge
+Indonesia
+íslenska
+Italiano
+日本語
+ភាសាខ្មែរ
+한국어
+македонски јазик
+بهاس ملايو
+Malti
+Norsk
+Polski
+Português
+Português - Portugal
+Română
+Русский
+Español
+Kiswahili
+Svenska
+עברית
+Lietuvių
+latviešu
+slovenčina
+slovenščina
+српски
+தமிழ்
+ภาษาไทย
+Türkçe
+Filipino
+украї́нська
+Tiếng Việt
+Is innovation expensive?
+View this email in your browser
+Neurotech Hub
+— Monthly Newsletter —
+Is innovation expensive?
+This is
+really
+important because the answer guides all conversations about money.
+You can’t just fill a room with pricey grown-up toys and call yourself a Hub of innovation. Good equipment is
+necessary
+but not
+sufficient
+.
+So what do the most innovative places have in common?
+Domain expertise.
+Extreme curiosity.
+Financial bedrock.
+This is true for Bell Labs to SkunkWorks. And despite the fact that those places are often first associated “unlimited resources,” it’s really the
+experts
+and
+curiosity
+that determine their innovation output.
+Innovation Hypotheses
+Is it Log or Exponential?
+I would bet on the Log Hypothesis. Extraordinary organizations can be just as innovative with a little funding (up-left, the “scrappy startup”) as mediocre organizations with a lot of funding (low-right, the “bloated bureaucracy”).
+I think a
+really
+good place to shoot for on the graph is around but atop the Log Hypothesis elbow: this is where the most innovation with moderate funding occurs (view the
+GitHub gist
+).
+What ends up being “expensive”?
+Well, not a whole lot matters if you can not attract and cultivate talent to push above the curve. Only then does it matter that you have the right machines to keep pace with the minds at their helm.
+If you’ve ever been to the Hub, you know I lean heavily into creating a space for rapid development and rapid failure. If a piece of equipment accelerates our ability to test and fail, I want it. This is all in spite of having a coaster at my desk that says, “
+Failure is not an option.
+”
+I’ve always said that engineering is not about the 100 things that you know will go wrong but having the agility to face the 10 things that you never imagined would. This agility is borne out of the expertise in developing a course of action, the curiosity that engenders drive, and lastly, a dash of cash.
+May Projects
+Constant Current Source for DBS
+MRI-generated Macaque Skull
+Flicker Stimulation Panel
+Microchannel PDMS Mold
+Mouse Implant PCB Design
+Machine Vision Submersible
+INSPIRE 2024 - Teamwork!
+Our two posters at this year’s INSPIRE Symposium are now blog posts. It was a great opportunity to work between labs and with our fantastic trainees.
+At-a-distance Liquid Measurement Sensor for Tracking Sub-mL Consumption
+A Leak-proof Countermeasure for 3D-printed Vessels Under Pressure
+From left to right: Alexxai Kravitz, Chris Allen, Mason Barrett, Matt Gaidica
+Need a technical review? Now we do that.
+Now offering
+circuit/schematic, code, or 3D design reviews
+. This service falls under the “training” umbrella for our
+Members
+.
+Request Technical Review
+This email was produced by Matt Gaidica, PhD (
+gaidica@wustl.edu
+), Director of the Neurotech Hub.
+Were you forwarded this email?
+Signup for our monthly newsletter
+.
+Copyright (C) 2024 Department of Neuroscience. All rights reserved.
+You can also
+update your preferences
+or
+unsubscribe

@@ -1,0 +1,69 @@
+<p class="has-drop-cap wp-block-paragraph">Given the important connection between the peripheral and central nervous systems, heart and respiratory rates have become valuable measures to incorporate into physiological research (<a rel="noreferrer noopener" href="https://academic.oup.com/icb/article/60/1/113/5809533" target="_blank">Gaidica &amp; Dantzer, 2021</a>). However, conventional measurement techniques require a physical interface between the device and the organism. A new class of “mmWave” biotic radar technologies is making it possible to derive such measurements without any physical interface with up to 85% accuracy. Furthermore, they are natively capable of monitoring small changes in movement, making them ideal fall-detection sensors. Here, I use the <a rel="noreferrer noopener" href="https://www.seeedstudio.com/60GHz-mmWave-Radar-Sensor-Breathing-and-Heartbeat-Module-p-5305.html" target="_blank">Seeed Studio 60GHz mmWave Sensor</a> (Breathing and Heartbeat Module) based on the MR60BHA1 60GHz radar module to determine its accuracy and applicability to broader applications in non-human domains.</p>
+
+
+
+<h2 class="wp-block-heading">Software (MATLAB GUI)</h2>
+
+
+
+<p class="wp-block-paragraph">Seeed Studio recently released a <a rel="noreferrer noopener" href="https://wiki.seeedstudio.com/Radar_MR60BHA1/#faq1-how-to-apply-the-code-to-seeeduino-or-arduino" target="_blank">mmWave Wiki</a> and <a rel="noreferrer noopener" href="https://github.com/limengdu/Seeed_60GHz_BreathingHeartRadar" target="_blank">Arduino Library</a>, but ultimately the sensor still lacks a proper user interface. I rewrote most of the library into a <a rel="noreferrer noopener" href="https://github.com/mattgaidica/ARBO_MATLAB/tree/master/Seeed%20Sensor" target="_blank">MATLAB app</a>. Unfortunately, the functionality of the current device does not match what is contained in the datasheet, so the Arduino library is actually a more accurate way to decode the sensor’s output; the current datasheet appears to be aspirational.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="1000" height="504" data-attachment-id="547" data-permalink="https://neurotechhub.wustl.edu/evaluating-a-60ghz-mmwave-radar-system/screenshot2022-05-19at2-16-39pm/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2022-05-19at2.16.39PM.png" data-orig-size="1000,504" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="ScreenShot2022-05-19at2.16.39PM" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2022-05-19at2.16.39PM.png" src="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2022-05-19at2.16.39PM.png" alt="mmWave MATLAB GUI" class="wp-image-547" srcset="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2022-05-19at2.16.39PM.png 1000w, https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2022-05-19at2.16.39PM-350x176.png 350w, https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2022-05-19at2.16.39PM-768x387.png 768w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /><figcaption class="wp-element-caption">mmWave MATLAB GUI</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Hardware</h2>
+
+
+
+<p class="wp-block-paragraph">I am using a basic <a rel="noreferrer noopener" href="https://www.amazon.com/dp/B00LODGRV8" target="_blank">serial-to-USB module</a> from Amazon which appears in the MATLAB GUI port selection dropdown. The mmWave hookup is as simple as RX⇄TX and TX⇄RX between modules. In order to keep the sensor protected and contained, I <a rel="noreferrer noopener" href="https://a360.co/3wxYLgO" target="_blank">designed a housing</a> using Fusion 360 and printed it on my Prusa.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="665" height="1024" data-attachment-id="548" data-permalink="https://neurotechhub.wustl.edu/evaluating-a-60ghz-mmwave-radar-system/mmwave-sensor-housing/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/mmWave-Sensor-Housing-.jpeg" data-orig-size="1000,1541" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="mmWave-Sensor-Housing-" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/mmWave-Sensor-Housing--665x1024.jpeg" src="https://neurotechhub.wustl.edu/files/2023/05/mmWave-Sensor-Housing--665x1024.jpeg" alt="mmWave Sensor Housing" class="wp-image-548" srcset="https://neurotechhub.wustl.edu/files/2023/05/mmWave-Sensor-Housing--665x1024.jpeg 665w, https://neurotechhub.wustl.edu/files/2023/05/mmWave-Sensor-Housing--350x539.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/mmWave-Sensor-Housing--768x1183.jpeg 768w, https://neurotechhub.wustl.edu/files/2023/05/mmWave-Sensor-Housing--997x1536.jpeg 997w, https://neurotechhub.wustl.edu/files/2023/05/mmWave-Sensor-Housing-.jpeg 1000w" sizes="auto, (max-width: 665px) 100vw, 665px" /><figcaption class="wp-element-caption">mmWave Sensor Housing</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Performance</h2>
+
+
+
+<p class="wp-block-paragraph">I decided not to break out the complete physiology kit to do a proper correlation between signals; given that heart rate is transferred using a single byte (values 0-255), I don’t expect this to replace an EKG. In the first figure (above), the mmWave reported values 10-20 BPM higher than my Garmin Fenix connected to a Polar H10 heart rate strap. My respiratory rate (measured manually with a timer) was consistent, but I would need more data to give a proper analysis. In sum, it’s hard to know if this sensor is just spitting out random values around 70 BPM, so I proceeded with a few more tests.</p>
+
+
+
+<h3 class="wp-block-heading">After exercise</h3>
+
+
+
+<figure class="wp-block-image alignright size-full"><img loading="lazy" decoding="async" width="300" height="227" data-attachment-id="549" data-permalink="https://neurotechhub.wustl.edu/evaluating-a-60ghz-mmwave-radar-system/watch/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/watch.jpeg" data-orig-size="300,227" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1652971890&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="watch" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/watch.jpeg" src="https://neurotechhub.wustl.edu/files/2023/05/watch.jpeg" alt="Heart rate monitor on watch showing 138 bbm" class="wp-image-549"/></figure>
+
+
+
+<p class="wp-block-paragraph">I went on the treadmill and got my heart rate up to 138 BPM and then sat in front of the mmWave sensor (making sure it said “User within range”). <strong>The readings were way off, in fact, I never got the sensor to read higher than 80 BPM despite my HR sitting above 100 BPM for at least a few minutes.</strong> I tried the same with push-ups, but very little modulation of the sensor values occurred. I tested it in multiple environments and found the values to not be very correlated with my heart rate monitor at all. I also placed the sensor in front of my dog for a few minutes, but the HR was reading similar values (all ~70BPM), which could be accurate, but I would have expected it to be slightly higher.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="1000" height="527" data-attachment-id="550" data-permalink="https://neurotechhub.wustl.edu/evaluating-a-60ghz-mmwave-radar-system/screenshot2022-05-19at2-52-30pm/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2022-05-19at2.52.30PM.png" data-orig-size="1000,527" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="ScreenShot2022-05-19at2.52.30PM" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2022-05-19at2.52.30PM.png" src="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2022-05-19at2.52.30PM.png" alt="Heart rate and respiratory rate graphs" class="wp-image-550" srcset="https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2022-05-19at2.52.30PM.png 1000w, https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2022-05-19at2.52.30PM-350x184.png 350w, https://neurotechhub.wustl.edu/files/2023/05/ScreenShot2022-05-19at2.52.30PM-768x405.png 768w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /><figcaption class="wp-element-caption">Vitals Post-exercise (~2 minutes). Note: early zero values represent when I was out of the room on the treadmill.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Presence, movement, and fall direction</h3>
+
+
+
+<p class="wp-block-paragraph">Where this sensor does shine is in its ability to detect movement. As compared to other types of motion detectors, it is clearly above par and the fall detection does a good job of triggering when movement is very abrupt. But with cheap wide-angle camera modules with built-in AI emerging, I would bet that is where the future lies for fall detection or critical care monitoring, given privacy concerns can be overcome.</p>
+
+
+
+<h2 class="wp-block-heading">Conclusion</h2>
+
+
+
+<p class="wp-block-paragraph">I wanted an accurate external heart rate sensor, and indeed, Seeed Studio promised that but <strong>completely underdelivered</strong>. Note, I also tried this sensor with an Arduino and the provided software library with similar results. I’m currently not satisfied with the accuracy of the documentation—which makes developing nearly impossible—or the device itself. For example, I don’t really know what the waveform data is supposed to represent (e.g., do they have units?).</p>
+
+
+
+<p class="wp-block-paragraph">I would be interested to know if anyone has had similar experiences or debugged this device to read out heart rates higher than 100 BPM.</p>

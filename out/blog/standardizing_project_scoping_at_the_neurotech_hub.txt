@@ -1,0 +1,31 @@
+At the Neurotech Hub, we take on a wide spectrum of projects—software, custom electronics, mechanical fixtures, motorized/optical rigs, and even bio/clinical devices. Each category comes with unique challenges, but we’ve found one constant:
+projects run smoother and faster when they start with a clear, structured scoping document.
+View the Scoping Kit on Github
+To fix this, we developed a
+set of standardized scoping templates and examples
+that capture the essential assumptions, constraints, and deliverables at the very start.
+What We’re Providing
+We’ve built out five categories of scoping templates, each with a real-world example:
+Software
+: Captures architecture, data flows, scaling, and edge cases before writing code.
+Example: Notes API with FastAPI.
+Hardware (Electronics)
+: Defines power budgets, comms buses, wireless protocols, and production scaling.
+Example: BLE sensor node.
+Mechanical
+: Covers CAD workflow, materials, interfaces, tolerances, and assembly complexity.
+Example: 3D-printed enclosure.
+Electromechanical/Optics
+: Adds motion control, optics, sensors, safety, and validation for complex rigs.
+Example: Motorized LED array.
+Bio/Clinical
+: Addresses biocompatibility, sterilization, regulatory pathways, and validation plans.
+Example: DBS implant prototype.
+Each template is structured around
+goals, constraints, interfaces, deliverables, questions, risks, and validation criteria
+—the information that saves time downstream when everyone agrees up front.
+Get the Templates
+We’ve published all the templates and examples in a public repo:
+Neurotech Hub Project Scoping Kit
+.
+They’re designed to be copied, adapted, and filled in at the very start of a project. Whether we use these together or you take them for your project, they serve as a central point of alignment to promote project clarity and success.

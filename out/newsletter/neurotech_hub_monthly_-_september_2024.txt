@@ -1,0 +1,106 @@
+Campaign URL
+Copy
+Twitter
+0
+tweets
+Subscribe
+Past Issues
+RSS
+Translate
+English
+العربية
+Afrikaans
+беларуская мова
+български
+català
+中文（简体）
+中文（繁體）
+Hrvatski
+Česky
+Dansk
+eesti keel
+Nederlands
+Suomi
+Français
+Deutsch
+Ελληνική
+हिन्दी
+Magyar
+Gaeilge
+Indonesia
+íslenska
+Italiano
+日本語
+ភាសាខ្មែរ
+한국어
+македонски јазик
+بهاس ملايو
+Malti
+Norsk
+Polski
+Português
+Português - Portugal
+Română
+Русский
+Español
+Kiswahili
+Svenska
+עברית
+Lietuvių
+latviešu
+slovenčina
+slovenščina
+српски
+தமிழ்
+ภาษาไทย
+Türkçe
+Filipino
+украї́нська
+Tiếng Việt
+New Projects, Inventions & Methods
+View this email in your browser
+Neurotech Hub
+— Monthly Newsletter —
+New Projects, Inventions & Methods
+In collaboration with
+Carlson Lab
+(Dept. of Biology) and with support from the McDonnell Foundation, we are spearheading method to solve the “
+cocktail problem
+” in electric fish (Mormyridae). In the first aim, we’re going to develop custom wearables to detect self vs. neighbor electric signals. The second aim will attempt to probe neural circuits. To start, we brought in specimens and performed high resolution 3D scans to build an anatomical library for use in the design process.
+View this
+Electric Fish on SketchFab
+3D Scanning
+Designing the Wearable
+New Invention Disclosures
+A Method for Measuring Liquid Volume in Small Tubes of up to 50mL.
+In collaboration with Dr. Alexxai Kravitz, we describe how to accomplish precise liquid measurements. This invention has also spurred sub-inventions, like a new sipper screw cap for standard 50mL vials.
+Miniature modular fused release mechanism.
+As part of our secret shark project, this invention allows two modules to separate in salt water with millisecond precision using a unique arrangement of a nichrome wire fuse and pin-spring mechanism that jettisons when triggered.
+Microfluidic Molds
+Microfluidic Well Negative - 3mm x 100µm Channel Size
+I have been working to understand our exact 3D printing capabilities, especially at small scales. One application that could benefit from this is microfluidics or micro-molding. The image above shows the negative of two wells with a 100µm channel to guide axon growth. With the ability to print 25µm features, we are homing in on a process to make these applications real… right here, right now!
+3D Design
+3D Part + PDMS Mold
+Neuropixel Methods
+More than a few projects have come through for the
+Neuropixel
+as a recording platform. However, when using long versions for depth recordings in addition to packing many of them together is non-trivial, requiring just the type of engineering we love to do here.
+3D Design
+3D Biocompatible Print
+Assembly
+Need something like this? We can help.
+Even if you’re not a
+Member
+yet, take the first step and tell us what you need.
+Submit a New Project
+This email was produced by Matt Gaidica, PhD (
+gaidica@wustl.edu
+), Director of the Neurotech Hub.
+Were you forwarded this email?
+Signup for our monthly newsletter
+.
+Copyright (C) 2024 Department of Neuroscience. All rights reserved.
+You can also
+update your preferences
+or
+unsubscribe

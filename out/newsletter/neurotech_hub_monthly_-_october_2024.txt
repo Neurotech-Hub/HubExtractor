@@ -1,0 +1,119 @@
+Campaign URL
+Copy
+Twitter
+0
+tweets
+Subscribe
+Past Issues
+RSS
+Translate
+English
+العربية
+Afrikaans
+беларуская мова
+български
+català
+中文（简体）
+中文（繁體）
+Hrvatski
+Česky
+Dansk
+eesti keel
+Nederlands
+Suomi
+Français
+Deutsch
+Ελληνική
+हिन्दी
+Magyar
+Gaeilge
+Indonesia
+íslenska
+Italiano
+日本語
+ភាសាខ្មែរ
+한국어
+македонски јазик
+بهاس ملايو
+Malti
+Norsk
+Polski
+Português
+Português - Portugal
+Română
+Русский
+Español
+Kiswahili
+Svenska
+עברית
+Lietuvių
+latviešu
+slovenčina
+slovenščina
+српски
+தமிழ்
+ภาษาไทย
+Türkçe
+Filipino
+украї́нська
+Tiếng Việt
+Redefining: Shop → Lab
+View this email in your browser
+Neurotech Hub
+— Monthly Newsletter —
+Redefining: Shop → Lab
+When the Neurotech Hub opened last year, I began calling the physical space a “shop”. This harkens to the original working name for the Hub as the “Neuroscience Fabrication Facility”—a commons for tools and equipment.
+It’s become clear since then:
+we are a lab and not a shop.
+Partly because every time I visit our
+Instrument Machine Shop
+, I’m woefully reminded how awesome their capabilities are in the “shop” domain.
+The Neurotech Hub is good at other things. Designing, testing, and spending hours on the bench chasing that last µA or µm. You can always learn more about these capabilities on the newly entitles, “
+The Lab
+” page.
+One other subtle reason is that we *might* be launching something special soon—a
+shop
+of sorts—
+the Neurotech Hub Store
+… in an effort to broaden our reach, replicate successes, and provide better support!
+Hublink Launches into Alpha
+Hublink is a significant effort I’m spearheading alongside my WashU colleagues.
+Problem:
+Experimental data gets saved to SD cards on many devices around the lab, but collecting it all is time consuming and error prone.
+Solution:
+Hublink provides the utilities to wirelessly dump those data.
+The Hublink architecture spans three core utilities:
+Hublink Node
+: an embedded, Arduino-based library to mediate efficient file transfer over Bluetooth Low Energy.
+Hublink Gateway
+: a Linux-based (e.g., Raspberry Pi) deployable to find, connect, and mediate file dumps from nodes.
+Hublink.cloud
+: a web-based app to sync multiple gateway settings and manage Hublink lab-wide.
+hublink.cloud
+mobile interface: bottom icons toggle Dashboard, Settings (shown), and Data download pages.
+Hublink is launching in alpha stage over the next few weeks. It is currently being built around the ESP32-S3 suite of embedded devices and will rely on Amazon S3 for persistent storage.
+Get in touch
+if you are interested.
+Need something like this? We can help.
+Even if you’re not a
+Member
+yet, take the first step and tell us what you need.
+Submit a New Project
+The Latest Blog Posts
+Using the ESP32-S3 ULP Coprocessor with the Arduino IDE
+The ESP32 devices’ Ultra-Low-Power (ULP) coprocessor enables access to peripherals such as RTC GPIO, RTC I2C, SAR ADC, or temperature sensors (TSENS).
+How to Measure Electrode Impedance on the Bench
+Impedance is the opposition to electrical current in a circuit, and in brain electrodes, it matters because high impedance can reduce signal quality, leading to poor detection of neural activity or inefficient stimulation delivery.
+Around the Lab
+This month we have a massive churn of projects. From new brain stimulators to miniature GRIN lens holders, new sipper devices, and electric fish wearables.
+This email was produced by Matt Gaidica, PhD (
+gaidica@wustl.edu
+), Director of the Neurotech Hub.
+Were you forwarded this email?
+Signup for our monthly newsletter
+.
+Copyright (C) 2024 Department of Neuroscience. All rights reserved.
+You can also
+update your preferences
+or
+unsubscribe

@@ -1,0 +1,62 @@
+It’s always good when someone has your back,
+right
+?
+The
+Hublink Hypervisor
+is a sophisticated management and monitoring system designed specifically for
+hublink.cloud
+gateways. Always in the background and accessible through the browser, this web application provides comprehensive oversight and intelligent automation for the Hublink container that is doing all the magic.
+We wanted to give our users increased confidence that their hublink system is online and healthy. As we work to roll out new features to the hublink infrastructure, this hypervisor provides a high-level view of gateway operations without adding any burden to the hublink service itself.
+The Hublink Hypervisor is entirely optional—to install or use. Your Hublink gateway will always reboot to its normal running state (out of sight, out of mind!). However, if you prefer to hook up a screen and monitor your gateway, this is a good way to do it.
+Core Monitoring & Management Features
+Real-time Container Status Monitoring
+: Continuously tracks the health, uptime, and performance of Hublink Docker containers with detailed status reporting, including container names, ports, images, and health states
+Comprehensive Container Control
+: Full lifecycle management with start, stop, and restart operations that respect container dependencies and provide detailed success/failure feedback
+Advanced Auto-Fix Intelligence
+BLE Error Resolution
+: Sophisticated Bluetooth Low Energy error detection and automatic resolution, including system-level Bluetooth service management, module reloading, and container restart sequences
+Network Connectivity Recovery
+: Intelligent detection of internet connectivity issues between hypervisor and containers with automatic container restart sequences to resolve network isolation problems
+Generic Error Recovery
+: Broad-spectrum error handling that applies appropriate fix strategies based on error type and severity
+Smart Timing & Prevention
+: Implements intelligent waiting periods (5-minute thresholds) to avoid premature interventions and prevent fix spam, with configurable enable/disable controls
+Environment-Aware Fix Strategies
+: Different resolution approaches for development vs production environments – simplified container restarts for development, complete system-level fixes for production
+Comprehensive System Health Monitoring
+Dual Internet Connectivity Checks
+: Monitors both hypervisor app internet access and Hublink container internet connectivity independently with multiple endpoint testing
+Hublink API Integration
+: Direct communication with Hublink containers to retrieve gateway status, secret URLs, and gateway names for complete system visibility
+Detailed Error Tracking
+: Comprehensive error categorization with timestamps, error persistence tracking, and detailed logging for troubleshooting
+Real-time Log Monitoring
+: Live container log streaming with configurable log depth and automatic log rotation
+Robust API & Integration Capabilities
+RESTful API Design
+: Complete REST API with endpoints for status monitoring, container control, auto-fix management, and system diagnostics
+Real-time Status Updates
+: Continuous system status polling with automatic refresh and change detection
+Deployment & Operational Features
+Automatic Updates
+: Watchtower integration for seamless container updates without manual intervention
+Flexible Installation Options
+: One-command installation script for Raspberry Pi, manual Docker deployment, and local development setup options
+Comprehensive Logging
+: Multi-level logging system with file and console output, configurable log levels, and structured log formatting
+Production-Ready Configuration
+: Environment-specific configurations, proper volume mounting, and security considerations for production deployments
+User Experience & Interface
+Clean, Minimal UI
+: Modern, responsive web interface with real-time status updates and intuitive container management controls
+Status-Based Action Availability
+: Dynamic UI that shows only relevant actions based on current container state (start/stop/restart buttons appear/disappear appropriately)
+Real-time Dashboard Updates
+: Automatic refresh of system status, container states, and error conditions without manual page reloads
+Comprehensive Status Display
+: Clear visual indicators for system health, internet connectivity, container states, and auto-fix status
+This hypervisor represents a complete solution for managing Hublink infrastructure with intelligent automation, comprehensive monitoring, and robust error recovery capabilities.
+As always, if you have questions, contact us at
+hi@hublink.cloud
+.

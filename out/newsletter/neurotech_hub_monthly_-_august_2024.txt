@@ -1,0 +1,131 @@
+Campaign URL
+Copy
+Twitter
+0
+tweets
+Subscribe
+Past Issues
+RSS
+Translate
+English
+العربية
+Afrikaans
+беларуская мова
+български
+català
+中文（简体）
+中文（繁體）
+Hrvatski
+Česky
+Dansk
+eesti keel
+Nederlands
+Suomi
+Français
+Deutsch
+Ελληνική
+हिन्दी
+Magyar
+Gaeilge
+Indonesia
+íslenska
+Italiano
+日本語
+ភាសាខ្មែរ
+한국어
+македонски јазик
+بهاس ملايو
+Malti
+Norsk
+Polski
+Português
+Português - Portugal
+Română
+Русский
+Español
+Kiswahili
+Svenska
+עברית
+Lietuvių
+latviešu
+slovenčina
+slovenščina
+српски
+தமிழ்
+ภาษาไทย
+Türkçe
+Filipino
+украї́нська
+Tiếng Việt
+The Rule of 7's
+View this email in your browser
+Neurotech Hub
+— Monthly Newsletter —
+The Rule of 7’s
+I came into academia straight from Silicon Valley. From there to Neurotech Hub, I have had thousands of ideas and hundreds of projects… some lived, some died.
+Over that time, I’ve developed
+The Rule of 7’s
+, which is my most realistic bet on how long it takes an idea to mature. I’ve used this framework as a gatekeeper to getting overly invested.
+The Rule of 7’s
+7 seconds
+for lightning to strike (ie, an idea to form).
+7 minutes
+to put it on a napkin; do some back-of-the-envelope calculations to make sure it doesn’t defy physics.
+7 hours
+to prove yourself wrong with web/patent searching and asking industry experts.
+7 days
+to wireframe the essentials and develop a
+Knowns/Unknowns (or Rumsfeld) Matrix
+.
+7 weeks
+to produce an alpha or minimum viable product (MVP).
+7 months
+to produce a beta that is ready—or undergoing—user testing.
+7 years
+to make an exit ($).
+That’s my experience: it takes about 7 years to do something
+great
+. It takes almost 7 years from grad-school application to being awarded a PhD; 7 years from assistant professor to tenure; 7 years from junior engineer to manager.
+If you believe that,
+ideas are so incredibly cheap
+. So cheap that they constitute
+31.7 billionths
+of the road to an exit. Ideas are very necessary but hardly sufficient.
+In research, we sometimes say
+2 hours in the library can save you 2 months at the bench
+. This isn’t much different: if you spend the bulk of your time trying to prove that your idea is not worth 7 years of your life, you might just end up with one or two that truly are.
+🎂 The Neurotech Hub Turns 1 🎂
+August 2023
+August 2024
+To celebrate our one-year anniversary, we awarded the first Neurotech Hub Trainee Awards to five awesome individuals who have shown incredible tenacity, curiosity, competency, and involvement. The Hub, their mentors, and Department of Neuroscience leadership recognized these individuals.
+Translational Excellence
+to Robert Graham, PhD (Creed Lab). The "Translational Excellence" award from the Neurotech Hub honors an individual who has excelled in bridging the gap between basic neuroscience research and practical applications. This award recognizes their outstanding efforts in translating fundamental scientific discoveries into real-world solutions that improve patient care and health outcomes. Their work exemplifies the integration of innovative research with clinical practice, driving significant advancements in the field of neuroscience.
+Most Innovative Project
+to Mason Barrett (Kravitz Lab). The "Most Innovative Project" award from the Neurotech Hub honors an individual who has demonstrated exceptional commitment to collaborative innovation in basic and fundamental neuroscience. This award recognizes their groundbreaking efforts in advancing our understanding of the brain and nervous system through creative and pioneering research. Their work exemplifies the spirit of innovation, laying the groundwork for future discoveries and technological advancements in the field.
+New Discovery
+to Fatemeh Didehvar, PhD (Franken Lab). The "New Discovery" award from the Neurotech Hub celebrates an individual who has made a groundbreaking discovery in the field of neuroscience. This award recognizes their significant contribution to expanding our understanding of the brain and nervous system through new, innovative research. Their discovery opens new avenues for scientific exploration and sets the stage for future advancements in the field, highlighting their exceptional talent and dedication to neuroscience.
+Outreach, Community & Inclusivity
+to Apoorva Arora (Kepecs Lab). The "Outreach, Community, and Inclusivity" award from the Neurotech Hub recognizes an individual who has made exceptional contributions to promoting inclusivity and community engagement in the field of neuroscience. This award honors their dedication to fostering a diverse and inclusive environment, and their efforts to connect with and support various communities through outreach initiatives. Their work exemplifies the spirit of collaborative outreach, significantly enhancing the reach of neuroscience.
+Engineering Excellence
+to Sal Khorbtli (Huang Lab). The "Engineering Excellence" award from the Neurotech Hub recognizes an individual who has demonstrated outstanding engineering skills in the field of neuroscience. This award honors their exceptional contributions to the design, development, and implementation of innovative technologies and tools that advance our understanding of the nervous system. Their work exemplifies engineering prowess, significantly enhancing research capabilities and fostering groundbreaking discoveries in neuroscience.
+Newsletters from the Past Year
+Prototype Central
+If one thing has defined August, it’s the sheer amount of prototyping that has come through our doors. I have been referring to us as R21-to-R01 specialists (for you NIH folks)—creating devices that show promise, produce the first data, and have the documentation and framework to scale.
+Precision Electrode Guide Matrix (Neuropixels)
+Transcranial Electric Stimulator Module
+Need something like this? We can help.
+Even if you’re not a
+Member
+yet, take the first step and tell us what you need.
+Submit a New Project
+This email was produced by Matt Gaidica, PhD (
+gaidica@wustl.edu
+), Director of the Neurotech Hub.
+Were you forwarded this email?
+Signup for our monthly newsletter
+.
+Copyright (C) 2024 Department of Neuroscience. All rights reserved.
+You can also
+update your preferences
+or
+unsubscribe

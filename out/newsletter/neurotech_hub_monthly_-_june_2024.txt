@@ -1,0 +1,123 @@
+Campaign URL
+Copy
+Twitter
+0
+tweets
+Subscribe
+Past Issues
+RSS
+Translate
+English
+العربية
+Afrikaans
+беларуская мова
+български
+català
+中文（简体）
+中文（繁體）
+Hrvatski
+Česky
+Dansk
+eesti keel
+Nederlands
+Suomi
+Français
+Deutsch
+Ελληνική
+हिन्दी
+Magyar
+Gaeilge
+Indonesia
+íslenska
+Italiano
+日本語
+ភាសាខ្មែរ
+한국어
+македонски јазик
+بهاس ملايو
+Malti
+Norsk
+Polski
+Português
+Português - Portugal
+Română
+Русский
+Español
+Kiswahili
+Svenska
+עברית
+Lietuvių
+latviešu
+slovenčina
+slovenščina
+српски
+தமிழ்
+ภาษาไทย
+Türkçe
+Filipino
+украї́нська
+Tiếng Việt
+Are you in the proposal business?
+View this email in your browser
+Neurotech Hub
+— Monthly Newsletter —
+Are you in the proposal business?
+I recently heard Chris Do—a maverick in the design/agency world—say, “You don’t want to be in the proposal building business.” The sentiment was that building proposals is like an airplane circling the taxiway, eating time and resources, when the goal is to throttle up and get off the ground.
+So, are you?
+I write a ton of proposals, of varying lengths. I bet you do, too. However, building proposals under the academic umbrella is not all bad; it can be a creative outlet and useful planning exercise.
+But, what if your vision is already crystal clear? Well then the proposal becomes a time sink, needlessly convincing everyone else
+why you
+,
+why now
+, and
+why your way
+.
+The proposal is—in this case—a trust mechanism.
+Hot take: the road to a funded proposal is more about reviewers trusting you and your plan, not necessarily dazzling them with new techniques. I think of this as the Proposal Gap: you’re effectively gated from productivity by trust.
+This might challenge your proposal process and what you do before building it:
+Can you connect with your funding agency ahead of time to build trust or mutual understanding?
+Would a workshop or mini-symposium elevate you as a trustful steward of research dollars?
+Can you spend more time building prototypes or gathering preliminary data to demonstrate competency rather than have to spell it out in words?
+People are happy to part with their money given
+extraordinary
+trust in you… and that might just be what leads you to
+extraordinary
+productivity.
+Neurotech Hub × Harvard Comparative Zoology
+You might have seen a few “wild” projects at the Hub. We have now been awarded twice for performing neural recordings in free-ranging fish. To understand some of the constraints in one of our target species—the great white—I recently joined collaborators at the Harvard Comparative Zoology Museum with the Hub’s
+Revopoint MIRACO 3D scanner
+. We generated four, first-of-their-kind 3D models of white shark specimens (
+available on Sketch Fab
+). These models will be used to develop neural targeting strategies.
+Edge-based Machine Vision Ear Tag Demo
+We’ve been asked more than a few times about tracking animals. Deep Lab Cut is the new normal but there are a lot of applications that could use simpler techniques for identifying animals, objects, or interactions. Using the
+Nicla Vision
+, a small camera platform that can run
+Edge Impulse
+binaries, we have produced a colored ear tag demo to track multiple mice. It’s small, inexpensive, and potentially very low power. View the
+code on GitHub
+.
+Need something like this? We can help.
+Even if you’re not a
+Member
+yet, take the first step and tell us what you need.
+Get a Technical Review
+Submit a New Project
+June Highlights
+Gaidica et al. publish “
+A Wireless Wearable Ecosystem for Social Network Analysis in Free-Living Animals
+” on IEEE Sensors.
+PDMS microneedles for non-invasive drug delivery are looking sharp! In collaboration with Dept. of Genetics.
+New super-thin light stimulator module delivered to the Dept. of Ophthalmology for optical coherence tomography angiography (OCTA).
+A novel, bilateral deep brain stimulation (DBS) wearable developed for the Dept. of Anesthesiology is ready for deployment.
+This email was produced by Matt Gaidica, PhD (
+gaidica@wustl.edu
+), Director of the Neurotech Hub.
+Were you forwarded this email?
+Signup for our monthly newsletter
+.
+Copyright (C) 2024 Department of Neuroscience. All rights reserved.
+You can also
+update your preferences
+or
+unsubscribe

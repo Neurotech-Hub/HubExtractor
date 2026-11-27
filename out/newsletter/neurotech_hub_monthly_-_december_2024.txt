@@ -1,0 +1,113 @@
+Campaign URL
+Copy
+Twitter
+0
+tweets
+Subscribe
+Past Issues
+RSS
+Translate
+English
+العربية
+Afrikaans
+беларуская мова
+български
+català
+中文（简体）
+中文（繁體）
+Hrvatski
+Česky
+Dansk
+eesti keel
+Nederlands
+Suomi
+Français
+Deutsch
+Ελληνική
+हिन्दी
+Magyar
+Gaeilge
+Indonesia
+íslenska
+Italiano
+日本語
+ភាសាខ្មែរ
+한국어
+македонски јазик
+بهاس ملايو
+Malti
+Norsk
+Polski
+Português
+Português - Portugal
+Română
+Русский
+Español
+Kiswahili
+Svenska
+עברית
+Lietuvių
+latviešu
+slovenčina
+slovenščina
+српски
+தமிழ்
+ภาษาไทย
+Türkçe
+Filipino
+украї́нська
+Tiếng Việt
+There's more at stake.
+View this email in your browser
+Neurotech Hub
+🎄 Monthly Newsletter 🎄
+There’s more at stake.
+Actor Gary Oldman once
+reflected on working with Director Chris Nolan
+, describing him as not a "big note giver" or one for "small talk." Yet, in one scene, Nolan leaned in and simply said, "
+There's more at stake.
+"
+That simple phrase struck me as profound mentorship. In our multifaceted lives, the realization that
+there's more at stake
+can be the spark we need—whether to approach a task with renewed energy or to inspire others around us.
+As we approach the year's end, I am energized by all that is at stake for the Neurotech Hub. We have become a cornerstone of new McDonnell Center, NSF, and ARPA-H grants and continue to thrive as the operational heart for trainees and investigators pushing the boundaries of neuroscience and technology.
+Last month, I told you about
+Hublink.cloud
+, a new platform built entirely at the Hub to streamline behavioral data management. The firmware is being stressed tested, boards are being built, and it’s rolling into WashU labs
+right now
+.
+Hublink Peripheral for FED3 Devices.
+Meanwhile, Hublink has made strategic partnerships in both the academic and commercial domains to continue expanding and supporting hands-off data workflows.
+Every Hublink dashboard as the ability to
+view new data, organize those data into databases, and plot data
+to keep an eye on key metrics.
+The open-source
+Hublink node library on GitHub
+is always growing—it’s ready to be dropped on your Arduino today.
+How can the Neurotech Hub help you?
+Even if you’re not a
+Member
+yet, take the first step and tell us what you need.
+Submit a New Project
+Around the Lab
+“Mouse Hat” v8.1 was deployed in
+Creed Lab
+for field test #2, efficiently providing dual-hemisphere deep brain stimulation.
+A novel wrist-worn sensor developed by
+O’Brien Lab
+for early detection of postpartum hemorrhage gets a revamp.
+Work with
+Richards Lab
+on a curved behavioral pane to perform unobstructed visuals for hemispheric integration task.
+A new stealthy project that the Neurotech Hub has been helping on hardware and software ends. More details to come in 2025!
+This email was produced by Matt Gaidica, PhD (
+gaidica@wustl.edu
+), Director of the Neurotech Hub.
+Were you forwarded this email?
+Signup for our monthly newsletter
+.
+Copyright (C) 2024 Department of Neuroscience. All rights reserved.
+You can also
+update your preferences
+or
+unsubscribe

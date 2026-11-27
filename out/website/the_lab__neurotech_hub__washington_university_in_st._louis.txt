@@ -1,0 +1,110 @@
+The Lab
+Services
+We provide a variety of technical services on-demand or as part of a larger, long-term project.
+Broadly
+Make tools or find them
+Ideate/prototype form factor
+Identify technical constraints
+Take concept to solution
+Seek/advocate for new tools
+Get your preliminary data faster
+Specifically
+3D design and prototyped parts
+2D parts: acrylic, wood, vinyl, etc.
+Electronics design, assembly, & testing
+Flexible/exotic material manufacturing
+Embedded coding (Arduino, MATLAB, C)
+Training:
+you can do it!
+If you think you will use the Hub often,
+Membership
+has a variety of advantages that eliminate hourly billing.
+Capabilities
+Our lab has over 700 sq. ft. of working space and tooling with a wide range of capabilities.
+Electronics
+Saleae Logic Pro 8
+(signal analyzer)
+Otti Arc Pro by Qoitech
+(power meter)
+Soldering: general purpose & rework
+JBC High-precision Hot Air
+JBC 2-tool Nano Rework
+JBC DMSD Desoldering Station
+JBC PCB Pre-heater
+3.5x-90x Stereo Microscope with 18 MP Camera
+FLIR ONE Edge Pro Thermal Imager
+Revopoint MIRACO 3D Scanner
+Vevor T926A Reflow Oven
+Power supplies, oscilloscopes, multimeters, vector network analyzer
+We have state-of-the-art electronics capabilities.
+We strongly believe that smaller electronic platforms that utilize flexible or exotic substrates will allow our community to address new and exciting problems across organisms.
+For larger projects, we may recommend utilizing third-party assembly services and can help make those connections.
+Material manufacturing
+uFab PCBee UV Laser
+(10µm spot size)
+FormLabs Form 4B Printer
+(Resin)
+Bambu H2D Printers
+(Filament)
+Bambu X1 Carbon Printers
+(Filament)
+Boss LS-2440 105W Laser Cutter
+Carbide Nomad 3 Desktop Mill
+Jet HVBS-712D Cooled Bandsaw
+LMS HiTorque 6450 Deluxe Mill
+Laguna 14|CX Standing Bandsaw
+Cricut Maker 3
+(vinyl, fabric, foam)
+Drill press, rotary tool, grinder, belt sander, vices, etc.
+We cover a wide range of material capabilities
+from ≥25µm bio-compatible 3D printing to laser cutting large acrylic stock (up to 0.25″) or ablating exotic materials with our precision UV laser.
+For large-footprint projects, we will likely refer you to the experts in the
+Instrument Machine Shop
+.
+3D Printer Materials
+Printer Type
+Material
+Colors
+Resin
+FormLabs Rigid 4000
+White
+Resin
+FormLabs Clear V5
+Clear
+Resin
+FormLabs Biocompatible
+Clear
+Resin
+FormLabs Gray
+Gray
+Filament
+PLA
+Black, Gray, White, Blue, Red
+Filament
+ABS
+Available Upon Request
+Filament
+PETG
+Available Upon Request
+Filament
+Varishore (Flex)
+Black
+Please inquire about your needs—we can support buying new materials if they are useful for the community.
+Some of our capabilities require specialized, extensive training. This is to increase the longevity of our assets and provide a safe working environment. It is best to
+Get in Touch
+if you have questions.
+What we
+don’t
+We take pride in
+finding a way
+, but there are certain things we will generally say “no” to. They include:
+Scaling past the prototype stage (e.g., we don’t take the place of a PCB fab house)
+Handle large part orders or maintain your inventory
+Debug undocumented software or perform IT work
+Unearth old equipment or electronics
+Cut/sand wood (due to dust)
+Repetitive, low-IQ tasks
+You must
+Request Training
+before scheduling equipment. View full-screen:
+Scheduling Tool

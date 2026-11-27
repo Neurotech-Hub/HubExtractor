@@ -1,0 +1,123 @@
+<p class="has-drop-cap wp-block-paragraph">If you were to overlap everything non-intuitive in electrical engineering you might call that place “antenna design”. Luckily, the 2.4 GHz band has <a href="https://www.wired.com/2010/09/wireless-explainer/" target="_blank" rel="noreferrer noopener">a few players</a> (Wi-Fi, Bluetooth, etc.), so there <em>are </em>resources. You might find along the way that your PCB size needs to be small, but your wireless range needs to be large, in which case you are (1) doing engineering (2) need to make some choices. I want to share with you a few resources and practical tips.</p>
+
+
+
+<h2 class="wp-block-heading">Design guides</h2>
+
+
+
+<p class="wp-block-paragraph">PCB trace antennas are a great option if you have the space (think a <em>minimum</em> of 8mm x 15mm with a generous offset from anything else, especially your ground plane). If you don’t have that kind of space, you could either compromise performance with a chip antenna or find a configuration for a wire antenna (which <em>in theory</em> has the best performance of all options).</p>
+
+
+
+<p class="wp-block-paragraph">By far, I like the <a href="https://www.dropbox.com/s/2fncd968gpjkep8/001-91445_AN91445_Antenna_Design_and_RF_Layout_Guidelines.pdf?dl=0" target="_blank" rel="noreferrer noopener">Cypress Antenna Design and RF Layout Guidelines AN91445</a> the most. It’s quite practical and easy to follow. While you’re considering antenna type, check out the <a href="https://www.dropbox.com/s/xytgmk2te90lvsu/swra351a.pdf?dl=0" target="_blank" rel="noreferrer noopener">Texas Instruments Antenna Quick Selection Guide</a> (the top row is all 2.4 GHz).</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.dropbox.com/s/vpe65hvm751hicp/AN2731.pdf?dl=0" target="_blank" rel="noreferrer noopener">NXP Compact Integrated Antennas AN2731</a> gives a little more theory concerning how antennas and different designs actually work. If you’re interested in a particular type of antenna, these guides are more specific:</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://www.dropbox.com/s/4y7xoa32yni00d4/an1088-designing-with-pcb-antenna.pdf?dl=0" target="_blank" rel="noreferrer noopener">Designing with an Inverted-F 2.4 GHz PCB Antenna AN1088</a></li>
+
+
+
+<li><a href="https://www.dropbox.com/s/cb0qjrweqkzj768/en.DM00470410.pdf?dl=0" target="_blank" rel="noreferrer noopener">Low cost PCB antenna for 2.4 GHz radio: meander design for STM32WB Series AN5129</a></li>
+
+
+
+<li><a href="https://www.dropbox.com/s/tja24il76dj5rk9/nwp_008.pdf?dl=0" target="_blank" rel="noreferrer noopener">λ/4 printed monopole antenna for 2.45 GHz Whitepaper</a></li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">Some practical insights</h2>
+
+
+
+<p class="wp-block-paragraph"><em>Can a simple wire antenna outperform a properly designed trace antenna? </em>If it can, it removes a lot of the burden of board design and tuning.</p>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="768" height="1024" data-attachment-id="575" data-permalink="https://neurotechhub.wustl.edu/designing-a-bluetooth-antenna-how-to-go-about-it/nrf5340-pdk/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/nRF5340-PDK.jpeg" data-orig-size="1000,1333" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="nRF5340-PDK" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/nRF5340-PDK-768x1024.jpeg" src="https://neurotechhub.wustl.edu/files/2023/05/nRF5340-PDK-768x1024.jpeg" alt="" class="wp-image-575" srcset="https://neurotechhub.wustl.edu/files/2023/05/nRF5340-PDK-768x1024.jpeg 768w, https://neurotechhub.wustl.edu/files/2023/05/nRF5340-PDK-350x467.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/nRF5340-PDK.jpeg 1000w" sizes="auto, (max-width: 768px) 100vw, 768px" /><figcaption class="wp-element-caption">nRF5340-PDK with a ~30mm wire antenna soldered directly to the antenna output (left) with signal strength being measured by an iPhone along a measured edge of a lab table (right, orange tape).</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">I set up a basic broadcast routine on my nRF5340-PDK and compared the transmission strength of several antennas (by desoldering the SWF connector) using the nRF Connect app on my iPhone at distances of 0, 1, and 2 meters. I report the mean signal strength which is the average of a max and min reading I observed over roughly 15 seconds. The antenna was 1mm copper soldered at 90 degrees and clipped to each length.</p>
+
+
+
+<h2 class="wp-block-heading">Results</h2>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="527" height="384" data-attachment-id="576" data-permalink="https://neurotechhub.wustl.edu/designing-a-bluetooth-antenna-how-to-go-about-it/pubchart/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/pubchart.png" data-orig-size="527,384" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="pubchart" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/pubchart.png" src="https://neurotechhub.wustl.edu/files/2023/05/pubchart.png" alt="Graph of signal strength vs antenna" class="wp-image-576" srcset="https://neurotechhub.wustl.edu/files/2023/05/pubchart.png 527w, https://neurotechhub.wustl.edu/files/2023/05/pubchart-350x255.png 350w" sizes="auto, (max-width: 527px) 100vw, 527px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The best performance came from 25-30mm length wire (1mm diameter) which outperformed the trace antenna, but only slightly. This is consistent with the fact that this length is one-quarter wavelength of 2.4 GHz. I should also note, using copper of a similar diameter (1.6mm didn’t noticeably affect performance. It might be interesting in the future to characterize the radiation pattern of each, as the wire is almost certainly less sensitive to direction.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="527" height="386" data-attachment-id="577" data-permalink="https://neurotechhub.wustl.edu/designing-a-bluetooth-antenna-how-to-go-about-it/strength-v-distance/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/strength-v-distance.png" data-orig-size="527,386" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="strength-v-distance" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/strength-v-distance.png" src="https://neurotechhub.wustl.edu/files/2023/05/strength-v-distance.png" alt="Graph of strength vs distance of antennas" class="wp-image-577" srcset="https://neurotechhub.wustl.edu/files/2023/05/strength-v-distance.png 527w, https://neurotechhub.wustl.edu/files/2023/05/strength-v-distance-350x256.png 350w" sizes="auto, (max-width: 527px) 100vw, 527px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Because a stiff, soldered antenna is less than ideal, I tried using some flexible core from a Wi-Fi whip (or “<a rel="noreferrer noopener" href="https://martybugs.net/wireless/rubberducky.cgi" target="_blank">rubber ducky</a>”) antenna that I gutted. Indeed, performance at 27mm length was great, and consistent with the upright copper antenna. As you might expect, twisting and turning the wire significantly impacts its performance.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="1000" height="750" data-attachment-id="578" data-permalink="https://neurotechhub.wustl.edu/designing-a-bluetooth-antenna-how-to-go-about-it/whip-antenna/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/whip-antenna.jpeg" data-orig-size="1000,750" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="whip-antenna" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/whip-antenna.jpeg" src="https://neurotechhub.wustl.edu/files/2023/05/whip-antenna.jpeg" alt="“Whip” antenna wire soldered directly to the antenna trace of the nRF5340" class="wp-image-578" srcset="https://neurotechhub.wustl.edu/files/2023/05/whip-antenna.jpeg 1000w, https://neurotechhub.wustl.edu/files/2023/05/whip-antenna-350x263.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/whip-antenna-768x576.jpeg 768w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /><figcaption class="wp-element-caption">“Whip” antenna wire soldered directly to the antenna trace of the nRF5340</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Designs in the wild</h2>
+
+
+
+<p class="wp-block-paragraph">While looking for clever solutions I ripped apart two Bluetooth-enabled devices to see how they solved the problem of performance with physical size constraints. First was a broken Treks Titanium headset that employed an inverted-F style antenna made from a thin piece of copper. This strikes me as a very clever way of achieving performance when your vertical clearance is sufficient and/or dictated by other components (e.g., a micro-USB connector).</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="1000" height="608" data-attachment-id="579" data-permalink="https://neurotechhub.wustl.edu/designing-a-bluetooth-antenna-how-to-go-about-it/nonplanar-antenna/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/nonplanar-antenna.jpeg" data-orig-size="1000,608" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1583511892&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="nonplanar-antenna" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/nonplanar-antenna.jpeg" src="https://neurotechhub.wustl.edu/files/2023/05/nonplanar-antenna.jpeg" alt="Non-planar inverted-F 2.4 GHz antenna" class="wp-image-579" srcset="https://neurotechhub.wustl.edu/files/2023/05/nonplanar-antenna.jpeg 1000w, https://neurotechhub.wustl.edu/files/2023/05/nonplanar-antenna-350x213.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/nonplanar-antenna-768x467.jpeg 768w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /><figcaption class="wp-element-caption">Non-planar inverted-F 2.4 GHz antenna</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">The other device was a Google Home which had two planar inverted-F antennas in a circular configuration to fit the device shape (the second one is not shown, near the bottom-right corner of the image). You’ll appreciate the care taken to stitch the ground planes.</p>
+
+
+
+<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="1000" height="710" data-attachment-id="580" data-permalink="https://neurotechhub.wustl.edu/designing-a-bluetooth-antenna-how-to-go-about-it/planar-inverted-f-antenna/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/planar-inverted-f-antenna.jpeg" data-orig-size="1000,710" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;1583231826&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="planar-inverted-f-antenna" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/planar-inverted-f-antenna.jpeg" src="https://neurotechhub.wustl.edu/files/2023/05/planar-inverted-f-antenna.jpeg" alt="Planar inverted-F antenna 2.4 GHz antenna" class="wp-image-580" srcset="https://neurotechhub.wustl.edu/files/2023/05/planar-inverted-f-antenna.jpeg 1000w, https://neurotechhub.wustl.edu/files/2023/05/planar-inverted-f-antenna-350x249.jpeg 350w, https://neurotechhub.wustl.edu/files/2023/05/planar-inverted-f-antenna-768x545.jpeg 768w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /><figcaption class="wp-element-caption">Planar inverted-F antenna 2.4 GHz antenna</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Final thoughts</h2>
+
+
+
+<p class="wp-block-paragraph">Tuning your antenna can be downright prohibitive if you are on a budget. Even if you are copying a design, it’s recommended that you characterize your own antenna and expect that it might benefit from tuning. Some designs allow you to make your antenna longer than you might need and clip/etch away material until you reach peak performance. The cheapest way is to do something like I did, using broadcast strength as a surrogate for the quality of your antenna configuration. One step up would be to purchase a <a rel="noreferrer noopener" href="https://www.banggood.com/N1201SA-UV-RF-Vector-Impedance-ANT-SWR-Antenna-Analyzer-Meter-Tester-140MHz-2_7GHz-p-1090983.html?cur_warehouse=CN&amp;rmmds=search" target="_blank">vector impedance analyzer for $162</a> to help you in the tuning stage. If you have any insights, ideas, tips, or tricks, please share them in the comments.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h3 class="wp-block-heading">Addendum</h3>
+
+
+
+<figure class="wp-block-image alignright size-full is-resized"><img loading="lazy" decoding="async" data-attachment-id="581" data-permalink="https://neurotechhub.wustl.edu/designing-a-bluetooth-antenna-how-to-go-about-it/antenna-boards/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/antenna-boards.jpeg" data-orig-size="500,375" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="antenna-boards" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/antenna-boards.jpeg" src="https://neurotechhub.wustl.edu/files/2023/05/antenna-boards.jpeg" alt="chip antennae" class="wp-image-581" width="317" height="238" srcset="https://neurotechhub.wustl.edu/files/2023/05/antenna-boards.jpeg 500w, https://neurotechhub.wustl.edu/files/2023/05/antenna-boards-350x263.jpeg 350w" sizes="auto, (max-width: 317px) 100vw, 317px" /></figure>
+
+
+
+<p class="wp-block-paragraph">A wire antenna can work really well but not if the antenna shape is compromised. For an implantable device, the chip antenna ends up being a smart idea. I have been very impressed with the performance of the <a href="https://www.johansontechnology.com/antennas">Johanson Antennas</a> as well as their technical support; their layout guidelines also appear to be ‘applications-based’ and understand that you are working with constrained space. Here, I have a <a rel="noreferrer noopener" href="https://www.johansontechnology.com/datasheets/2450AT42B100/2450AT42B100.pdf" target="_blank">2450AT42B100E</a> connected through their balun solution, the <a rel="noreferrer noopener" href="https://www.johansontechnology.com/datasheets/2450BM14G0011/2450BM14G0011.pdf" target="_blank">2450BM14G001</a> (using a TI CC2652RB MCU).</p>
+
+
+
+<figure class="wp-block-image alignleft size-full is-resized"><img loading="lazy" decoding="async" data-attachment-id="582" data-permalink="https://neurotechhub.wustl.edu/designing-a-bluetooth-antenna-how-to-go-about-it/antenna-pcb/" data-orig-file="https://neurotechhub.wustl.edu/files/2023/05/antenna-pcb.png" data-orig-size="300,373" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="antenna-pcb" data-image-description="" data-image-caption="" data-large-file="https://neurotechhub.wustl.edu/files/2023/05/antenna-pcb.png" src="https://neurotechhub.wustl.edu/files/2023/05/antenna-pcb.png" alt="antenna pcb" class="wp-image-582" width="113" height="141"/></figure>
+
+
+
+<p class="wp-block-paragraph">The performance is very impressive: at full TX power, I can receive packets up to 35 meters in an unobstructed environment. I used a 4-layer PCB with a top- and second-layer ground plane with as much pour as I could manage on the top plane (and <em>no</em> ground beneath the antenna through all four layers). I have not tuned any of the components; if you have a mission-critical design, I would suggest getting in touch with Johanson, as they provide a simulation service based on your PCB design.</p>
