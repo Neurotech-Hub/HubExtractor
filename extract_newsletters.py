@@ -52,23 +52,46 @@ def is_campaign_link(href: str) -> bool:
     netloc = urlparse(href).netloc.lower()
     return any(d in netloc for d in ["eepurl.com","campaign-archive.com","mailchi.mp"])
 
-def extract_archive_urls(archive_html: str, base_url: str) -> list[str]:
+def parse_archive_date(raw: str) -> str | None:
+    """Parse Mailchimp archive dates like '11/13/2026' to ISO-8601 UTC midnight."""
+    raw = (raw or "").strip()
+    m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})$", raw)
+    if not m:
+        return None
+    month, day, year = map(int, m.groups())
+    try:
+        return f"{year:04d}-{month:02d}-{day:02d}T00:00:00Z"
+    except ValueError:
+        return None
+
+def extract_archive_campaigns(archive_html: str, base_url: str) -> list[dict]:
+    """Return [{url, title, pubDate}] from #archive-list (date text precedes each link)."""
     soup = BeautifulSoup(archive_html, "html.parser")
-    links = []
-    # Only look for links within the "archive-list" element
+    campaigns = []
     archive_list = soup.find(id="archive-list")
-    if archive_list:
-        for a in archive_list.select("li.campaign a, .campaign a, a"):
-            href = a.get("href")
-            if not href: continue
-            url = urljoin(base_url, href)
-            if is_campaign_link(url):
-                links.append(url)
-    # de-dupe while preserving order
+    if not archive_list:
+        return campaigns
+
+    for li in archive_list.select("li.campaign"):
+        a = li.find("a", href=True)
+        if not a:
+            continue
+        url = urljoin(base_url, a["href"])
+        if not is_campaign_link(url):
+            continue
+        # Text is typically: "11/13/2026 - Title"
+        li_text = li.get_text(" ", strip=True)
+        date_m = re.match(r"^(\d{1,2}/\d{1,2}/\d{4})\s*-", li_text)
+        pub_date = parse_archive_date(date_m.group(1)) if date_m else None
+        title = (a.get("title") or a.get_text(strip=True) or "").strip()
+        campaigns.append({"url": url, "title": title, "pubDate": pub_date or ""})
+
+    # de-dupe by url, preserve order
     seen, out = set(), []
-    for u in links:
-        if u not in seen:
-            out.append(u); seen.add(u)
+    for c in campaigns:
+        if c["url"] not in seen:
+            out.append(c)
+            seen.add(c["url"])
     return out
 
 def save_page(outdir: Path, slug: str, html: str, meta: dict):
@@ -80,7 +103,7 @@ def save_page(outdir: Path, slug: str, html: str, meta: dict):
 def run(archive_url: str, outdir: Path, delay: float):
     s = sess()
     final_archive_url, archive_html = fetch(s, archive_url)
-    urls = extract_archive_urls(archive_html, final_archive_url)
+    campaigns = extract_archive_campaigns(archive_html, final_archive_url)
     
     # Remove the newsletters directory before each new run
     if outdir.exists():
@@ -89,26 +112,47 @@ def run(archive_url: str, outdir: Path, delay: float):
         print(f"Removed existing directory: {outdir}")
     
     outdir.mkdir(parents=True, exist_ok=True)
-    (outdir / "urls.txt").write_text("\n".join(urls) + "\n", encoding="utf-8")
+    (outdir / "urls.txt").write_text("\n".join(c["url"] for c in campaigns) + "\n", encoding="utf-8")
     rows = []
-    for i, u in enumerate(urls, 1):
+    for i, camp in enumerate(campaigns, 1):
+        u = camp["url"]
         try:
             final_u, html = fetch(s, u)
-            title = discover_title(html)
+            title = discover_title(html) or camp.get("title")
             slug = slug_for(final_u, title)
-            meta = {"source_url": u, "final_url": final_u, "title": title, "slug": slug}
+            meta = {
+                "source_url": u,
+                "final_url": final_u,
+                "title": title,
+                "slug": slug,
+                "pubDate": camp.get("pubDate") or "",
+            }
             save_page(outdir, slug, html, meta)
-            rows.append({"source_url": u, "final_url": final_u, "title": title or "", "slug": slug, "status": "OK"})
-            print(f"[{i}/{len(urls)}] OK  {final_u} -> {slug}.html")
+            rows.append({
+                "source_url": u,
+                "final_url": final_u,
+                "title": title or "",
+                "slug": slug,
+                "pubDate": meta["pubDate"],
+                "status": "OK",
+            })
+            print(f"[{i}/{len(campaigns)}] OK  {final_u} -> {slug}.html ({meta['pubDate'] or 'no date'})")
         except Exception as e:
-            rows.append({"source_url": u, "final_url": "", "title": "", "slug": "", "status": f"ERR: {e}"})
-            print(f"[{i}/{len(urls)}] ERR {u}: {e}", file=sys.stderr)
+            rows.append({
+                "source_url": u,
+                "final_url": "",
+                "title": camp.get("title") or "",
+                "slug": "",
+                "pubDate": camp.get("pubDate") or "",
+                "status": f"ERR: {e}",
+            })
+            print(f"[{i}/{len(campaigns)}] ERR {u}: {e}", file=sys.stderr)
         time.sleep(delay)
     with open(outdir / "index.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["source_url","final_url","title","slug","status"])
+        w = csv.DictWriter(f, fieldnames=["source_url","final_url","title","slug","pubDate","status"])
         w.writeheader(); w.writerows(rows)
     (outdir / "index.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Archive URLs: {len(urls)} | Saved to {outdir}")
+    print(f"Archive URLs: {len(campaigns)} | Saved to {outdir}")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Extract Mailchimp campaign URLs from an archive and download each HTML.")

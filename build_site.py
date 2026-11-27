@@ -7,7 +7,9 @@ import json
 import re
 import shutil
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
+from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out"
@@ -16,6 +18,15 @@ API = DOCS / "api" / "v1"
 SITE_SRC = ROOT / "site_src"
 
 CATEGORIES = ("newsletter", "blog", "website")
+
+# Absolute base for agent-facing api_url / endpoint fields on GitHub Pages
+PAGES_BASE = "https://neurotech-hub.github.io/HubExtractor/"
+
+
+def abs_url(path: str) -> str:
+    """Join a site-relative path onto PAGES_BASE."""
+    path = path.lstrip("./")
+    return urljoin(PAGES_BASE, path)
 
 
 def clean_text(text: str) -> str:
@@ -38,6 +49,41 @@ def snippet(text: str, n: int = 240) -> str:
     return text[: n - 1].rsplit(" ", 1)[0] + "…"
 
 
+def normalize_pub_date(value: str | None) -> str:
+    """Normalize RSS / archive dates to ISO-8601 UTC (YYYY-MM-DDTHH:MM:SSZ)."""
+    value = (value or "").strip()
+    if not value:
+        return ""
+
+    # Already ISO-8601-ish
+    if re.match(r"^\d{4}-\d{2}-\d{2}T", value):
+        if value.endswith("Z") or re.search(r"[+-]\d{2}:\d{2}$", value):
+            # Normalize to Zulu when possible
+            try:
+                dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+                return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            except ValueError:
+                return value
+        return value
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", value):
+        return f"{value}T00:00:00Z"
+
+    # Mailchimp archive: MM/DD/YYYY
+    m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})$", value)
+    if m:
+        month, day, year = map(int, m.groups())
+        return f"{year:04d}-{month:02d}-{day:02d}T00:00:00Z"
+
+    # RSS RFC 2822
+    try:
+        dt = parsedate_to_datetime(value)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (TypeError, ValueError, IndexError):
+        return value
+
+
 def load_items(category: str) -> list[dict]:
     """Prefer per-file extracts; fall back to content_index.json."""
     cat_dir = OUT / category
@@ -53,6 +99,7 @@ def load_items(category: str) -> list[dict]:
             raw = txt_file.read_text(encoding="utf-8", errors="replace")
             body = clean_text(raw)
             item_id = txt_file.stem
+            pub_raw = meta.get("pubDate") or meta.get("date") or meta.get("pub_date") or ""
             items.append(
                 {
                     "id": item_id,
@@ -60,7 +107,7 @@ def load_items(category: str) -> list[dict]:
                     "title": meta.get("title") or item_id.replace("_", " "),
                     "source_url": meta.get("source_url") or meta.get("link") or "",
                     "final_url": meta.get("final_url") or meta.get("link") or "",
-                    "pub_date": meta.get("pubDate") or meta.get("date") or "",
+                    "pub_date": normalize_pub_date(pub_raw),
                     "author": meta.get("author") or "",
                     "content": body,
                     "content_chars": len(body),
@@ -83,6 +130,8 @@ def load_items(category: str) -> list[dict]:
     for entry in cat.get("content") or []:
         body = clean_text(entry.get("content") or "")
         item_id = entry.get("id") or "unknown"
+        meta = entry.get("metadata") or {}
+        pub_raw = meta.get("pubDate") or meta.get("date") or ""
         items.append(
             {
                 "id": item_id,
@@ -90,13 +139,13 @@ def load_items(category: str) -> list[dict]:
                 "title": entry.get("title") or item_id,
                 "source_url": entry.get("source_url") or "",
                 "final_url": entry.get("final_url") or "",
-                "pub_date": "",
-                "author": "",
+                "pub_date": normalize_pub_date(pub_raw),
+                "author": meta.get("author") or "",
                 "content": body,
                 "content_chars": len(body),
                 "snippet": snippet(body),
                 "paths": {},
-                "metadata": entry.get("metadata") or {},
+                "metadata": meta,
             }
         )
     return items
@@ -121,7 +170,217 @@ def summary_card(item: dict) -> dict:
         "author": item["author"],
         "content_chars": item["content_chars"],
         "snippet": item["snippet"],
-        "api_url": f"./api/v1/{item['category']}/{item['id']}.json",
+        "api_url": abs_url(f"api/v1/{item['category']}/{item['id']}.json"),
+    }
+
+
+def openapi_document(description: str) -> dict:
+    item_summary = {
+        "type": "object",
+        "required": ["id", "category", "title", "api_url"],
+        "properties": {
+            "id": {"type": "string", "description": "Stable slug id"},
+            "category": {"type": "string", "enum": list(CATEGORIES)},
+            "title": {"type": "string"},
+            "source_url": {"type": "string", "format": "uri"},
+            "final_url": {"type": "string", "format": "uri"},
+            "pub_date": {
+                "type": "string",
+                "description": "ISO-8601 UTC timestamp when known; empty string otherwise",
+                "examples": ["2026-11-13T00:00:00Z", ""],
+            },
+            "author": {"type": "string"},
+            "content_chars": {"type": "integer"},
+            "snippet": {"type": "string"},
+            "api_url": {
+                "type": "string",
+                "format": "uri",
+                "description": "Absolute URL of the full item JSON",
+            },
+        },
+    }
+    item = {
+        "allOf": [
+            {"$ref": "#/components/schemas/ItemSummary"},
+            {
+                "type": "object",
+                "properties": {
+                    "content": {"type": "string", "description": "Full extracted plain text"},
+                    "paths": {
+                        "type": "object",
+                        "properties": {
+                            "text": {"type": "string"},
+                            "html": {"type": "string"},
+                            "meta": {"type": "string"},
+                        },
+                    },
+                    "metadata": {"type": "object", "additionalProperties": True},
+                },
+            },
+        ]
+    }
+    return {
+        "openapi": "3.0.3",
+        "info": {
+            "title": "Neurotech Hub Content API",
+            "version": "1.0.0",
+            "description": description,
+        },
+        "servers": [{"url": PAGES_BASE.rstrip("/")}],
+        "paths": {
+            "/api/v1/index.json": {
+                "get": {
+                    "summary": "API catalog",
+                    "operationId": "getCatalog",
+                    "responses": {
+                        "200": {
+                            "description": "Catalog",
+                            "content": {
+                                "application/json": {
+                                    "schema": {"$ref": "#/components/schemas/Catalog"}
+                                }
+                            },
+                        }
+                    },
+                }
+            },
+            "/api/v1/{category}/index.json": {
+                "get": {
+                    "summary": "List items in a category",
+                    "operationId": "listCategory",
+                    "parameters": [
+                        {
+                            "name": "category",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string", "enum": list(CATEGORIES)},
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Category index",
+                            "content": {
+                                "application/json": {
+                                    "schema": {"$ref": "#/components/schemas/CategoryIndex"}
+                                }
+                            },
+                        }
+                    },
+                }
+            },
+            "/api/v1/{category}/{id}.json": {
+                "get": {
+                    "summary": "Fetch one item (full text)",
+                    "operationId": "getItem",
+                    "parameters": [
+                        {
+                            "name": "category",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string", "enum": list(CATEGORIES)},
+                        },
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        },
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Full item",
+                            "content": {
+                                "application/json": {
+                                    "schema": {"$ref": "#/components/schemas/Item"}
+                                }
+                            },
+                        }
+                    },
+                }
+            },
+            "/api/v1/search-index.json": {
+                "get": {
+                    "summary": "Flat search index for client-side / agent filtering",
+                    "operationId": "getSearchIndex",
+                    "responses": {
+                        "200": {
+                            "description": "Search index",
+                            "content": {
+                                "application/json": {
+                                    "schema": {"$ref": "#/components/schemas/SearchIndex"}
+                                }
+                            },
+                        }
+                    },
+                }
+            },
+        },
+        "components": {
+            "schemas": {
+                "ItemSummary": item_summary,
+                "Item": item,
+                "CategoryIndex": {
+                    "type": "object",
+                    "required": ["category", "count", "items"],
+                    "properties": {
+                        "category": {"type": "string", "enum": list(CATEGORIES)},
+                        "count": {"type": "integer"},
+                        "generated_at": {"type": "string", "format": "date-time"},
+                        "items": {
+                            "type": "array",
+                            "items": {"$ref": "#/components/schemas/ItemSummary"},
+                        },
+                    },
+                },
+                "Catalog": {
+                    "type": "object",
+                    "required": ["name", "version", "generated_at", "categories", "total_items"],
+                    "properties": {
+                        "name": {"type": "string"},
+                        "version": {"type": "string"},
+                        "generated_at": {"type": "string", "format": "date-time"},
+                        "description": {"type": "string"},
+                        "endpoints": {
+                            "type": "object",
+                            "additionalProperties": {"type": "string", "format": "uri"},
+                        },
+                        "categories": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "object",
+                                "properties": {
+                                    "count": {"type": "integer"},
+                                    "index": {"type": "string", "format": "uri"},
+                                },
+                            },
+                        },
+                        "total_items": {"type": "integer"},
+                    },
+                },
+                "SearchIndex": {
+                    "type": "object",
+                    "required": ["generated_at", "count", "items"],
+                    "properties": {
+                        "generated_at": {"type": "string", "format": "date-time"},
+                        "count": {"type": "integer"},
+                        "items": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "id": {"type": "string"},
+                                    "category": {"type": "string"},
+                                    "title": {"type": "string"},
+                                    "pub_date": {"type": "string"},
+                                    "snippet": {"type": "string"},
+                                    "api_url": {"type": "string", "format": "uri"},
+                                },
+                            },
+                        },
+                    },
+                },
+            }
+        },
     }
 
 
@@ -136,11 +395,11 @@ def build_api(all_items: dict[str, list[dict]]) -> dict:
             "blog posts, and website pages. Designed for agents and browsers."
         ),
         "endpoints": {
-            "catalog": "./api/v1/index.json",
-            "category": "./api/v1/{category}/index.json",
-            "item": "./api/v1/{category}/{id}.json",
-            "search_index": "./api/v1/search-index.json",
-            "openapi": "./api/v1/openapi.json",
+            "catalog": abs_url("api/v1/index.json"),
+            "category": abs_url("api/v1/{category}/index.json"),
+            "item": abs_url("api/v1/{category}/{id}.json"),
+            "search_index": abs_url("api/v1/search-index.json"),
+            "openapi": abs_url("api/v1/openapi.json"),
         },
         "categories": {},
         "total_items": 0,
@@ -152,7 +411,7 @@ def build_api(all_items: dict[str, list[dict]]) -> dict:
         cards = [summary_card(i) for i in items]
         catalog["categories"][category] = {
             "count": len(items),
-            "index": f"./api/v1/{category}/index.json",
+            "index": abs_url(f"api/v1/{category}/index.json"),
         }
         catalog["total_items"] += len(items)
 
@@ -167,7 +426,9 @@ def build_api(all_items: dict[str, list[dict]]) -> dict:
         )
 
         for item in items:
-            write_json(API / category / f"{item['id']}.json", item)
+            # Full item also carries absolute api_url for convenience
+            full = {**item, "api_url": abs_url(f"api/v1/{category}/{item['id']}.json")}
+            write_json(API / category / f"{item['id']}.json", full)
             search_rows.append(
                 {
                     "id": item["id"],
@@ -175,7 +436,7 @@ def build_api(all_items: dict[str, list[dict]]) -> dict:
                     "title": item["title"],
                     "pub_date": item["pub_date"],
                     "snippet": item["snippet"],
-                    "api_url": f"./api/v1/{category}/{item['id']}.json",
+                    "api_url": abs_url(f"api/v1/{category}/{item['id']}.json"),
                 }
             )
 
@@ -188,67 +449,7 @@ def build_api(all_items: dict[str, list[dict]]) -> dict:
             "items": search_rows,
         },
     )
-
-    openapi = {
-        "openapi": "3.0.3",
-        "info": {
-            "title": "Neurotech Hub Content API",
-            "version": "1.0.0",
-            "description": catalog["description"],
-        },
-        "paths": {
-            "/api/v1/index.json": {
-                "get": {
-                    "summary": "API catalog",
-                    "responses": {"200": {"description": "Catalog"}},
-                }
-            },
-            "/api/v1/{category}/index.json": {
-                "get": {
-                    "summary": "List items in a category",
-                    "parameters": [
-                        {
-                            "name": "category",
-                            "in": "path",
-                            "required": True,
-                            "schema": {
-                                "type": "string",
-                                "enum": list(CATEGORIES),
-                            },
-                        }
-                    ],
-                    "responses": {"200": {"description": "Category index"}},
-                }
-            },
-            "/api/v1/{category}/{id}.json": {
-                "get": {
-                    "summary": "Fetch one item (full text)",
-                    "parameters": [
-                        {
-                            "name": "category",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        },
-                        {
-                            "name": "id",
-                            "in": "path",
-                            "required": True,
-                            "schema": {"type": "string"},
-                        },
-                    ],
-                    "responses": {"200": {"description": "Full item"}},
-                }
-            },
-            "/api/v1/search-index.json": {
-                "get": {
-                    "summary": "Flat search index for client-side / agent filtering",
-                    "responses": {"200": {"description": "Search index"}},
-                }
-            },
-        },
-    }
-    write_json(API / "openapi.json", openapi)
+    write_json(API / "openapi.json", openapi_document(catalog["description"]))
     return catalog
 
 
@@ -286,9 +487,9 @@ def main() -> None:
     write_json(
         DOCS / "api.json",
         {
-            "api": "./api/v1/index.json",
-            "openapi": "./api/v1/openapi.json",
-            "ui": "./index.html",
+            "api": abs_url("api/v1/index.json"),
+            "openapi": abs_url("api/v1/openapi.json"),
+            "ui": abs_url("index.html"),
             "total_items": catalog["total_items"],
             "generated_at": catalog["generated_at"],
         },
