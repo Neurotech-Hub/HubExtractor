@@ -1,70 +1,9 @@
-Campaign URL
-Copy
-Twitter
-0
-tweets
-Subscribe
-Past Issues
-RSS
-Translate
-English
-العربية
-Afrikaans
-беларуская мова
-български
-català
-中文（简体）
-中文（繁體）
-Hrvatski
-Česky
-Dansk
-eesti keel
-Nederlands
-Suomi
-Français
-Deutsch
-Ελληνική
-हिन्दी
-Magyar
-Gaeilge
-Indonesia
-íslenska
-Italiano
-日本語
-ភាសាខ្មែរ
-한국어
-македонски јазик
-بهاس ملايو
-Malti
-Norsk
-Polski
-Português
-Português - Portugal
-Română
-Русский
-Español
-Kiswahili
-Svenska
-עברית
-Lietuvių
-latviešu
-slovenčina
-slovenščina
-српски
-தமிழ்
-ภาษาไทย
-Türkçe
-Filipino
-украї́нська
-Tiếng Việt
-View this email in your browser
 The
 Ambidextrous
 Mind
 The
 Neurotech Hub
 Monthly
-·
 November 2026
 I recently heard Uber’s CEO describe great leaders as
 ambidextrous
@@ -82,7 +21,6 @@ every Department of Neuroscience presentation
 Open the Neuroscience 2026 Guide
 I’m also a co-author on
 one of the nanosymposium talks
-.
 Want to meet up?
 Reply to this email.
 Spotlight
@@ -96,24 +34,20 @@ HubTracker is our database for every person, project, hour of effort and dollar.
 New this fall:
 unique analytics tags for any web tool we build, and an internal API so our bots can drop in data and produce time-bound reports.
 View on GitHub
-→
 The Daily
 Updated daily by a Grok bot
 The Daily is our morning paper: news, innovation, opportunities, and potential leads for the Hub, each with a short note on why it matters to us.
 We try to read it every day.
 One focused read replaces scattered searching, so we stay current and spot opportunities while they’re still early.
 Read The Daily
-→
 Signals
 Updated weekly by a Grok bot
 Signals is an AI-driven research scouting tool featuring publicly disclosed work involving Washington University scientists. It maps WashU innovation by research domain and over time, so we can see who is building what, and where the Hub could help, without combing through papers one at a time.
 Explore Signals
-→
 NextMove
 Updated weekly by a Grok bot
 NextMove is an innovator’s roadmap. Pick a goal, from research impact and funding to licensing or starting a company, and it lays out a path along with up-to-date institutional and regional innovation resources. One well-maintained guide answers questions that might otherwise require individual meetings.
 Find your NextMove
-→
 Project Utilities
 Built alongside our hardware
 Hardware is only half the product.
@@ -123,9 +57,7 @@ ACORN
 Juxta6
 , a plotter checks a tag’s daily logs and pyJuxta analyzes a whole deployment. Every question a utility answers is one our users don’t have to ask.
 ACORN Utilities
-·
 Juxta6 Utilities
-→
 Collaborations
 Amplifying our Impact
 A few collaborations where Hub engineering is taking science somewhere new.
@@ -157,7 +89,6 @@ Wake Forest University
 A Wearable for Primates
 Our latest-generation Juxta devices are being fitted to collars for a limited non-human primate trial with Wake Forest University:
 a new species for this device
-.
 Department of Surgery
 ICU Canopy Gets a Revamp
 With
@@ -166,7 +97,6 @@ Dr. Rosengart
 XR glasses
 running
 Chronolume
-.
 Event recap
 Disrupt Neuroscience 2026: A Wild Success
 On October 23, the Department of Neuroscience and the Office of Technology Management hosted Disrupt Neuroscience, a live podcast event. We were joined by our academic community and
@@ -178,9 +108,3 @@ Happy Thanksgiving
 This email was produced by Matt Gaidica, PhD (
 gaidica@wustl.edu
 ), Director of Neuroscience Innovation and the Neurotech Hub.
-This email was sent to
-<<Email Address>>
-why did I get this?
-unsubscribe from this list
-update subscription preferences
-Department of Neuroscience · 660 S Euclid Ave · Saint Louis, MO 63110-1010 · USA

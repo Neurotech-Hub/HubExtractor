@@ -1,76 +1,14 @@
-Campaign URL
-Copy
-Twitter
-0
-tweets
-Subscribe
-Past Issues
-RSS
-Translate
-English
-العربية
-Afrikaans
-беларуская мова
-български
-català
-中文（简体）
-中文（繁體）
-Hrvatski
-Česky
-Dansk
-eesti keel
-Nederlands
-Suomi
-Français
-Deutsch
-Ελληνική
-हिन्दी
-Magyar
-Gaeilge
-Indonesia
-íslenska
-Italiano
-日本語
-ភាសាខ្មែរ
-한국어
-македонски јазик
-بهاس ملايو
-Malti
-Norsk
-Polski
-Português
-Português - Portugal
-Română
-Русский
-Español
-Kiswahili
-Svenska
-עברית
-Lietuvių
-latviešu
-slovenčina
-slovenščina
-српски
-தமிழ்
-ภาษาไทย
-Türkçe
-Filipino
-украї́нська
-Tiếng Việt
 You're not writing a Principia.
-View this email in your browser
 Neurotech Hub
 — Monthly Newsletter —
 You're not writing a Principia.
 When I lived in the Bay Area, I often rode my bike past Steve Jobs' house, imagining I might glimpse someone tending to his apple tree—a subtle nod to his legacy. Jobs’ insights on design, innovation, and market positioning remain profoundly influential, even long after his passing.
-“
 This is a field where one does not write a Principia which holds up for 200 years. This is not a field where one paints a painting that will be looked at for centuries… this is a field where one does one's work, and in 10 years, it's obsolete.
 –Steve Jobs
 I think about that quote when building out the “latest and greatest” in the Hub.
 In a decade, the silicon and 3D printers I use today will be relics, and the science they enable may become a footnote to an altogether a different story.
 Yet, as Jobs continued, “
 You're building up a mountain, and you get to contribute your little layer of sedimentary rock to make the mountain that much higher.
-”
 So I think of every new line of code, every fillet added to some corner of some design, as one grain of sand.
 The ARCH Brain Stimulator
 The ARCH Stimulator iOS app.
@@ -101,7 +39,6 @@ pinging the central server (“I’m alive!”) over 27,000 times.
 As we move past that initial stress test,
 we will be rolling out Hublink into its beta phase:
 more devices and refinements
-.
 I recently wrote a blog post that expands on Hublink: how it integrates with FED3 (+other devices), and some of the big picture architecture decisions made throughout the build.
 Using Hublink.cloud to Wirelessly Transfer FED3 Data →
 In November, the Hublink project repositories have seen
@@ -115,11 +52,3 @@ Zebra fish EMG chamber.
 This email was produced by Matt Gaidica, PhD (
 gaidica@wustl.edu
 ), Director of the Neurotech Hub.
-Were you forwarded this email?
-Signup for our monthly newsletter
-.
-Copyright (C) 2024 Department of Neuroscience. All rights reserved.
-You can also
-update your preferences
-or
-unsubscribe

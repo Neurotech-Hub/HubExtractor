@@ -33,13 +33,112 @@ def slug_for(url: str, title: str | None) -> str:
         if base: return base.lower()
     return "eep_" + hashlib.sha256(url.encode()).hexdigest()[:16]
 
+# Mailchimp public-archive chrome (share bar, translate menu, CAN-SPAM bar)
+ARCHIVE_CHROME_SELECTORS = (
+    "#awesomewrap",
+    "#awesomeshare",
+    "#awesomebar",
+    "#canspamBar",
+    "#canspamBarWrapper",
+)
+
+# Lines that are archive UI / browser chrome, not newsletter body
+_CHROME_LINES = {
+    "campaign url",
+    "copy",
+    "twitter",
+    "tweets",
+    "subscribe",
+    "past issues",
+    "rss",
+    "translate",
+    "view this email in your browser",
+    "why did i get this?",
+    "unsubscribe from this list",
+    "update subscription preferences",
+    "<<email address>>",
+}
+
+_FOOTER_STARTS = (
+    "this email was sent to",
+    "why did i get this?",
+    "were you forwarded this email?",
+    "copyright (c)",
+    "copyright ©",
+)
+
+def _is_chrome_line(line: str) -> bool:
+    low = line.lower().strip()
+    if low in _CHROME_LINES:
+        return True
+    if low.isdigit():  # share counts like "0"
+        return True
+    if re.fullmatch(r"\d+\s+tweets?", low):
+        return True
+    if low.startswith("view this email"):
+        return True
+    return False
+
+def clean_newsletter_lines(lines: list[str]) -> list[str]:
+    """Drop archive chrome and CAN-SPAM / signup footer from extracted lines."""
+    # Fallback if #awesomewrap text leaked: Campaign URL … languages … View this email…
+    if lines and lines[0].lower() == "campaign url":
+        vies = next(
+            (i for i, ln in enumerate(lines) if ln.lower().startswith("view this email")),
+            None,
+        )
+        if vies is not None:
+            lines = lines[vies + 1 :]
+        else:
+            # No browser link: skip share-bar lines, then ~70 translate languages after Translate
+            i = 0
+            while i < len(lines) and _is_chrome_line(lines[i]):
+                i += 1
+            if i > 0 and i < len(lines) and lines[i - 1].lower() == "translate":
+                i = min(len(lines), i + 70)
+            lines = lines[i:]
+
+    out: list[str] = []
+    for ln in lines:
+        if _is_chrome_line(ln):
+            continue
+        low = ln.lower()
+        if any(low.startswith(p) for p in _FOOTER_STARTS):
+            break
+        out.append(ln)
+    return out
+
+# Invisible Mailchimp preheader padding (ZWSP / ZWNJ / CGJ / soft hyphen / figure space, etc.)
+_INVISIBLE_RE = re.compile(r"[\u00ad\u034f\u2007\u200b\u200c\u200d\u2060\ufeff]+")
+
 def extract_text(html: str) -> str:
     soup = BeautifulSoup(html, "html.parser")
-    for t in soup(["script","style","noscript","template"]): t.decompose()
-    content = soup.select_one("#templateBody") or soup.select_one(".mcnTextContent") or soup.body or soup
+    for t in soup(["script", "style", "noscript", "template"]):
+        t.decompose()
+    for sel in ARCHIVE_CHROME_SELECTORS:
+        for el in soup.select(sel):
+            el.decompose()
+    # Keep .mcnPreviewText (subject/preheader copy); drop spacer-only hidden nodes
+    for el in list(soup.select("*[style*='display:none'], *[style*='display: none']")):
+        classes = {c.lower() for c in (el.get("class") or [])}
+        if "mcnpreviewtext" in classes or "mc-preview-text" in classes:
+            continue
+        raw = _INVISIBLE_RE.sub("", el.get_text(" ", strip=True)).strip()
+        if not raw or not re.search(r"[A-Za-z0-9]", raw):
+            el.decompose()
+    content = (
+        soup.select_one("#templateBody")
+        or soup.select_one("table.nth-body")
+        or soup.select_one(".mcnTextContent")
+        or soup.body
+        or soup
+    )
     text = content.get_text("\n", strip=True)
+    text = _INVISIBLE_RE.sub("", text)
     lines = [re.sub(r"\s+", " ", ln).strip() for ln in text.splitlines()]
-    return "\n".join([ln for ln in lines if ln])
+    lines = [ln for ln in lines if ln and re.search(r"[A-Za-z0-9]", ln)]
+    lines = clean_newsletter_lines(lines)
+    return "\n".join(lines)
 
 def discover_title(html: str) -> str | None:
     soup = BeautifulSoup(html, "html.parser")

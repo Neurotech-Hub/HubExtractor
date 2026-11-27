@@ -1,64 +1,4 @@
-Campaign URL
-Copy
-Twitter
-0
-tweets
-Subscribe
-Past Issues
-RSS
-Translate
-English
-العربية
-Afrikaans
-беларуская мова
-български
-català
-中文（简体）
-中文（繁體）
-Hrvatski
-Česky
-Dansk
-eesti keel
-Nederlands
-Suomi
-Français
-Deutsch
-Ελληνική
-हिन्दी
-Magyar
-Gaeilge
-Indonesia
-íslenska
-Italiano
-日本語
-ភាសាខ្មែរ
-한국어
-македонски јазик
-بهاس ملايو
-Malti
-Norsk
-Polski
-Português
-Português - Portugal
-Română
-Русский
-Español
-Kiswahili
-Svenska
-עברית
-Lietuvių
-latviešu
-slovenčina
-slovenščina
-српски
-தமிழ்
-ภาษาไทย
-Türkçe
-Filipino
-украї́нська
-Tiếng Việt
 There's more at stake.
-View this email in your browser
 Neurotech Hub
 🎄 Monthly Newsletter 🎄
 There’s more at stake.
@@ -66,7 +6,6 @@ Actor Gary Oldman once
 reflected on working with Director Chris Nolan
 , describing him as not a "big note giver" or one for "small talk." Yet, in one scene, Nolan leaned in and simply said, "
 There's more at stake.
-"
 That simple phrase struck me as profound mentorship. In our multifaceted lives, the realization that
 there's more at stake
 can be the spark we need—whether to approach a task with renewed energy or to inspire others around us.
@@ -75,7 +14,6 @@ Last month, I told you about
 Hublink.cloud
 , a new platform built entirely at the Hub to streamline behavioral data management. The firmware is being stressed tested, boards are being built, and it’s rolling into WashU labs
 right now
-.
 Hublink Peripheral for FED3 Devices.
 Meanwhile, Hublink has made strategic partnerships in both the academic and commercial domains to continue expanding and supporting hands-off data workflows.
 Every Hublink dashboard as the ability to
@@ -103,11 +41,3 @@ A new stealthy project that the Neurotech Hub has been helping on hardware and s
 This email was produced by Matt Gaidica, PhD (
 gaidica@wustl.edu
 ), Director of the Neurotech Hub.
-Were you forwarded this email?
-Signup for our monthly newsletter
-.
-Copyright (C) 2024 Department of Neuroscience. All rights reserved.
-You can also
-update your preferences
-or
-unsubscribe
